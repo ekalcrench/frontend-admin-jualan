@@ -83,6 +83,7 @@ export default function PurchasesPage() {
       variant="contained"
       startIcon={<AddIcon />}
       onClick={handleClickAddForm}
+      fullWidth
     >
       Tambah Pembelian
     </Button>
@@ -296,68 +297,68 @@ export default function PurchasesPage() {
         id={editingPurchaseId}
       />
 
-      <Stack spacing={4}>
-        <Stack spacing={3}>
-          <PageTitle
-            title="Belanja"
-            subTitle="Mengelola seluruh pembelian stok inventory"
-            addButton={renderAddButton()}
-          />
+      <Stack spacing={{ xs: 1, sm: 3 }} sx={{ overflow: "visible" }}>
+        <PageTitle
+          title="Belanja"
+          subTitle="Mengelola seluruh pembelian stok inventory"
+          addButton={renderAddButton()}
+        />
 
+        <Stack spacing={4}>
           <ReportDate
             endDate={endDate}
             startDate={startDate}
             setEndDate={setEndDate}
             setStartDate={setStartDate}
           />
-        </Stack>
 
-        <CustomTable
-          columns={columns}
-          {...tableEmptyStates}
-          renderMobileCard={renderMobileCard}
-          data={data?.items ?? []}
-          filterComponents={
-            <BoxFlex>
-              <CustomFilterChip
-                label="Status"
-                value={status}
-                options={[
-                  { label: "Semua" },
-                  ...purchaseStatusOptions.map((value) => ({
-                    label: purchaseStatusLabels[value],
-                    value,
-                  })),
-                ]}
-                onChange={handleChangeStatus}
-              />
-            </BoxFlex>
-          }
-          hasActiveFilters={Boolean(search.trim() || status)}
-          isLoading={isLoading}
-          isError={isError}
-          page={data?.pagination?.page}
-          size={data?.pagination?.size}
-          totalRows={data?.pagination?.total}
-          totalPages={data?.pagination?.totalPages}
-          handleChangePage={handleChangePage}
-          initialState={{
-            columnVisibility: { createdAt: false, updatedAt: false },
-          }}
-          sortBy={{
-            direction: getSortDirection(sortBy),
-            id: removeSortByDirection(sortBy),
-          }}
-          onSortChange={handleChangeSort}
-          handleResetFilter={handleResetFilter}
-          search={search}
-          handleSearch={handleChangeSearch}
-          enableRowActions
-          columnRowActionsSize={220}
-          renderRowActions={({ row }) => renderRowActions(row)}
-          renderDetailPanel={({ row }) => renderDetailPanel(row)}
-          searchPlaceholder="Cari berdasarkan supplier, nomor invoice, atau barang yang dibeli"
-        />
+          <CustomTable
+            columns={columns}
+            {...tableEmptyStates}
+            renderMobileCard={renderMobileCard}
+            data={data?.items ?? []}
+            filterComponents={
+              <BoxFlex>
+                <CustomFilterChip
+                  label="Status"
+                  value={status}
+                  options={[
+                    { label: "Semua" },
+                    ...purchaseStatusOptions.map((value) => ({
+                      label: purchaseStatusLabels[value],
+                      value,
+                    })),
+                  ]}
+                  onChange={handleChangeStatus}
+                />
+              </BoxFlex>
+            }
+            hasActiveFilters={Boolean(search.trim() || status)}
+            isLoading={isLoading}
+            isError={isError}
+            page={data?.pagination?.page}
+            size={data?.pagination?.size}
+            totalRows={data?.pagination?.total}
+            totalPages={data?.pagination?.totalPages}
+            handleChangePage={handleChangePage}
+            initialState={{
+              columnVisibility: { createdAt: false, updatedAt: false },
+            }}
+            sortBy={{
+              direction: getSortDirection(sortBy),
+              id: removeSortByDirection(sortBy),
+            }}
+            onSortChange={handleChangeSort}
+            handleResetFilter={handleResetFilter}
+            search={search}
+            handleSearch={handleChangeSearch}
+            enableRowActions
+            columnRowActionsSize={220}
+            renderRowActions={({ row }) => renderRowActions(row)}
+            renderDetailPanel={({ row }) => renderDetailPanel(row)}
+            searchPlaceholder="Cari berdasarkan supplier, nomor invoice, atau barang yang dibeli"
+          />
+        </Stack>
       </Stack>
     </Box>
   );

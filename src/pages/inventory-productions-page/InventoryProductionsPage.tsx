@@ -80,6 +80,7 @@ export default function InventoryProductionsPage() {
       variant="contained"
       startIcon={<AddIcon />}
       onClick={handleClickAddForm}
+      fullWidth
     >
       Tambah Produksi
     </Button>
@@ -300,72 +301,72 @@ export default function InventoryProductionsPage() {
         id={editingPreparationId}
       />
 
-      <Stack spacing={4}>
-        <Stack spacing={3}>
-          <PageTitle
-            title="Produksi Inventaris"
-            subTitle="Mengatur barang yang sudah melalui proses produksi dan siap dijual"
-            addButton={renderAddButton()}
-          />
+      <Stack spacing={{ xs: 1, sm: 3 }} sx={{ overflow: "visible" }}>
+        <PageTitle
+          title="Produksi Inventaris"
+          subTitle="Mengatur barang yang sudah melalui proses produksi dan siap dijual"
+          addButton={renderAddButton()}
+        />
 
+        <Stack spacing={4}>
           <ReportDate
             endDate={endDate}
             startDate={startDate}
             setEndDate={setEndDate}
             setStartDate={setStartDate}
           />
-        </Stack>
 
-        <CustomTable<PreparationResponse>
-          columns={columns}
-          {...tableEmptyStates}
-          renderMobileCard={renderMobileCard}
-          data={data?.items ?? []}
-          filterComponents={
-            <BoxFlex>
-              <CustomFilterChip
-                label="Status"
-                value={status}
-                options={[
-                  { label: "Semua" },
-                  ...preparationStatusOptions.map((value) => ({
-                    label: preparationStatusLabels[value],
-                    value,
-                  })),
-                ]}
-                onChange={handleChangeStatus}
-              />
-            </BoxFlex>
-          }
-          hasActiveFilters={Boolean(search.trim() || status)}
-          isLoading={isLoading}
-          isError={isError}
-          page={data?.pagination?.page}
-          size={data?.pagination?.size}
-          totalRows={data?.pagination?.total}
-          totalPages={data?.pagination?.totalPages}
-          handleChangePage={handleChangePage}
-          initialState={{
-            columnVisibility: {
-              notes: false,
-              createdAt: false,
-              updatedAt: false,
-            },
-          }}
-          sortBy={{
-            direction: sortBy.startsWith("-") ? "desc" : "asc",
-            id: sortBy.replace(/^-/, ""),
-          }}
-          onSortChange={handleChangeSort}
-          handleResetFilter={handleResetFilter}
-          search={search}
-          handleSearch={handleChangeSearch}
-          enableRowActions
-          columnRowActionsSize={220}
-          renderRowActions={({ row }) => renderRowActions(row)}
-          renderDetailPanel={({ row }) => renderDetailPanel(row)}
-          searchPlaceholder="Cari berdasarkan nama produksi, barang terpakai, atau barang hasilnya"
-        />
+          <CustomTable<PreparationResponse>
+            columns={columns}
+            {...tableEmptyStates}
+            renderMobileCard={renderMobileCard}
+            data={data?.items ?? []}
+            filterComponents={
+              <BoxFlex>
+                <CustomFilterChip
+                  label="Status"
+                  value={status}
+                  options={[
+                    { label: "Semua" },
+                    ...preparationStatusOptions.map((value) => ({
+                      label: preparationStatusLabels[value],
+                      value,
+                    })),
+                  ]}
+                  onChange={handleChangeStatus}
+                />
+              </BoxFlex>
+            }
+            hasActiveFilters={Boolean(search.trim() || status)}
+            isLoading={isLoading}
+            isError={isError}
+            page={data?.pagination?.page}
+            size={data?.pagination?.size}
+            totalRows={data?.pagination?.total}
+            totalPages={data?.pagination?.totalPages}
+            handleChangePage={handleChangePage}
+            initialState={{
+              columnVisibility: {
+                notes: false,
+                createdAt: false,
+                updatedAt: false,
+              },
+            }}
+            sortBy={{
+              direction: sortBy.startsWith("-") ? "desc" : "asc",
+              id: sortBy.replace(/^-/, ""),
+            }}
+            onSortChange={handleChangeSort}
+            handleResetFilter={handleResetFilter}
+            search={search}
+            handleSearch={handleChangeSearch}
+            enableRowActions
+            columnRowActionsSize={220}
+            renderRowActions={({ row }) => renderRowActions(row)}
+            renderDetailPanel={({ row }) => renderDetailPanel(row)}
+            searchPlaceholder="Cari berdasarkan nama produksi, barang terpakai, atau barang hasilnya"
+          />
+        </Stack>
       </Stack>
     </Box>
   );

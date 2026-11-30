@@ -9,6 +9,7 @@ export const CustomMain = styled("main")(({ theme: { breakpoints } }) => ({
   maxWidth: "100%",
   overflow: "auto",
   [breakpoints.down(600)]: {
-    padding: "32px 16px",
+    padding: "0px 16px 16px",
+    overflow: "visible",
   },
 }));

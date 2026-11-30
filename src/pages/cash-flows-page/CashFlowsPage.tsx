@@ -78,6 +78,7 @@ export default function CashFlowsPage() {
       variant="contained"
       startIcon={<AddIcon />}
       onClick={handleClickAddForm}
+      fullWidth
     >
       Tambah Arus Kas
     </Button>
@@ -169,69 +170,69 @@ export default function CashFlowsPage() {
         id={editingCashTransactionId}
       />
 
-      <Stack spacing={4}>
-        <Stack spacing={3}>
-          <PageTitle
-            title="Arus Kas"
-            subTitle="Melihat dan mengelola arus kas, investasi, dan bagi hasil"
-            addButton={renderAddButton()}
-          />
+      <Stack spacing={{ xs: 1, sm: 3 }} sx={{ overflow: "visible" }}>
+        <PageTitle
+          title="Arus Kas"
+          subTitle="Melihat dan mengelola arus kas, investasi, dan bagi hasil"
+          addButton={renderAddButton()}
+        />
 
+        <Stack spacing={4}>
           <ReportDate
             endDate={endDate}
             startDate={startDate}
             setEndDate={setEndDate}
             setStartDate={setStartDate}
           />
+
+          <CashDetails endDate={endDate} startDate={startDate} />
+
+          <CustomTable
+            columns={columns}
+            {...tableEmptyStates}
+            renderMobileCard={renderMobileCard}
+            data={data?.items ?? []}
+            filterComponents={
+              <BoxFlex>
+                <CustomFilterChip<CashTransactionType>
+                  label="Jenis Transaksi"
+                  value={type}
+                  options={[
+                    { label: "Semua" },
+                    ...cashTransactionTypeOptions.map((value) => ({
+                      label: cashTransactionTypeLabels[value],
+                      value,
+                    })),
+                  ]}
+                  onChange={handleChangeType}
+                />
+              </BoxFlex>
+            }
+            hasActiveFilters={Boolean(search.trim() || type)}
+            isLoading={isLoading}
+            isError={isError}
+            page={data?.pagination?.page ?? defaultParameter.page}
+            size={data?.pagination?.size ?? defaultParameter.size}
+            totalRows={data?.pagination?.total}
+            totalPages={data?.pagination?.totalPages}
+            handleChangePage={handleChangePage}
+            initialState={{
+              columnVisibility: { createdAt: false, updatedAt: false },
+            }}
+            sortBy={{
+              direction: getSortDirection(sortBy),
+              id: removeSortByDirection(sortBy),
+            }}
+            onSortChange={handleChangeSort}
+            handleResetFilter={handleResetFilter}
+            search={search}
+            handleSearch={handleChangeSearch}
+            enableRowActions
+            columnRowActionsSize={100}
+            renderRowActions={({ row }) => renderRowActions(row)}
+            searchPlaceholder="Cari berdasarkan deskripsi"
+          />
         </Stack>
-
-        <CashDetails endDate={endDate} startDate={startDate} />
-
-        <CustomTable
-          columns={columns}
-          {...tableEmptyStates}
-          renderMobileCard={renderMobileCard}
-          data={data?.items ?? []}
-          filterComponents={
-            <BoxFlex>
-              <CustomFilterChip<CashTransactionType>
-                label="Jenis Transaksi"
-                value={type}
-                options={[
-                  { label: "Semua" },
-                  ...cashTransactionTypeOptions.map((value) => ({
-                    label: cashTransactionTypeLabels[value],
-                    value,
-                  })),
-                ]}
-                onChange={handleChangeType}
-              />
-            </BoxFlex>
-          }
-          hasActiveFilters={Boolean(search.trim() || type)}
-          isLoading={isLoading}
-          isError={isError}
-          page={data?.pagination?.page ?? defaultParameter.page}
-          size={data?.pagination?.size ?? defaultParameter.size}
-          totalRows={data?.pagination?.total}
-          totalPages={data?.pagination?.totalPages}
-          handleChangePage={handleChangePage}
-          initialState={{
-            columnVisibility: { createdAt: false, updatedAt: false },
-          }}
-          sortBy={{
-            direction: getSortDirection(sortBy),
-            id: removeSortByDirection(sortBy),
-          }}
-          onSortChange={handleChangeSort}
-          handleResetFilter={handleResetFilter}
-          search={search}
-          handleSearch={handleChangeSearch}
-          enableRowActions
-          columnRowActionsSize={100}
-          renderRowActions={({ row }) => renderRowActions(row)}
-          searchPlaceholder="Cari berdasarkan deskripsi"
-        />
       </Stack>
     </Box>
   );

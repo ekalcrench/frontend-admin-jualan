@@ -184,38 +184,38 @@ function ModifierGroupDetail({ modifierGroupId }: { modifierGroupId: string }) {
         assignedProducts={group.products}
       />
 
-      <Stack spacing={4}>
-        <Stack spacing={1}>
-          <PageTitle
-            title={
-              <BoxFlex
-                sx={{ gap: "10px", flexWrap: "wrap", alignItems: "center" }}
+      <Stack spacing={1} sx={{ overflow: "visible" }}>
+        <PageTitle
+          title={
+            <BoxFlex
+              sx={{ gap: "10px", flexWrap: "wrap", alignItems: "center" }}
+            >
+              <Typography variant="h5">{group.name}</Typography>
+              <Chip
+                label={group.isActive ? "Aktif" : "Nonaktif"}
+                size="small"
+                color={group.isActive ? "success" : "default"}
+                variant={group.isActive ? "filled" : "outlined"}
+              />
+            </BoxFlex>
+          }
+          subTitle={group.description || "Belum ada deskripsi"}
+          enableBackButton
+          addButton={
+            canManage && (
+              <Button
+                variant="contained"
+                startIcon={<EditIcon />}
+                onClick={() => setIsGroupFormOpen(true)}
+                sx={{ width: { xs: "100%", sm: "auto" }, flexShrink: 0 }}
               >
-                <Typography variant="h5">{group.name}</Typography>
-                <Chip
-                  label={group.isActive ? "Aktif" : "Nonaktif"}
-                  size="small"
-                  color={group.isActive ? "success" : "default"}
-                  variant={group.isActive ? "filled" : "outlined"}
-                />
-              </BoxFlex>
-            }
-            subTitle={group.description || "Belum ada deskripsi"}
-            enableBackButton
-            addButton={
-              canManage && (
-                <Button
-                  variant="contained"
-                  startIcon={<EditIcon />}
-                  onClick={() => setIsGroupFormOpen(true)}
-                  sx={{ width: { xs: "100%", sm: "auto" }, flexShrink: 0 }}
-                >
-                  Edit Grup
-                </Button>
-              )
-            }
-          />
+                Edit Grup
+              </Button>
+            )
+          }
+        />
 
+        <Stack spacing={4}>
           <BoxFlex sx={{ flexWrap: "wrap", gap: "4px" }}>
             <Chip
               label={`${options.length} opsi`}
@@ -239,28 +239,28 @@ function ModifierGroupDetail({ modifierGroupId }: { modifierGroupId: string }) {
               variant="outlined"
             />
           </BoxFlex>
+
+          <ModifierOptionsSection
+            options={options}
+            canManage={canManage}
+            isReorderPending={reorderOptions.isPending}
+            statusPendingId={statusPendingId}
+            deletePendingId={deletePendingId}
+            onAdd={handleClickAddOption}
+            onEdit={handleClickEditOption}
+            onToggleActive={handleClickToggleOptionActive}
+            onDelete={handleClickDeleteOption}
+            onMove={handleMoveOption}
+          />
+
+          <AssignedProductsSection
+            products={group.products}
+            canManage={canManage}
+            removingProductId={removingProductId}
+            onOpenAssign={() => setIsAssignDialogOpen(true)}
+            onRemove={handleClickRemoveProduct}
+          />
         </Stack>
-
-        <ModifierOptionsSection
-          options={options}
-          canManage={canManage}
-          isReorderPending={reorderOptions.isPending}
-          statusPendingId={statusPendingId}
-          deletePendingId={deletePendingId}
-          onAdd={handleClickAddOption}
-          onEdit={handleClickEditOption}
-          onToggleActive={handleClickToggleOptionActive}
-          onDelete={handleClickDeleteOption}
-          onMove={handleMoveOption}
-        />
-
-        <AssignedProductsSection
-          products={group.products}
-          canManage={canManage}
-          removingProductId={removingProductId}
-          onOpenAssign={() => setIsAssignDialogOpen(true)}
-          onRemove={handleClickRemoveProduct}
-        />
       </Stack>
     </Box>
   );

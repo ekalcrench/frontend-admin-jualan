@@ -92,6 +92,7 @@ export default function SalesPage() {
       variant="contained"
       startIcon={<AddIcon />}
       onClick={handleClickAddForm}
+      fullWidth
     >
       Tambah Penjualan
     </Button>
@@ -389,55 +390,55 @@ export default function SalesPage() {
         id={editingOrderId}
       />
 
-      <Stack spacing={4}>
-        <Stack spacing={3}>
-          <PageTitle
-            title="Penjualan"
-            subTitle="Mengelola dan melihat keseluruhan transaksi penjualan produk"
-            addButton={renderAddButton()}
-          />
+      <Stack spacing={{ xs: 1, sm: 3 }} sx={{ overflow: "visible" }}>
+        <PageTitle
+          title="Penjualan"
+          subTitle="Mengelola dan melihat keseluruhan transaksi penjualan produk"
+          addButton={renderAddButton()}
+        />
 
+        <Stack spacing={4}>
           <ReportDate
             endDate={endDate}
             startDate={startDate}
             setEndDate={setEndDate}
             setStartDate={setStartDate}
           />
+
+          <SalesOverview endDate={endDate} startDate={startDate} />
+
+          <CustomTable
+            columns={columns}
+            {...tableEmptyStates}
+            renderMobileCard={renderMobileCard}
+            data={data?.items ?? []}
+            filterComponents={renderFilters()}
+            hasActiveFilters={Boolean(search.trim() || status || type)}
+            isLoading={isLoading}
+            isError={isError}
+            page={data?.pagination?.page}
+            size={data?.pagination?.size}
+            totalRows={data?.pagination?.total}
+            totalPages={data?.pagination?.totalPages}
+            handleChangePage={handleChangePage}
+            initialState={{
+              columnVisibility: { createdAt: false, updatedAt: false },
+            }}
+            sortBy={{
+              direction: getSortDirection(sortBy),
+              id: removeSortByDirection(sortBy),
+            }}
+            onSortChange={handleChangeSort}
+            handleResetFilter={handleResetFilter}
+            search={search}
+            handleSearch={handleChangeSearch}
+            enableRowActions
+            columnRowActionsSize={220}
+            renderRowActions={({ row }) => renderRowActions(row)}
+            renderDetailPanel={({ row }) => renderDetailPanel(row)}
+            searchPlaceholder="Cari berdasarkan nomor penjualan atau produk yang terjual"
+          />
         </Stack>
-
-        <SalesOverview endDate={endDate} startDate={startDate} />
-
-        <CustomTable
-          columns={columns}
-          {...tableEmptyStates}
-          renderMobileCard={renderMobileCard}
-          data={data?.items ?? []}
-          filterComponents={renderFilters()}
-          hasActiveFilters={Boolean(search.trim() || status || type)}
-          isLoading={isLoading}
-          isError={isError}
-          page={data?.pagination?.page}
-          size={data?.pagination?.size}
-          totalRows={data?.pagination?.total}
-          totalPages={data?.pagination?.totalPages}
-          handleChangePage={handleChangePage}
-          initialState={{
-            columnVisibility: { createdAt: false, updatedAt: false },
-          }}
-          sortBy={{
-            direction: getSortDirection(sortBy),
-            id: removeSortByDirection(sortBy),
-          }}
-          onSortChange={handleChangeSort}
-          handleResetFilter={handleResetFilter}
-          search={search}
-          handleSearch={handleChangeSearch}
-          enableRowActions
-          columnRowActionsSize={220}
-          renderRowActions={({ row }) => renderRowActions(row)}
-          renderDetailPanel={({ row }) => renderDetailPanel(row)}
-          searchPlaceholder="Cari berdasarkan nomor penjualan atau produk yang terjual"
-        />
       </Stack>
     </Box>
   );
