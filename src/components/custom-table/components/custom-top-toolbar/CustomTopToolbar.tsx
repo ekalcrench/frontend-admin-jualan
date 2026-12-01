@@ -37,7 +37,11 @@ export default function CustomTopToolbar<TData extends MRT_RowData>({
           />
         )}
         {isMobile && handleClickFilters && (
-          <IconButton color="primary">
+          <IconButton
+            color="primary"
+            onClick={handleClickFilters}
+            aria-label="Filter"
+          >
             <FilterAltRoundedIcon />
           </IconButton>
         )}
@@ -55,7 +59,12 @@ export default function CustomTopToolbar<TData extends MRT_RowData>({
       </BoxFlex>
 
       {isMobile && showResetFilter && (
-        <IconButton color="primary" edge="end">
+        <IconButton
+          color="primary"
+          edge="end"
+          onClick={handleResetFilter}
+          aria-label="Reset"
+        >
           <RestartAltRoundedIcon />
         </IconButton>
       )}
