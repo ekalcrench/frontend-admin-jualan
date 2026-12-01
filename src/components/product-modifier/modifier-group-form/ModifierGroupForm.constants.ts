@@ -10,35 +10,32 @@ export const modifierGroupFormSchema = z
       .string()
       .trim()
       .min(1, "Masukkan nama grup variasi")
-      .max(255, "Nama grup variasi maksimal 255 karakter"),
-    description: z
-      .string()
-      .max(2000, "Deskripsi maksimal 2000 karakter")
-      .optional(),
+      .max(255, "Maksimal 255 karakter"),
+    description: z.string().max(2000, "Maksimal 2000 karakter").optional(),
     isRequired: z.boolean(),
     isMultiple: z.boolean(),
-    minSelection: z
-      .number("Masukkan jumlah minimum")
-      .min(0, "Jumlah minimum tidak boleh negatif")
-      .refine(
-        (value) => Number.isInteger(value),
-        "Jumlah minimum harus bilangan bulat",
-      ),
-    maxSelection: z
-      .number("Masukkan jumlah maksimum")
-      .min(0, "Jumlah maksimum tidak boleh negatif")
-      .refine(
-        (value) => Number.isInteger(value),
-        "Jumlah maksimum harus bilangan bulat",
-      ),
+    minSelection: z.number("Required").nullable(),
+    maxSelection: z.number("Required").min(0, "Harus > 0"),
     isActive: z.boolean(),
   })
   .superRefine((values, context) => {
-    if (values.isRequired && values.minSelection < 1) {
+    if (values.minSelection === null) {
       context.addIssue({
         code: "custom",
         path: ["minSelection"],
-        message: "Grup wajib dipilih, jumlah minimum minimal 1",
+        message: values.isRequired ? "Harus > 0" : "Required",
+      });
+    } else if (values.isRequired && values.minSelection < 1) {
+      context.addIssue({
+        code: "custom",
+        path: ["minSelection"],
+        message: "Harus > 0",
+      });
+    } else if (values.minSelection < 0) {
+      context.addIssue({
+        code: "custom",
+        path: ["minSelection"],
+        message: "Harus > 0",
       });
     }
 
@@ -46,15 +43,23 @@ export const modifierGroupFormSchema = z
       context.addIssue({
         code: "custom",
         path: ["maxSelection"],
-        message: "Pilihan tunggal hanya boleh memiliki maksimal 1 opsi",
+        message: "Maksimal 1",
       });
     }
 
-    if (values.maxSelection < values.minSelection) {
+    if (
+      values.minSelection !== null &&
+      values.maxSelection < values.minSelection
+    ) {
+      context.addIssue({
+        code: "custom",
+        path: ["minSelection"],
+        message: "Maksimum > minimum",
+      });
       context.addIssue({
         code: "custom",
         path: ["maxSelection"],
-        message: "Jumlah maksimum tidak boleh lebih kecil dari minimum",
+        message: "Maksimum > minimum",
       });
     }
   });

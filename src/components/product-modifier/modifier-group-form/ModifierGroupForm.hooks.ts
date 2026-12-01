@@ -85,10 +85,16 @@ export default function useModifierGroupForm(props: ModifierGroupFormProps) {
       const expectedMin = isRequired ? 1 : 0;
 
       if (maxSelection !== 1) {
-        setValue("maxSelection", 1);
+        setValue("maxSelection", 1, {
+          shouldValidate: true,
+          shouldTouch: true,
+        });
       }
       if (minSelection !== expectedMin) {
-        setValue("minSelection", expectedMin);
+        setValue("minSelection", expectedMin, {
+          shouldValidate: true,
+          shouldTouch: true,
+        });
       }
       return;
     }
@@ -96,15 +102,12 @@ export default function useModifierGroupForm(props: ModifierGroupFormProps) {
     const safeMin = minSelection ?? 0;
     const safeMax = maxSelection ?? 1;
 
-    if (isRequired && safeMin < 1) {
-      setValue("minSelection", 1);
-    }
     if (safeMax < 1) {
-      setValue("maxSelection", Math.max(safeMin, 1));
+      setValue("maxSelection", Math.max(safeMin, 1), {
+        shouldValidate: true,
+        shouldTouch: true,
+      });
       return;
-    }
-    if (safeMax < safeMin) {
-      setValue("maxSelection", safeMin);
     }
   }, [
     props.open,
