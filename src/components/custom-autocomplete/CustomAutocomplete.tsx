@@ -74,16 +74,14 @@ export default function CustomAutocomplete<Field extends FieldValues, Option>({
                     required={required}
                     fullWidth
                     sx={{
-                      height:
-                        size === "small"
-                          ? "48px !important"
-                          : "54px !important",
-                      "& input": {
-                        height:
-                          size === "small"
-                            ? "48px !important"
-                            : "54px !important",
-                      },
+                      ...(size === "small" && {
+                        "& .MuiAutocomplete-inputRoot": {
+                          height: "48px",
+                        },
+                        "& .MuiAutocomplete-input": {
+                          height: "48px",
+                        },
+                      }),
                       ...textFieldProps?.sx,
                     }}
                   />

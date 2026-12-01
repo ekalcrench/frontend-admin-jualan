@@ -246,6 +246,9 @@ let theme = createTheme({
           // padding: "0px !important",
           paddingLeft: "14px !important",
           boxSizing: "border-box",
+          [breakpoints.down(600)]: {
+            height: "48px",
+          },
         }),
         inputRoot: ({ theme: { breakpoints } }) => ({
           // paddingTop: "0px",
