@@ -72,6 +72,7 @@ function AppLayoutContent({ children }: { children?: React.ReactNode }) {
         isOpen={confirmation.isOpen}
         message={confirmation.message}
         title={confirmation.title}
+        confirmColor={confirmation.confirmColor}
         confirmText={confirmation.confirmText}
         cancelText={confirmation.cancelText}
         dialogProps={confirmation.dialogProps}

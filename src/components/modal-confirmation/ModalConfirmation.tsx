@@ -12,6 +12,7 @@ import WarningIcon from "@mui/icons-material/Warning";
 
 export default function ModalConfirmation({
   cancelText,
+  confirmColor,
   confirmText,
   message,
   title,
@@ -38,10 +39,14 @@ export default function ModalConfirmation({
       </BoxCenter>
 
       <ActionsDialogWarning>
-        <Button onClick={onCancel} color="error" sx={{ width: "6rem" }}>
+        <Button onClick={onCancel} variant="outlined" sx={{ width: "6rem" }}>
           {cancelText ?? "No"}
         </Button>
-        <Button onClick={onConfirm} sx={{ width: "6rem", marginLeft: "1rem" }}>
+        <Button
+          onClick={onConfirm}
+          color={confirmColor ?? "success"}
+          sx={{ width: "6rem", marginLeft: "1rem" }}
+        >
           {confirmText ?? "Yes"}
         </Button>
       </ActionsDialogWarning>
