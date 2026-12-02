@@ -1,4 +1,4 @@
-import { styled, SwipeableDrawer, SwipeableDrawerProps } from "@mui/material";
+import { Drawer, DrawerProps, styled } from "@mui/material";
 import { FormDrawerSize } from "./FormDrawer.types";
 
 const drawerWidths: Record<FormDrawerSize, string> = {
@@ -7,9 +7,9 @@ const drawerWidths: Record<FormDrawerSize, string> = {
   large: "560px",
 };
 
-export const CustomFormDrawer = styled(SwipeableDrawer, {
+export const CustomFormDrawer = styled(Drawer, {
   shouldForwardProp: (prop) => prop !== "size",
-})<SwipeableDrawerProps & { size?: FormDrawerSize }>(
+})<DrawerProps & { size?: FormDrawerSize }>(
   ({ size = "small", theme: { palette, breakpoints } }) => ({
     "& .MuiDrawer-paper": {
       width: drawerWidths[size],

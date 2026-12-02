@@ -1,8 +1,9 @@
 import type { InventoryLotResponse } from "@/types/inventoryLot";
-import type { SwipeableDrawerProps } from "@mui/material";
+import type { DrawerProps } from "@mui/material";
 import type { Dispatch } from "react";
 
-export interface InventoryLotFormProps extends SwipeableDrawerProps {
+export interface InventoryLotFormProps extends DrawerProps {
+  onOpen?: () => void;
   setIsFormOpen: Dispatch<boolean>;
   lot: InventoryLotResponse;
 }

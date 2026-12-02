@@ -6,6 +6,7 @@ import CloseIcon from "@mui/icons-material/Close";
 export default function FormDrawer({
   title,
   disableCloseOnOutsideInteraction,
+  onOpen: _onOpen,
   onClose,
   children,
   formProps,
@@ -43,7 +44,7 @@ export default function FormDrawer({
           <IconButton
             type="button"
             aria-label="Close drawer"
-            onClick={(e) => onClose?.(e)}
+            onClick={(e) => onClose?.(e, "backdropClick")}
           >
             <CloseIcon />
           </IconButton>

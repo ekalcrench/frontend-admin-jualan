@@ -9,10 +9,12 @@ import {
   Card,
   CardContent,
   Chip,
+  Collapse,
   Divider,
   Grid,
   IconButton,
   Stack,
+  Tooltip,
   Typography,
 } from "@mui/material";
 import type { MRT_Row } from "material-react-table";
@@ -34,8 +36,15 @@ import useAuthStore from "@/store/auth-store";
 import { userOrganizationRole } from "@/constants/user";
 import PageTitle from "@/components/page-title";
 import ProductOverview from "./components/product-overview";
+import { useState } from "react";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import ExpandLessIcon from "@mui/icons-material/ExpandLess";
 
 export default function ProductsPage() {
+  const [expandedProductIds, setExpandedProductIds] = useState<Set<string>>(
+    () => new Set(),
+  );
+
   const {
     columns,
     data,
@@ -86,39 +95,47 @@ export default function ProductsPage() {
 
   const renderProductActions = (product: ProductResponse) => (
     <BoxFlexEnd>
-      <IconButton
-        aria-label={`Edit product ${product.name}`}
-        onClick={() => handleClickEditForm(product.id)}
-      >
-        <EditIcon />
-      </IconButton>
-      {canManage && (
+      <Tooltip title="Edit produk">
         <IconButton
-          aria-label={
-            product.isActive
-              ? `Nonaktifkan produk ${product.name}`
-              : `Aktifkan produk ${product.name}`
-          }
-          onClick={() => handleClickToggleActive(product)}
-          color={product.isActive ? "warning" : "success"}
-          loading={
-            editProduct.isPending && editProduct.variables?.id === product.id
-          }
+          aria-label={`Edit product ${product.name}`}
+          onClick={() => handleClickEditForm(product.id)}
         >
-          {product.isActive ? <ToggleOnIcon /> : <ToggleOffIcon />}
+          <EditIcon />
         </IconButton>
+      </Tooltip>
+      {canManage && (
+        <Tooltip
+          title={product.isActive ? "Nonaktifkan produk" : "Aktifkan produk"}
+        >
+          <IconButton
+            aria-label={
+              product.isActive
+                ? `Nonaktifkan produk ${product.name}`
+                : `Aktifkan produk ${product.name}`
+            }
+            onClick={() => handleClickToggleActive(product)}
+            color={product.isActive ? "warning" : "success"}
+            loading={
+              editProduct.isPending && editProduct.variables?.id === product.id
+            }
+          >
+            {product.isActive ? <ToggleOnIcon /> : <ToggleOffIcon />}
+          </IconButton>
+        </Tooltip>
       )}
       {canDelete && (
-        <IconButton
-          aria-label={`Delete product ${product.name}`}
-          onClick={() => handleClickDelete(product.id)}
-          color="error"
-          loading={
-            deleteProduct.isPending && deleteProduct.variables === product.id
-          }
-        >
-          <DeleteIcon />
-        </IconButton>
+        <Tooltip title="Hapus produk">
+          <IconButton
+            aria-label={`Delete product ${product.name}`}
+            onClick={() => handleClickDelete(product.id)}
+            color="error"
+            loading={
+              deleteProduct.isPending && deleteProduct.variables === product.id
+            }
+          >
+            <DeleteIcon />
+          </IconButton>
+        </Tooltip>
       )}
     </BoxFlexEnd>
   );
@@ -217,9 +234,10 @@ export default function ProductsPage() {
     const totalCapital = calculateProductCapitalCost(
       product.productIngredients,
     );
+    const isIngredientsExpanded = expandedProductIds.has(product.id);
 
     return (
-      <Card variant="outlined" sx={{ borderRadius: "16px" }}>
+      <Card variant="outlined" sx={{ borderWidth: "1px" }}>
         <CardContent sx={{ padding: "16px !important" }}>
           <BoxFlexSpaceBetween sx={{ alignItems: "flex-start", gap: 1 }}>
             <Typography sx={{ fontWeight: 600, minWidth: 0 }}>
@@ -232,11 +250,75 @@ export default function ProductsPage() {
               variant={product.isActive ? "filled" : "outlined"}
             />
           </BoxFlexSpaceBetween>
+
+          {product.productIngredients.length > 0 && (
+            <>
+              <Divider sx={{ my: 1.5 }} />
+
+              <BoxFlexSpaceBetween>
+                <Typography variant="body2">
+                  {product.productIngredients.length} bahan
+                </Typography>
+                <Button
+                  variant="text"
+                  size="small"
+                  sx={{ margin: "-10px" }}
+                  onClick={() =>
+                    setExpandedProductIds((current) => {
+                      const next = new Set(current);
+                      if (next.has(product.id)) next.delete(product.id);
+                      else next.add(product.id);
+                      return next;
+                    })
+                  }
+                  aria-expanded={isIngredientsExpanded}
+                  endIcon={
+                    isIngredientsExpanded ? (
+                      <ExpandLessIcon />
+                    ) : (
+                      <ExpandMoreIcon />
+                    )
+                  }
+                >
+                  {isIngredientsExpanded ? "Sembunyikan" : "Lihat Semua"}
+                </Button>
+              </BoxFlexSpaceBetween>
+            </>
+          )}
+
+          <Collapse
+            in={isIngredientsExpanded && product.productIngredients.length > 0}
+          >
+            <Box>
+              <Divider sx={{ my: 1.5 }} />
+
+              <Stack spacing={0.5} sx={{ paddingX: "12px" }}>
+                {product.productIngredients.map((ingredient) => (
+                  <BoxFlexSpaceBetween key={ingredient.id} sx={{ gap: 1 }}>
+                    <Typography variant="caption">
+                      {ingredient.inventoryItem.name}
+                    </Typography>
+                    <Typography
+                      variant="caption"
+                      sx={{ color: "text.secondary" }}
+                    >
+                      {`${ingredient.quantity.toLocaleString("id-ID")} ${inventoryUnitLabels[ingredient.inventoryItem.unit]}`}
+                    </Typography>
+                  </BoxFlexSpaceBetween>
+                ))}
+              </Stack>
+            </Box>
+          </Collapse>
+
+          <Divider sx={{ my: 1.5 }} />
+
           <Stack spacing={0.75} sx={{ mt: 1.5 }}>
             <BoxFlexSpaceBetween>
-              <Typography variant="body2">Harga jual</Typography>
+              <Typography variant="body2">Stok</Typography>
               <Typography variant="body2">
-                {currencyFormatter.format(product.sellingPrice)}
+                {product.stock === null
+                  ? "Tidak terbatas"
+                  : product.stock.toLocaleString("id-ID")}
               </Typography>
             </BoxFlexSpaceBetween>
             <BoxFlexSpaceBetween>
@@ -246,35 +328,17 @@ export default function ProductsPage() {
               </Typography>
             </BoxFlexSpaceBetween>
             <BoxFlexSpaceBetween>
-              <Typography variant="body2">Stok</Typography>
-              <Typography variant="body2">
-                {product.stock === null
-                  ? "Tidak terbatas"
-                  : product.stock.toLocaleString("id-ID")}
+              <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                Harga jual
+              </Typography>
+              <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                {currencyFormatter.format(product.sellingPrice)}
               </Typography>
             </BoxFlexSpaceBetween>
-            <Typography variant="body2" color="text.secondary">
-              {product.productIngredients.length} bahan
-            </Typography>
           </Stack>
-          {product.productIngredients.length > 0 && (
-            <>
-              <Divider sx={{ my: 1.5 }} />
-              <Stack spacing={0.5}>
-                {product.productIngredients.map((ingredient) => (
-                  <BoxFlexSpaceBetween key={ingredient.id} sx={{ gap: 1 }}>
-                    <Typography variant="body2">
-                      {ingredient.inventoryItem.name}
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary">
-                      {`${ingredient.quantity.toLocaleString("id-ID")} ${inventoryUnitLabels[ingredient.inventoryItem.unit]}`}
-                    </Typography>
-                  </BoxFlexSpaceBetween>
-                ))}
-              </Stack>
-            </>
-          )}
+
           <Divider sx={{ my: 1.5 }} />
+
           {renderProductActions(product)}
         </CardContent>
       </Card>

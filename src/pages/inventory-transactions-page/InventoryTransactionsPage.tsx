@@ -1,4 +1,12 @@
-import { Box, Card, CardContent, Chip, Stack, Typography } from "@mui/material";
+import {
+  Box,
+  Card,
+  CardContent,
+  Chip,
+  Divider,
+  Stack,
+  Typography,
+} from "@mui/material";
 import CustomTable, {
   createCustomTableEmptyStates,
 } from "@/components/custom-table";
@@ -13,6 +21,7 @@ import {
 } from "@/constants/inventoryTransaction";
 import { currencyFormatter } from "@/utils/currency";
 import { formatLocalDate } from "@/utils/dateTime";
+import { BoxFlexSpaceBetween } from "@/styled/CustomBox";
 
 export default function InventoryTransactionsPage() {
   const {
@@ -36,9 +45,9 @@ export default function InventoryTransactionsPage() {
   });
 
   const renderMobileCard = (transaction: InventoryTransactionResponse) => (
-    <Card variant="outlined" sx={{ borderRadius: "16px" }}>
+    <Card variant="outlined" sx={{ borderWidth: "1px" }}>
       <CardContent sx={{ padding: "16px !important" }}>
-        <Box sx={{ display: "flex", justifyContent: "space-between", gap: 1 }}>
+        <BoxFlexSpaceBetween sx={{ gap: 1, alignItems: "flex-start" }}>
           <Typography sx={{ fontWeight: 600, minWidth: 0 }}>
             {transaction.inventoryItem.name}
           </Typography>
@@ -47,46 +56,54 @@ export default function InventoryTransactionsPage() {
             color={inventoryTransactionTypeColors[transaction.type]}
             size="small"
           />
-        </Box>
-        <Stack spacing={0.75} sx={{ mt: 1.5 }}>
-          <Box
-            sx={{ display: "flex", justifyContent: "space-between", gap: 1 }}
-          >
-            <Typography variant="body2">Jumlah</Typography>
-            <Typography variant="body2" sx={{ fontWeight: 600 }}>
-              {inventoryTransactionQuantity(
-                transaction.type,
-                transaction.quantity,
-                transaction.inventoryItem.unit,
-              )}
-            </Typography>
-          </Box>
+        </BoxFlexSpaceBetween>
+
+        <Box sx={{ mt: 1.5 }}>
           <Typography variant="body2">
             Tanggal: {formatLocalDate(transaction.createdAt)}
           </Typography>
-          {transaction.referenceId && (
-            <Typography variant="body2" color="text.secondary">
-              Referensi: {transaction.referenceId}
-            </Typography>
-          )}
+        </Box>
+
+        <Divider sx={{ my: 1.5 }} />
+
+        <Stack spacing={0.5}>
           {transaction.unitCost !== undefined && (
-            <Typography variant="body2">
-              Harga per satuan: {currencyFormatter.format(transaction.unitCost)}
-            </Typography>
+            <BoxFlexSpaceBetween sx={{ gap: 1 }}>
+              <Typography variant="body2">Harga per satuan</Typography>
+              <Typography variant="body2">
+                {currencyFormatter.format(transaction.unitCost)}
+              </Typography>
+            </BoxFlexSpaceBetween>
           )}
           {transaction.totalCost !== undefined && (
-            <Typography variant="body2">
-              Total harga: {currencyFormatter.format(transaction.totalCost)}
-            </Typography>
+            <BoxFlexSpaceBetween sx={{ gap: 1 }}>
+              <Typography variant="body2">Total harga</Typography>
+              <Typography variant="body2">
+                {currencyFormatter.format(transaction.totalCost)}
+              </Typography>
+            </BoxFlexSpaceBetween>
           )}
         </Stack>
+
+        <Divider sx={{ my: 1.5 }} />
+
+        <BoxFlexSpaceBetween sx={{ gap: 1 }}>
+          <Typography variant="body2">Jumlah</Typography>
+          <Typography variant="body2" sx={{ fontWeight: 600 }}>
+            {inventoryTransactionQuantity(
+              transaction.type,
+              transaction.quantity,
+              transaction.inventoryItem.unit,
+            )}
+          </Typography>
+        </BoxFlexSpaceBetween>
       </CardContent>
     </Card>
   );
 
   return (
     <Box>
-      <Stack spacing={4}>
+      <Stack spacing={{ xs: 1, sm: 3 }} sx={{ overflow: "visible" }}>
         <PageTitle
           title="Riwayat Inventaris"
           subTitle="Melihat catatan perubahan stok barang, mulai dari barang masuk, barang keluar, hingga proses produksi"

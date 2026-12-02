@@ -6,6 +6,7 @@ import {
   Divider,
   IconButton,
   Stack,
+  Tooltip,
   Typography,
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
@@ -22,6 +23,7 @@ import EditIcon from "@mui/icons-material/Edit";
 import useAuthStore from "@/store/auth-store/authStore";
 import { userRole } from "@/constants/user";
 import PageTitle from "@/components/page-title";
+import { TypographyTab } from "@/styled/CustomTypography";
 
 export default function UmkmPage() {
   const {
@@ -72,55 +74,73 @@ export default function UmkmPage() {
       <BoxFlex>
         {(userState?.role === userRole.SUPER_ADMIN ||
           userState?.role === userRole.ADMIN) && (
-          <IconButton onClick={() => handleClickEditForm(id)}>
-            <EditIcon />
-          </IconButton>
+          <Tooltip title="Edit UMKM">
+            <IconButton
+              aria-label={`Edit UMKM ${id}`}
+              onClick={() => handleClickEditForm(id)}
+            >
+              <EditIcon />
+            </IconButton>
+          </Tooltip>
         )}
 
         {userState?.role === userRole.SUPER_ADMIN && (
-          <IconButton
-            onClick={() => handleClickDelete(id)}
-            color="error"
-            loading={
-              deleteOrganization.isPending &&
-              deleteOrganization.variables === id
-            }
-          >
-            <DeleteIcon />
-          </IconButton>
+          <Tooltip title="Hapus UMKM">
+            <IconButton
+              aria-label={`Hapus UMKM ${id}`}
+              onClick={() => handleClickDelete(id)}
+              color="error"
+              loading={
+                deleteOrganization.isPending &&
+                deleteOrganization.variables === id
+              }
+            >
+              <DeleteIcon />
+            </IconButton>
+          </Tooltip>
         )}
       </BoxFlex>
     );
   };
 
   const renderMobileCard = (organization: OrganizationResponse) => (
-    <Card variant="outlined" sx={{ borderRadius: "16px" }}>
+    <Card variant="outlined" sx={{ borderWidth: "1px" }}>
       <CardContent sx={{ padding: "16px !important" }}>
         <Typography sx={{ fontWeight: 600 }}>{organization.name}</Typography>
+
         {organization.username && (
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" sx={{ color: "text.secondary" }}>
             @{organization.username}
           </Typography>
         )}
-        <Stack spacing={0.75} sx={{ mt: 1.5 }}>
-          <Typography variant="body2">{organization.email}</Typography>
-          <Typography variant="body2">{organization.phone}</Typography>
-          <Typography variant="body2">{organization.address}</Typography>
+
+        <Stack spacing={0.5} sx={{ mt: 1.5 }}>
+          <Typography variant="body2">Email: {organization.email}</Typography>
+          <Typography variant="body2">No. Hp: {organization.phone}</Typography>
+          <Typography variant="body2">
+            Alamat: {organization.address}
+          </Typography>
         </Stack>
+
         {organization.socialMedias.length > 0 && (
-          <Stack spacing={0.5} sx={{ mt: 1 }}>
-            {organization.socialMedias.map((socialMedia) => (
-              <Typography
-                key={socialMedia.id}
-                variant="body2"
-                color="text.secondary"
-              >
-                {`${socialMedia.platform}: ${socialMedia.username}`}
-              </Typography>
-            ))}
-          </Stack>
+          <>
+            <Divider sx={{ my: 1.5 }} />
+            <Stack spacing={0.5}>
+              {organization.socialMedias.map((socialMedia) => (
+                <Typography
+                  key={socialMedia.id}
+                  variant="body2"
+                  sx={{ color: "text.secondary" }}
+                >
+                  {`${socialMedia.platform}: ${socialMedia.username}`}
+                </Typography>
+              ))}
+            </Stack>
+          </>
         )}
+
         <Divider sx={{ my: 1.5 }} />
+
         <BoxFlex sx={{ justifyContent: "flex-end" }}>
           {renderRowActions(organization.id)}
         </BoxFlex>

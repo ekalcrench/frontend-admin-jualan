@@ -165,18 +165,12 @@ export default function ModifierSelectionDialog(
       </DialogTitle>
 
       <DialogContent dividers>
-        <BoxFlexSpaceBetween
-          sx={{ alignItems: "flex-start", gap: "12px", marginBottom: "8px" }}
-        >
-          <Box sx={{ minWidth: 0 }}>
-            <Typography sx={{ fontWeight: 600 }}>
-              {props.productName}
-            </Typography>
-            <Typography variant="body2" sx={{ color: "text.secondary" }}>
-              Harga dasar {currencyFormatter.format(props.basePrice)}
-            </Typography>
-          </Box>
-        </BoxFlexSpaceBetween>
+        <Box>
+          <Typography sx={{ fontWeight: 500 }}>{props.productName}</Typography>
+          <Typography variant="body2" sx={{ color: "text.secondary" }}>
+            Harga: {currencyFormatter.format(props.basePrice)}
+          </Typography>
+        </Box>
 
         <Divider sx={{ marginY: "16px" }} />
 

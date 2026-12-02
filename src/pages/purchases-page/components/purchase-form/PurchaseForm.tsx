@@ -124,8 +124,8 @@ export default function PurchaseForm(props: PurchaseFormProps) {
                 }}
               />
 
-              <Grid container columnSpacing={1.5}>
-                <Grid size={{ xs: 12, sm: 3 }}>
+              <Grid container columnSpacing={{ xs: 1, sm: 1.5 }}>
+                <Grid size={3}>
                   <CustomInputNumber
                     name={`purchaseItems.${index}.quantity`}
                     control={control}
@@ -135,7 +135,7 @@ export default function PurchaseForm(props: PurchaseFormProps) {
                     disabled={isLoading}
                   />
                 </Grid>
-                <Grid size={{ xs: 12, sm: 4 }}>
+                <Grid size={4}>
                   <CustomInputNumber
                     name={`purchaseItems.${index}.packageSize`}
                     control={control}
@@ -150,7 +150,7 @@ export default function PurchaseForm(props: PurchaseFormProps) {
                     disabled={isLoading}
                   />
                 </Grid>
-                <Grid size={{ xs: 12, sm: 5 }}>
+                <Grid size={5}>
                   <CustomInputNumber
                     name={`purchaseItems.${index}.totalCost`}
                     control={control}

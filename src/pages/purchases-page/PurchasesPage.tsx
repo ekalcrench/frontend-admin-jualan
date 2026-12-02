@@ -12,6 +12,7 @@ import {
   Grid,
   IconButton,
   Stack,
+  Tooltip,
   Typography,
 } from "@mui/material";
 import CustomTable, {
@@ -109,38 +110,44 @@ export default function PurchasesPage() {
           >
             Finalize
           </Button>
-          <IconButton
-            aria-label={`Edit purchase ${purchase.invoiceNumber ?? purchase.id}`}
-            onClick={() => handleClickEditForm(purchase.id)}
-          >
-            <EditIcon />
-          </IconButton>
-          <IconButton
-            aria-label={`Delete purchase ${purchase.invoiceNumber ?? purchase.id}`}
-            onClick={() => handleClickDelete(purchase.id)}
-            color="error"
-            loading={
-              deletePurchase.isPending &&
-              deletePurchase.variables === purchase.id
-            }
-          >
-            <DeleteIcon />
-          </IconButton>
+          <Tooltip title="Edit pembelian">
+            <IconButton
+              aria-label={`Edit purchase ${purchase.invoiceNumber ?? purchase.id}`}
+              onClick={() => handleClickEditForm(purchase.id)}
+            >
+              <EditIcon />
+            </IconButton>
+          </Tooltip>
+          <Tooltip title="Hapus pembelian">
+            <IconButton
+              aria-label={`Delete purchase ${purchase.invoiceNumber ?? purchase.id}`}
+              onClick={() => handleClickDelete(purchase.id)}
+              color="error"
+              loading={
+                deletePurchase.isPending &&
+                deletePurchase.variables === purchase.id
+              }
+            >
+              <DeleteIcon />
+            </IconButton>
+          </Tooltip>
         </>
       )}
       {purchase.status === purchaseStatus.FINALIZED &&
         organization?.role === userOrganizationRole.OWNER && (
-          <IconButton
-            aria-label={`Delete purchase ${purchase.invoiceNumber ?? purchase.id}`}
-            onClick={() => handleClickDelete(purchase.id)}
-            color="error"
-            loading={
-              deletePurchase.isPending &&
-              deletePurchase.variables === purchase.id
-            }
-          >
-            <DeleteIcon />
-          </IconButton>
+          <Tooltip title="Hapus pembelian">
+            <IconButton
+              aria-label={`Delete purchase ${purchase.invoiceNumber ?? purchase.id}`}
+              onClick={() => handleClickDelete(purchase.id)}
+              color="error"
+              loading={
+                deletePurchase.isPending &&
+                deletePurchase.variables === purchase.id
+              }
+            >
+              <DeleteIcon />
+            </IconButton>
+          </Tooltip>
         )}
     </BoxFlexEnd>
   );
@@ -227,14 +234,14 @@ export default function PurchasesPage() {
     );
 
     return (
-      <Card variant="outlined" sx={{ borderRadius: "16px" }}>
+      <Card variant="outlined" sx={{ borderWidth: "1px" }}>
         <CardContent sx={{ padding: "16px !important" }}>
           <BoxFlexSpaceBetween sx={{ alignItems: "flex-start", gap: 1 }}>
             <Box sx={{ minWidth: 0 }}>
               <Typography sx={{ fontWeight: 600 }}>
-                {purchase.invoiceNumber || `Pembelian #${purchase.id}`}
+                {`#${purchase.invoiceNumber}`}
               </Typography>
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{ color: "text.secondary" }}>
                 {purchase.supplierName}
               </Typography>
             </Box>
@@ -244,44 +251,60 @@ export default function PurchasesPage() {
               color={purchaseStatusColorMapping[purchase.status]}
             />
           </BoxFlexSpaceBetween>
-          <Stack spacing={0.75} sx={{ mt: 1.5 }}>
+
+          <Box sx={{ mt: 1.5 }}>
             <Typography variant="body2">
               Tanggal: {formatLocalDate(purchase.purchasedAt)}
             </Typography>
-            <Typography variant="body2">
-              Jumlah barang: {purchase.purchaseItems.length}
-            </Typography>
-          </Stack>
+          </Box>
+
           {purchase.purchaseItems.length > 0 && (
             <>
               <Divider sx={{ my: 1.5 }} />
-              <Stack spacing={1}>
+              <Stack spacing={0.75}>
                 {purchase.purchaseItems.map((item) => (
-                  <BoxFlexSpaceBetween key={item.id} sx={{ gap: 1 }}>
-                    <Box sx={{ minWidth: 0 }}>
-                      <Typography variant="body2" sx={{ fontWeight: 500 }}>
-                        {item.inventoryItem.name}
+                  <Stack key={item.id}>
+                    <BoxFlexSpaceBetween sx={{ gap: 1 }}>
+                      <Box sx={{ minWidth: 0 }}>
+                        <Typography variant="body2" sx={{ fontWeight: 500 }}>
+                          {item.inventoryItem.name}
+                        </Typography>
+                      </Box>
+                      <Typography variant="body2" sx={{ flexShrink: 0 }}>
+                        {currencyFormatter.format(Number(item.totalCost))}
                       </Typography>
-                      <Typography variant="caption" color="text.secondary">
-                        {`${item.quantity} × ${item.packageSize} ${inventoryUnitLabels[item.inventoryItem.unit]}`}
-                      </Typography>
-                    </Box>
-                    <Typography variant="body2" sx={{ flexShrink: 0 }}>
-                      {currencyFormatter.format(Number(item.totalCost))}
+                    </BoxFlexSpaceBetween>
+
+                    <Typography
+                      variant="caption"
+                      sx={{ color: "text.secondary" }}
+                    >
+                      {`${item.quantity} × ${item.packageSize}${inventoryUnitLabels[item.inventoryItem.unit]}`}
                     </Typography>
-                  </BoxFlexSpaceBetween>
+                  </Stack>
                 ))}
               </Stack>
             </>
           )}
+
           <Divider sx={{ my: 1.5 }} />
+
+          <BoxFlexSpaceBetween>
+            <Typography variant="body2">Jumlah barang</Typography>
+            <Typography variant="body2">
+              {purchase.purchaseItems.length}
+            </Typography>
+          </BoxFlexSpaceBetween>
           <BoxFlexSpaceBetween>
             <Typography sx={{ fontWeight: 600 }}>Total</Typography>
             <Typography sx={{ fontWeight: 600 }}>
               {currencyFormatter.format(totalCost)}
             </Typography>
           </BoxFlexSpaceBetween>
-          <Box sx={{ mt: 1 }}>{renderPurchaseActions(purchase)}</Box>
+
+          <Divider sx={{ my: 1.5 }} />
+
+          {renderPurchaseActions(purchase)}
         </CardContent>
       </Card>
     );

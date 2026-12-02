@@ -348,24 +348,30 @@ export default function OrderForm(props: OrderFormProps) {
                 </BoxFlexSpaceBetween>
 
                 <BoxFlexSpaceBetween>
-                  <Typography variant="body2">Harga Dasar</Typography>
+                  <Typography variant="body2">Harga</Typography>
                   <Typography variant="body2">
                     {hasBasePrice ? currencyFormatter.format(basePrice) : "-"}
                   </Typography>
                 </BoxFlexSpaceBetween>
+
+                {(item?.modifiers?.length ?? 0) > 0 && (
+                  <Divider sx={{ marginY: "4px" }} />
+                )}
 
                 {(item?.modifiers ?? []).map((modifier, modifierIndex) => (
                   <BoxFlexSpaceBetween
                     key={`${modifier.modifierOptionId ?? modifier.optionName}-${modifierIndex}`}
                     sx={{ paddingLeft: "12px" }}
                   >
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography
+                      variant="caption"
+                      sx={{ color: "text.secondary" }}
+                    >
                       {modifier.groupName}: {modifier.optionName}
                     </Typography>
                     <Typography
-                      variant="body2"
-                      color="text.secondary"
-                      sx={{ whiteSpace: "nowrap" }}
+                      variant="caption"
+                      sx={{ color: "text.secondary", whiteSpace: "nowrap" }}
                     >
                       {modifier.unitPrice === 0
                         ? "Gratis"
@@ -374,25 +380,37 @@ export default function OrderForm(props: OrderFormProps) {
                   </BoxFlexSpaceBetween>
                 ))}
 
-                <BoxFlexSpaceBetween>
-                  <Typography variant="body2">Total Variasi</Typography>
-                  <Typography variant="body2">
-                    {modifierTotal === 0
-                      ? "Gratis"
-                      : `+${currencyFormatter.format(modifierTotal)}`}
-                  </Typography>
-                </BoxFlexSpaceBetween>
+                {(item?.modifiers?.length ?? 0) > 0 && (
+                  <>
+                    <BoxFlexSpaceBetween sx={{ paddingLeft: "12px" }}>
+                      <Typography variant="caption" sx={{ fontWeight: 600 }}>
+                        Total Variasi
+                      </Typography>
+                      <Typography variant="caption" sx={{ fontWeight: 600 }}>
+                        {modifierTotal === 0
+                          ? "Gratis"
+                          : `+${currencyFormatter.format(modifierTotal)}`}
+                      </Typography>
+                    </BoxFlexSpaceBetween>
+
+                    <Divider sx={{ marginY: "4px" }} />
+
+                    <BoxFlexSpaceBetween>
+                      <Typography variant="body2">Total Satuan</Typography>
+                      <Typography variant="body2">
+                        {hasBasePrice
+                          ? currencyFormatter.format(unitTotal)
+                          : "-"}
+                      </Typography>
+                    </BoxFlexSpaceBetween>
+                  </>
+                )}
 
                 <BoxFlexSpaceBetween>
-                  <Typography variant="body2">Harga Satuan</Typography>
-                  <Typography variant="body2">
-                    {hasBasePrice ? currencyFormatter.format(unitTotal) : "-"}
+                  <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                    Subtotal
                   </Typography>
-                </BoxFlexSpaceBetween>
-
-                <BoxFlexSpaceBetween>
-                  <Typography variant="body2">Subtotal</Typography>
-                  <Typography variant="body2">
+                  <Typography variant="body2" sx={{ fontWeight: 600 }}>
                     {hasBasePrice && quantity > 0
                       ? currencyFormatter.format(subtotal)
                       : "-"}

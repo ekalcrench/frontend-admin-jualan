@@ -6,6 +6,7 @@ import {
   Divider,
   IconButton,
   Stack,
+  Tooltip,
   Typography,
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
@@ -14,7 +15,7 @@ import CustomTable, {
   createCustomTableEmptyStates,
   CustomFilterChip,
 } from "@/components/custom-table";
-import { BoxFlex } from "@/styled/CustomBox";
+import { BoxFlex, BoxFlexEnd } from "@/styled/CustomBox";
 import { getSortDirection, removeSortByDirection } from "@/utils/table";
 import useInventoryItemsPage from "./InventoryItemsPage.hooks";
 import InventoryItemForm from "./components/inventory-item-form";
@@ -77,44 +78,53 @@ export default function InventoryItemsPage() {
 
   const renderRowActions = (item: InventoryItemResponse) => (
     <BoxFlex>
-      <IconButton
-        aria-label={`Detail ${item.name}`}
-        onClick={() =>
-          navigate(
-            `${paths.inventoryItemsDetail(item.id)}?page=1&size=20&sortBy=-receivedAt`,
-          )
-        }
-        color="primary"
-      >
-        <VisibilityIcon />
-      </IconButton>
-      <IconButton
-        aria-label={`Edit ${item.name}`}
-        onClick={() => handleClickEditForm(item)}
-      >
-        <EditIcon />
-      </IconButton>
+      <Tooltip title="Lihat detail">
+        <IconButton
+          aria-label={`Detail ${item.name}`}
+          onClick={() =>
+            navigate(
+              `${paths.inventoryItemsDetail(item.id)}?page=1&size=20&sortBy=-receivedAt`,
+            )
+          }
+          color="primary"
+        >
+          <VisibilityIcon />
+        </IconButton>
+      </Tooltip>
+      <Tooltip title="Edit barang">
+        <IconButton
+          aria-label={`Edit ${item.name}`}
+          onClick={() => handleClickEditForm(item)}
+        >
+          <EditIcon />
+        </IconButton>
+      </Tooltip>
       {(organizaiton?.role === userOrganizationRole.OWNER ||
         organizaiton?.role === userOrganizationRole.ADMIN) && (
-        <IconButton
-          aria-label={`Delete ${item.name}`}
-          onClick={() => handleClickDelete(item.id)}
-          color="error"
-        >
-          <DeleteIcon />
-        </IconButton>
+        <Tooltip title="Hapus barang">
+          <IconButton
+            aria-label={`Delete ${item.name}`}
+            onClick={() => handleClickDelete(item.id)}
+            color="error"
+          >
+            <DeleteIcon />
+          </IconButton>
+        </Tooltip>
       )}
     </BoxFlex>
   );
 
   const renderMobileCard = (item: InventoryItemResponse) => (
-    <Card variant="outlined" sx={{ borderRadius: "16px" }}>
+    <Card variant="outlined" sx={{ borderWidth: "1px" }}>
       <CardContent sx={{ padding: "16px !important" }}>
-        <Typography sx={{ fontWeight: 600 }}>{item.name}</Typography>
-        <Typography variant="body2" color="text.secondary">
-          {inventoryUnitLabels[item.unit]}
-        </Typography>
-        <Stack spacing={0.75} sx={{ mt: 1.5 }}>
+        <BoxFlex sx={{ gap: "4px", flexWrap: "wrap" }}>
+          <Typography sx={{ fontWeight: 600 }}>{item.name}</Typography>
+          <Typography variant="body2" sx={{ color: "text.secondary" }}>
+            ({inventoryUnitLabels[item.unit]})
+          </Typography>
+        </BoxFlex>
+
+        <Stack spacing={0.5} sx={{ mt: 1.5 }}>
           <BoxFlex sx={{ justifyContent: "space-between", gap: 1 }}>
             <Typography variant="body2">Total stok</Typography>
             <Typography variant="body2" sx={{ fontWeight: 500 }}>
@@ -134,10 +144,10 @@ export default function InventoryItemsPage() {
             </Typography>
           </BoxFlex>
         </Stack>
+
         <Divider sx={{ my: 1.5 }} />
-        <BoxFlex sx={{ justifyContent: "flex-end" }}>
-          {renderRowActions(item)}
-        </BoxFlex>
+
+        <BoxFlexEnd>{renderRowActions(item)}</BoxFlexEnd>
       </CardContent>
     </Card>
   );

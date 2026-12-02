@@ -16,7 +16,6 @@ import {
   Typography,
 } from "@mui/material";
 import { BoxFlex, BoxFlexSpaceBetween } from "@/styled/CustomBox";
-import type { ProductModifierGroupResponse } from "@/types/productModifier";
 import { numberFormat } from "@/utils/number";
 import {
   formatSelectionMode,
@@ -35,25 +34,12 @@ export default function ModifierGroupCard({
   onDelete,
 }: ModifierGroupCardProps) {
   return (
-    <Card variant="outlined" sx={{ borderRadius: "16px" }}>
+    <Card variant="outlined" sx={{ borderWidth: "1px" }}>
       <CardContent sx={{ padding: "16px !important" }}>
-        <BoxFlexSpaceBetween
-          sx={{ alignItems: "flex-start", gap: "12px" }}
-        >
+        <BoxFlexSpaceBetween sx={{ alignItems: "flex-start", gap: "12px" }}>
           <Box sx={{ minWidth: 0 }}>
             <Typography sx={{ fontWeight: 600 }}>{group.name}</Typography>
-            <Typography
-              variant="body2"
-              color="text.secondary"
-              sx={{
-                marginTop: "2px",
-                overflow: "hidden",
-                textOverflow: "ellipsis",
-                display: "-webkit-box",
-                WebkitLineClamp: 2,
-                WebkitBoxOrient: "vertical",
-              }}
-            >
+            <Typography variant="body2" sx={{ color: "text.secondary" }}>
               {group.description || "Tanpa deskripsi"}
             </Typography>
           </Box>
@@ -67,21 +53,7 @@ export default function ModifierGroupCard({
           />
         </BoxFlexSpaceBetween>
 
-        <Stack
-          direction="row"
-          spacing={0.75}
-          sx={{ flexWrap: "wrap", gap: "6px", marginTop: "12px" }}
-        >
-          <Chip
-            label={`${numberFormat.format(group.optionsCount)} opsi`}
-            size="small"
-            variant="outlined"
-          />
-          <Chip
-            label={`${numberFormat.format(group.assignedProductsCount)} produk`}
-            size="small"
-            variant="outlined"
-          />
+        <BoxFlex sx={{ flexWrap: "wrap", gap: "6px", marginTop: "8px" }}>
           <Chip
             label={formatSelectionMode(group.isRequired)}
             size="small"
@@ -93,9 +65,27 @@ export default function ModifierGroupCard({
             size="small"
             variant="outlined"
           />
+        </BoxFlex>
+
+        <Divider sx={{ my: 1.5 }} />
+
+        <Stack spacing={0.5} sx={{ my: 1.5 }}>
+          <BoxFlexSpaceBetween>
+            <Typography variant="body2">Jumlah opsi tersedia</Typography>
+            <Typography variant="body2">
+              {numberFormat.format(group.optionsCount)}
+            </Typography>
+          </BoxFlexSpaceBetween>
+
+          <BoxFlexSpaceBetween>
+            <Typography variant="body2">Jumlah produk terhubung</Typography>
+            <Typography variant="body2">
+              {numberFormat.format(group.assignedProductsCount)}
+            </Typography>
+          </BoxFlexSpaceBetween>
         </Stack>
 
-        <Divider sx={{ marginY: "12px" }} />
+        <Divider sx={{ my: 1.5 }} />
 
         <BoxFlexSpaceBetween sx={{ gap: "8px", flexWrap: "wrap" }}>
           <Button

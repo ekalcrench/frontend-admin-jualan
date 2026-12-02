@@ -150,8 +150,7 @@ export default function PreparationForm(props: PreparationFormProps) {
       </Typography>
       <Typography
         variant="body2"
-        color="text.secondary"
-        sx={{ marginBottom: "16px" }}
+        sx={{ marginBottom: "16px", color: "text.secondary" }}
       >
         Atur bahan dengan tepat untuk mengetahui HPP produksi.
       </Typography>
@@ -177,7 +176,7 @@ export default function PreparationForm(props: PreparationFormProps) {
                 border: "1px solid",
                 borderColor: hasInsufficientStock ? "error.main" : "divider",
                 borderRadius: "16px",
-                padding: "12px 16px",
+                padding: "12px 16px 16px",
               }}
             >
               <BoxFlexSpaceBetween sx={{ marginBottom: "12px" }}>

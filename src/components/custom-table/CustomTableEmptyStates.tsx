@@ -60,8 +60,7 @@ function CustomTableEmptyState({
       <Typography sx={{ fontWeight: 600 }}>{title}</Typography>
       <Typography
         variant="body2"
-        color="text.secondary"
-        sx={{ maxWidth: 360 }}
+        sx={{ maxWidth: 360, color: "text.secondary" }}
       >
         {description}
       </Typography>

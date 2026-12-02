@@ -1,9 +1,10 @@
 import { LabelValue } from "@/types/generalTypes";
 import { OrderType } from "@/types/order";
-import { SwipeableDrawerProps } from "@mui/material";
+import { DrawerProps } from "@mui/material";
 import { Dispatch } from "react";
 
-export interface OrderFormProps extends SwipeableDrawerProps {
+export interface OrderFormProps extends DrawerProps {
+  onOpen?: () => void;
   setIsFormOpen: Dispatch<boolean>;
   id?: string;
 }

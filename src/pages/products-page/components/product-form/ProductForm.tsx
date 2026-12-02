@@ -97,8 +97,11 @@ export default function ProductForm(props: ProductFormProps) {
       />
       <Typography
         variant="body2"
-        color="text.secondary"
-        sx={{ marginLeft: "32px", marginBottom: "20px" }}
+        sx={{
+          marginLeft: "32px",
+          marginBottom: "20px",
+          color: "text.secondary",
+        }}
       >
         Produk nonaktif tidak akan muncul saat membuat pesanan baru
       </Typography>
@@ -117,8 +120,7 @@ export default function ProductForm(props: ProductFormProps) {
         </Typography>
         <Typography
           variant="body2"
-          color="text.secondary"
-          sx={{ marginBottom: "8px" }}
+          sx={{ color: "text.secondary", marginBottom: "8px" }}
         >
           Pilih bagaimana stok produk dikelola
         </Typography>
@@ -198,7 +200,10 @@ export default function ProductForm(props: ProductFormProps) {
                         <Typography variant="body2" sx={{ lineHeight: 1.3 }}>
                           Ketat
                         </Typography>
-                        <Typography variant="caption" color="text.secondary">
+                        <Typography
+                          variant="caption"
+                          sx={{ color: "text.secondary" }}
+                        >
                           Cegah penjualan saat stok bahan tidak mencukupi
                         </Typography>
                       </Box>
@@ -212,7 +217,10 @@ export default function ProductForm(props: ProductFormProps) {
                         <Typography variant="body2" sx={{ lineHeight: 1.3 }}>
                           Longgar
                         </Typography>
-                        <Typography variant="caption" color="text.secondary">
+                        <Typography
+                          variant="caption"
+                          sx={{ color: "text.secondary" }}
+                        >
                           Izinkan penjualan meski stok bahan tidak mencukupi
                         </Typography>
                       </Box>
@@ -230,8 +238,7 @@ export default function ProductForm(props: ProductFormProps) {
       </Typography>
       <Typography
         variant="body2"
-        color="text.secondary"
-        sx={{ marginBottom: "16px" }}
+        sx={{ color: "text.secondary", marginBottom: "16px" }}
       >
         Atur bahan untuk perhitungan HPP. Jika manajemen stok diatur berdasarkan
         jumlah bahan, maka stok bahan akan berkurang secara otomatis.

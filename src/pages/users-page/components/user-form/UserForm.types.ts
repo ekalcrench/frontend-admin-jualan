@@ -1,4 +1,4 @@
-import { SwipeableDrawerProps } from "@mui/material";
+import { DrawerProps } from "@mui/material";
 import { Dispatch } from "react";
 import { LabelValue } from "@/types/generalTypes";
 import {
@@ -6,7 +6,8 @@ import {
   OrganizationUserRole,
 } from "@/types/organizationUser";
 
-export interface UserFormProps extends SwipeableDrawerProps {
+export interface UserFormProps extends DrawerProps {
+  onOpen?: () => void;
   setIsFormOpen: Dispatch<boolean>;
   onSuccess?: (organization: OrganizationUserResponse) => void;
 }

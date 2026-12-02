@@ -103,12 +103,7 @@ export default function AssignedProductsSection({
                 backgroundColor: "background.paper",
               }}
             >
-              <Box sx={{ minWidth: 0 }}>
-                <Typography sx={{ fontWeight: 600 }}>{product.name}</Typography>
-                <Typography variant="body2" color="text.secondary">
-                  {currencyFormatter.format(product.sellingPrice)}
-                </Typography>
-              </Box>
+              <Typography sx={{ fontWeight: 600 }}>{product.name}</Typography>
 
               {canManage && (
                 <Tooltip title="Hapus link produk">

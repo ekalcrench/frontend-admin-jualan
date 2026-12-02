@@ -1,10 +1,11 @@
 import type { LabelValue } from "@/types/generalTypes";
 import type { InventoryPolicy } from "@/types/inventoryItem";
 import type { ProductModifierOptionResponse } from "@/types/productModifier";
-import type { SwipeableDrawerProps } from "@mui/material";
+import type { DrawerProps } from "@mui/material";
 import type { Dispatch } from "react";
 
-export interface OptionFormProps extends SwipeableDrawerProps {
+export interface OptionFormProps extends DrawerProps {
+  onOpen?: () => void;
   setIsFormOpen: Dispatch<boolean>;
   modifierGroupId: string;
   nextSortOrder: number;

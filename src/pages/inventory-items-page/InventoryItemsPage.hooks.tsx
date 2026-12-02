@@ -164,6 +164,8 @@ export default function useInventoryItemsPage() {
       !(await confirm({
         title: "Hapus Barang",
         message: "Apakah Anda yakin ingin menghapus Barang ini?",
+        confirmText: "Hapus",
+        confirmColor: "error",
       }))
     )
       return;

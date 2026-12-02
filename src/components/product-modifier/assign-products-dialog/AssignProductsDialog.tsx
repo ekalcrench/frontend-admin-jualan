@@ -49,17 +49,9 @@ export default function AssignProductsDialog(props: AssignProductsDialogProps) {
         },
       }}
     >
-      <DialogTitle sx={{ paddingBottom: "8px" }}>
-        Atur Produk untuk Grup Ini
-      </DialogTitle>
+      <DialogTitle sx={{ paddingBottom: "8px" }}>Pilih Produk</DialogTitle>
 
-      <DialogContent dividers>
-        <Typography variant="body2" color="text.secondary">
-          Pilih produk yang dapat menggunakan grup variasi{" "}
-          <strong>{props.groupName}</strong>. Produk yang sudah tercentang
-          berarti sudah menggunakan grup ini.
-        </Typography>
-
+      <DialogContent>
         <TextField
           value={search}
           onChange={(event) => setSearch(event.target.value)}
@@ -107,7 +99,7 @@ export default function AssignProductsDialog(props: AssignProductsDialogProps) {
                 textAlign: "center",
               }}
             >
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{ color: "text.secondary" }}>
                 Gagal memuat daftar produk.
               </Typography>
               <Button size="small" variant="outlined" onClick={() => refetch()}>
@@ -116,14 +108,14 @@ export default function AssignProductsDialog(props: AssignProductsDialogProps) {
             </BoxCenter>
           ) : filteredProducts.length === 0 ? (
             <BoxCenter sx={{ padding: "32px 24px" }}>
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{ color: "text.secondary" }}>
                 {search.trim()
                   ? "Produk tidak ditemukan."
                   : "Belum ada produk di organisasi ini."}
               </Typography>
             </BoxCenter>
           ) : (
-            <List disablePadding>
+            <List sx={{ padding: "0px" }}>
               {filteredProducts.map((product) => {
                 const isSelected = selectedSet.has(product.id);
                 const wasAssigned = assignedSet.has(product.id);
@@ -149,11 +141,9 @@ export default function AssignProductsDialog(props: AssignProductsDialogProps) {
                     <ListItemText
                       sx={{ color: "text.primary" }}
                       primary={product.name}
-                      secondary={`${currencyFormatter.format(product.sellingPrice)}${
-                        product.isActive ? "" : " · Nonaktif"
-                      }${
-                        wasAssigned ? " · Sudah menggunakan grup ini" : ""
-                      }`}
+                      secondary={`${
+                        product.isActive ? "" : "Nonaktif"
+                      }${wasAssigned ? "Sudah menggunakan variasi ini" : ""}`}
                     />
                   </ListItemButton>
                 );
@@ -163,14 +153,14 @@ export default function AssignProductsDialog(props: AssignProductsDialogProps) {
         </Box>
 
         <BoxFlexSpaceBetween sx={{ marginTop: "12px" }}>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="body2" sx={{ color: "text.secondary" }}>
             {selectedIds.length} produk dipilih
           </Typography>
         </BoxFlexSpaceBetween>
       </DialogContent>
 
       <DialogActions sx={{ padding: "16px 24px" }}>
-        <Button onClick={props.onClose} disabled={isSaving} variant="text">
+        <Button onClick={props.onClose} disabled={isSaving} variant="outlined">
           Batal
         </Button>
         <Button
@@ -179,7 +169,7 @@ export default function AssignProductsDialog(props: AssignProductsDialogProps) {
           disabled={!hasChanges}
           variant="contained"
         >
-          Simpan Penugasan
+          Simpan
         </Button>
       </DialogActions>
     </Dialog>

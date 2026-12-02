@@ -12,6 +12,7 @@ import {
   Grid,
   IconButton,
   Stack,
+  Tooltip,
   Typography,
 } from "@mui/material";
 import type { MRT_Row } from "material-react-table";
@@ -106,38 +107,44 @@ export default function InventoryProductionsPage() {
           >
             Selesai
           </Button>
-          <IconButton
-            aria-label={`Edit produksi ${preparation.name ?? preparation.id}`}
-            onClick={() => handleClickEditForm(preparation.id)}
-          >
-            <EditIcon />
-          </IconButton>
-          <IconButton
-            aria-label={`Hapus produksi ${preparation.name ?? preparation.id}`}
-            onClick={() => handleClickDelete(preparation)}
-            color="error"
-            loading={
-              deletePreparation.isPending &&
-              deletePreparation.variables === preparation.id
-            }
-          >
-            <DeleteIcon />
-          </IconButton>
+          <Tooltip title="Edit produksi">
+            <IconButton
+              aria-label={`Edit produksi ${preparation.name ?? preparation.id}`}
+              onClick={() => handleClickEditForm(preparation.id)}
+            >
+              <EditIcon />
+            </IconButton>
+          </Tooltip>
+          <Tooltip title="Hapus produksi">
+            <IconButton
+              aria-label={`Hapus produksi ${preparation.name ?? preparation.id}`}
+              onClick={() => handleClickDelete(preparation)}
+              color="error"
+              loading={
+                deletePreparation.isPending &&
+                deletePreparation.variables === preparation.id
+              }
+            >
+              <DeleteIcon />
+            </IconButton>
+          </Tooltip>
         </>
       )}
       {preparation.status === preparationStatus.COMPLETED &&
         organization?.role === userOrganizationRole.OWNER && (
-          <IconButton
-            aria-label={`Hapus produksi ${preparation.name ?? preparation.id}`}
-            onClick={() => handleClickDelete(preparation)}
-            color="error"
-            loading={
-              deletePreparation.isPending &&
-              deletePreparation.variables === preparation.id
-            }
-          >
-            <DeleteIcon />
-          </IconButton>
+          <Tooltip title="Hapus produksi">
+            <IconButton
+              aria-label={`Hapus produksi ${preparation.name ?? preparation.id}`}
+              onClick={() => handleClickDelete(preparation)}
+              color="error"
+              loading={
+                deletePreparation.isPending &&
+                deletePreparation.variables === preparation.id
+              }
+            >
+              <DeleteIcon />
+            </IconButton>
+          </Tooltip>
         )}
     </BoxFlexEnd>
   );
@@ -277,7 +284,7 @@ export default function InventoryProductionsPage() {
                   <Typography variant="body2">
                     {item.inventoryItem.name}
                   </Typography>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="body2" sx={{ color: "text.secondary" }}>
                     {`${item.quantity.toLocaleString("id-ID")} ${inventoryUnitLabels[item.inventoryItem.unit]}`}
                   </Typography>
                 </BoxFlexSpaceBetween>

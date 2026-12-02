@@ -4,6 +4,7 @@ import {
   Card,
   CardContent,
   Chip,
+  Divider,
   Stack,
   Typography,
 } from "@mui/material";
@@ -14,7 +15,7 @@ import CustomTable, {
   createCustomTableEmptyStates,
 } from "@/components/custom-table";
 import { getSortDirection, removeSortByDirection } from "@/utils/table";
-import { BoxFlex } from "@/styled/CustomBox";
+import { BoxFlex, BoxFlexEnd, BoxFlexSpaceBetween } from "@/styled/CustomBox";
 import {
   userOrganizationRole,
   userOrganizationRoleLabels,
@@ -170,12 +171,12 @@ export default function UsersPage() {
   );
 
   const renderMobileCard = (user: OrganizationUserResponse) => (
-    <Card variant="outlined" sx={{ borderRadius: "16px" }}>
+    <Card variant="outlined" sx={{ borderWidth: "1px" }}>
       <CardContent sx={{ padding: "16px !important" }}>
-        <BoxFlex sx={{ justifyContent: "space-between", gap: 1 }}>
+        <BoxFlexSpaceBetween sx={{ gap: 1, alignItems: "flex-start" }}>
           <Box sx={{ minWidth: 0 }}>
             <Typography sx={{ fontWeight: 600 }}>{user.name}</Typography>
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" sx={{ color: "text.secondary" }}>
               {user.email}
             </Typography>
           </Box>
@@ -184,7 +185,8 @@ export default function UsersPage() {
             color={userOrganizationStatusColorMapping[user.status]}
             size="small"
           />
-        </BoxFlex>
+        </BoxFlexSpaceBetween>
+
         <Box sx={{ mt: 1.5 }}>
           {user.id === editingRoleId ? (
             <CustomAutocomplete
@@ -207,11 +209,14 @@ export default function UsersPage() {
             </Typography>
           )}
         </Box>
-        <BoxFlex sx={{ justifyContent: "flex-end", mt: 1 }}>
+
+        <Divider sx={{ my: 1.5 }} />
+
+        <BoxFlexEnd>
           {user.id === editingRoleId
             ? renderSaveAndCancelChangeRole(user)
             : renderRowActions(user)}
-        </BoxFlex>
+        </BoxFlexEnd>
       </CardContent>
     </Card>
   );
@@ -219,7 +224,11 @@ export default function UsersPage() {
   const renderAddButton = () =>
     organization?.role === userOrganizationRole.ADMIN ||
     organization?.role === userOrganizationRole.OWNER ? (
-      <Button startIcon={<AddIcon />} onClick={() => setIsFormOpen(true)}>
+      <Button
+        startIcon={<AddIcon />}
+        onClick={() => setIsFormOpen(true)}
+        fullWidth
+      >
         Tambah User
       </Button>
     ) : undefined;
@@ -234,7 +243,7 @@ export default function UsersPage() {
         // id={editFormId}
       />
 
-      <Stack spacing={4}>
+      <Stack spacing={{ xs: 1, sm: 3 }} sx={{ overflow: "visible" }}>
         <PageTitle
           title="Pengguna"
           subTitle={`Mengelola semua pengguna yang terdaftar di ${organization?.name ?? "UMKM"}`}

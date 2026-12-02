@@ -111,10 +111,11 @@ export default function useProductModifiersPage() {
       title: "Hapus Grup Variasi",
       message:
         group.assignedProductsCount > 0
-          ? `Grup "${group.name}" masih digunakan oleh ${numberFormat.format(group.assignedProductsCount)} produk. Grup ini akan dinonaktifkan, bukan dihapus. Lanjutkan?`
-          : `Apakah Anda yakin ingin menghapus grup variasi "${group.name}"? Tindakan ini tidak dapat dibatalkan.`,
-      confirmText: "Ya, lanjutkan",
+          ? `Grup ${group.name} masih digunakan oleh ${numberFormat.format(group.assignedProductsCount)} produk. Grup ini akan dinonaktifkan, bukan dihapus. Lanjutkan?`
+          : `Apakah Anda yakin ingin menghapus grup variasi "${group.name}"?`,
+      confirmText: group.assignedProductsCount > 0 ? "Lanjutkan" : "Hapus",
       cancelText: "Batal",
+      confirmColor: group.assignedProductsCount > 0 ? "warning" : "error",
     });
 
     if (!confirmed) return;
@@ -176,12 +177,12 @@ export default function useProductModifiersPage() {
             </Typography>
             <Typography
               variant="body2"
-              color="text.secondary"
               sx={{
                 overflow: "hidden",
                 textOverflow: "ellipsis",
                 whiteSpace: "nowrap",
                 maxWidth: 280,
+                color: "text.secondary",
               }}
             >
               {row.original.description || "Tanpa deskripsi"}

@@ -1,4 +1,4 @@
-import { Box, Button, Divider, Grid, Typography } from "@mui/material";
+import { Box, Button, Divider, Grid, Stack, Typography } from "@mui/material";
 import CustomCheckbox from "@/components/custom-checkbox";
 import CustomInput from "@/components/custom-input";
 import CustomInputNumber from "@/components/custom-input-number";
@@ -61,50 +61,31 @@ export default function ModifierGroupForm(props: ModifierGroupFormProps) {
         label="Grup variasi aktif"
         disabled={isLoading}
       />
-      <Typography
-        variant="body2"
-        color="text.secondary"
-        sx={{ marginLeft: "32px", marginBottom: "24px" }}
-      >
-        Grup nonaktif tidak akan muncul saat pelanggan memesan produk.
-      </Typography>
 
-      <Divider sx={{ marginTop: "8px", marginBottom: "20px" }} />
+      <Divider sx={{ marginTop: "16px", marginBottom: "20px" }} />
 
       <Typography sx={{ fontWeight: 600, marginBottom: "8px" }}>
         Aturan Memilih Variasi
       </Typography>
 
-      <CustomCheckbox
-        name="isRequired"
-        control={control}
-        label="Wajib dipilih pelanggan"
-        disabled={isLoading}
-      />
-      <Typography
-        variant="body2"
-        color="text.secondary"
-        sx={{ marginLeft: "32px", marginBottom: "12px" }}
-      >
-        Pelanggan harus memilih minimal satu opsi dari grup ini
-      </Typography>
+      <Stack spacing={0.5}>
+        <CustomCheckbox
+          name="isRequired"
+          control={control}
+          label="Wajib dipilih pelanggan"
+          disabled={isLoading}
+        />
 
-      <CustomCheckbox
-        name="isMultiple"
-        control={control}
-        label="Izinkan pilihan ganda"
-        disabled={isLoading}
-      />
-      <Typography
-        variant="body2"
-        color="text.secondary"
-        sx={{ marginLeft: "32px", marginBottom: "16px" }}
-      >
-        Pelanggan dapat memilih lebih dari satu opsi dari grup ini
-      </Typography>
+        <CustomCheckbox
+          name="isMultiple"
+          control={control}
+          label="Izinkan memilih lebih dari satu"
+          disabled={isLoading}
+        />
+      </Stack>
 
-      <Grid container columnSpacing={2}>
-        <Grid size={{ xs: 12, sm: 6 }}>
+      <Grid container columnSpacing={2} sx={{ marginTop: "12px" }}>
+        <Grid size={6}>
           <CustomInputNumber
             name="minSelection"
             control={control}
@@ -116,7 +97,7 @@ export default function ModifierGroupForm(props: ModifierGroupFormProps) {
             disabled={isLoading || !isMultiple}
           />
         </Grid>
-        <Grid size={{ xs: 12, sm: 6 }}>
+        <Grid size={6}>
           <CustomInputNumber
             name="maxSelection"
             control={control}
@@ -130,13 +111,13 @@ export default function ModifierGroupForm(props: ModifierGroupFormProps) {
         </Grid>
       </Grid>
 
-      <Box sx={{ marginTop: "4px", marginBottom: "20px" }}>
-        <Typography variant="body2" color="text.secondary">
+      <Box sx={{ marginBottom: "16px" }}>
+        <Typography variant="body2" sx={{ color: "text.secondary" }}>
           {isMultiple
             ? isRequired
-              ? "Atur jumlah minimum dengan minimal 1 karena wajib dipilih pelanggan."
-              : "Atur jumlah minimum dan maksimum opsi yang dapat dipilih pelanggan. Maksimum 2 atau lebih untuk mengizinkan pilihan ganda."
-            : "Pilihan tunggal otomatis membatasi maksimal 1 opsi. Aktifkan pilihan ganda untuk mengatur batas minimum dan maksimum."}
+              ? "Atur jumlah minimum dengan minimal 1 karena wajib dipilih pelanggan"
+              : "Atur jumlah minimum dan maksimum variasi yang dapat dipilih pelanggan"
+            : "Izinkan memilih lebih dari satu variasi untuk mengatur batas minimum dan maksimum"}
         </Typography>
       </Box>
     </FormDrawer>

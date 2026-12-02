@@ -10,6 +10,7 @@ import {
   Divider,
   IconButton,
   Stack,
+  Tooltip,
   Typography,
 } from "@mui/material";
 import CustomTable, {
@@ -37,7 +38,7 @@ import {
 } from "@/constants/cashTransaction";
 import { currencyFormatter } from "@/utils/currency";
 import { formatLocalDate } from "@/utils/dateTime";
-import { BoxFlex, BoxFlexEnd } from "@/styled/CustomBox";
+import { BoxFlex, BoxFlexEnd, BoxFlexSpaceBetween } from "@/styled/CustomBox";
 
 export default function CashFlowsPage() {
   const {
@@ -92,23 +93,27 @@ export default function CashFlowsPage() {
 
     return (
       <BoxFlexEnd>
-        <IconButton
-          aria-label={`Edit cash flow ${transaction.id}`}
-          onClick={() => handleClickEditForm(transaction.id)}
-        >
-          <EditIcon />
-        </IconButton>
-        <IconButton
-          aria-label={`Delete cash flow ${transaction.id}`}
-          onClick={() => handleClickDelete(transaction)}
-          color="error"
-          loading={
-            deleteCashTransaction.isPending &&
-            deleteCashTransaction.variables === transaction.id
-          }
-        >
-          <DeleteIcon />
-        </IconButton>
+        <Tooltip title="Edit arus kas">
+          <IconButton
+            aria-label={`Edit cash flow ${transaction.id}`}
+            onClick={() => handleClickEditForm(transaction.id)}
+          >
+            <EditIcon />
+          </IconButton>
+        </Tooltip>
+        <Tooltip title="Hapus arus kas">
+          <IconButton
+            aria-label={`Delete cash flow ${transaction.id}`}
+            onClick={() => handleClickDelete(transaction)}
+            color="error"
+            loading={
+              deleteCashTransaction.isPending &&
+              deleteCashTransaction.variables === transaction.id
+            }
+          >
+            <DeleteIcon />
+          </IconButton>
+        </Tooltip>
       </BoxFlexEnd>
     );
   };
@@ -117,11 +122,9 @@ export default function CashFlowsPage() {
     const actions = renderTransactionActions(transaction);
 
     return (
-      <Card variant="outlined" sx={{ borderRadius: "16px" }}>
+      <Card variant="outlined" sx={{ borderWidth: "1px" }}>
         <CardContent sx={{ padding: "16px !important" }}>
-          <Box
-            sx={{ display: "flex", justifyContent: "space-between", gap: 1 }}
-          >
+          <BoxFlexSpaceBetween sx={{ alignItems: "flex-start", gap: 1 }}>
             <Typography sx={{ fontWeight: 600 }}>
               {transaction.description || "Transaksi arus kas"}
             </Typography>
@@ -130,25 +133,23 @@ export default function CashFlowsPage() {
               color={cashTransactionTypeColorMapping[transaction.type]}
               size="small"
             />
-          </Box>
-          <Stack spacing={0.75} sx={{ mt: 1.5 }}>
-            <Box
-              sx={{ display: "flex", justifyContent: "space-between", gap: 1 }}
-            >
-              <Typography variant="body2">Jumlah</Typography>
-              <Typography variant="body2" sx={{ fontWeight: 600 }}>
-                {currencyFormatter.format(transaction.amount)}
-              </Typography>
-            </Box>
+          </BoxFlexSpaceBetween>
+
+          <Box sx={{ mt: 1.5 }}>
             <Typography variant="body2">
               Tanggal: {formatLocalDate(transaction.transactionAt)}
             </Typography>
-            {transaction.referenceId && (
-              <Typography variant="body2" color="text.secondary">
-                Referensi: {transaction.referenceId}
-              </Typography>
-            )}
-          </Stack>
+          </Box>
+
+          <Divider sx={{ my: 1.5 }} />
+
+          <BoxFlexSpaceBetween sx={{ gap: 1 }}>
+            <Typography sx={{ fontWeight: 600 }}>Jumlah</Typography>
+            <Typography sx={{ fontWeight: 600 }}>
+              {currencyFormatter.format(transaction.amount)}
+            </Typography>
+          </BoxFlexSpaceBetween>
+
           {actions && (
             <>
               <Divider sx={{ my: 1.5 }} />

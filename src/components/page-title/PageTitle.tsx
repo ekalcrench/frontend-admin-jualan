@@ -25,9 +25,7 @@ export default function PageTitle({
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down(600));
 
   const renderSubTitle = () => (
-    <Typography variant="body2" color="text.secondary">
-      {`(${subTitle})`}
-    </Typography>
+    <Typography variant="body2">{`(${subTitle})`}</Typography>
   );
 
   return (
@@ -51,12 +49,13 @@ export default function PageTitle({
               if (navigateTo) navigate(navigateTo);
               else navigate(-1);
             }}
-            sx={{ marginTop: { xs: "12px", md: "0px" }, marginLeft: "-8px" }}
+            sx={{ margin: "-8px" }}
           >
             Kembali
           </Button>
         </Box>
       )}
+
       <BoxFlexSpaceBetween
         sx={{
           flexDirection: { xs: "column", md: "row" },

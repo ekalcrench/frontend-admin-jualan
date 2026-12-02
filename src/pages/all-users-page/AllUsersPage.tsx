@@ -4,6 +4,7 @@ import {
   Card,
   CardContent,
   Chip,
+  Divider,
   Stack,
   Typography,
 } from "@mui/material";
@@ -15,7 +16,7 @@ import CustomTable, {
 } from "@/components/custom-table";
 import { User } from "@/types/user";
 import { getSortDirection, removeSortByDirection } from "@/utils/table";
-import { BoxFlex, BoxFlexEnd } from "@/styled/CustomBox";
+import { BoxFlex, BoxFlexEnd, BoxFlexSpaceBetween } from "@/styled/CustomBox";
 import {
   userRole,
   userRoleMapping,
@@ -137,12 +138,12 @@ export default function AllUsersPage() {
   );
 
   const renderMobileCard = (user: User) => (
-    <Card variant="outlined" sx={{ borderRadius: "16px" }}>
+    <Card variant="outlined" sx={{ borderWidth: "1px" }}>
       <CardContent sx={{ padding: "16px !important" }}>
-        <BoxFlex sx={{ justifyContent: "space-between", gap: 1 }}>
+        <BoxFlexSpaceBetween sx={{ gap: 1, alignItems: "flex-start" }}>
           <Box sx={{ minWidth: 0 }}>
             <Typography sx={{ fontWeight: 600 }}>{user.name}</Typography>
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" sx={{ color: "text.secondary" }}>
               {user.email}
             </Typography>
           </Box>
@@ -151,7 +152,8 @@ export default function AllUsersPage() {
             color={userStatusColorMapping[user.status]}
             size="small"
           />
-        </BoxFlex>
+        </BoxFlexSpaceBetween>
+
         <Box sx={{ mt: 1.5 }}>
           {user.id === editingRoleId ? (
             <CustomAutocomplete
@@ -170,6 +172,9 @@ export default function AllUsersPage() {
             </Typography>
           )}
         </Box>
+
+        <Divider sx={{ my: 1.5 }} />
+
         <BoxFlex sx={{ justifyContent: "flex-end", mt: 1 }}>
           {user.id === editingRoleId
             ? renderSaveAndCancelChangeRole(user)
@@ -181,7 +186,7 @@ export default function AllUsersPage() {
 
   return (
     <Box>
-      <Stack spacing={4}>
+      <Stack spacing={{ xs: 1, sm: 3 }} sx={{ overflow: "visible" }}>
         <PageTitle
           title="Users"
           subTitle="Mengatur semua user dari semua UMKM"

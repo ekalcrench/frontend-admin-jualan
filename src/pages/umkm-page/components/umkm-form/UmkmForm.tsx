@@ -116,8 +116,7 @@ export default function UmkmForm(props: UmkmFormProps) {
         <TypographyInputLabel>Media Sosial</TypographyInputLabel>
         <Typography
           variant="body2"
-          color="text.secondary"
-          sx={{ marginBottom: "16px" }}
+          sx={{ color: "text.secondary", marginBottom: "16px" }}
         >
           Tambahkan akun media sosial UMKM{" "}
           <Typography

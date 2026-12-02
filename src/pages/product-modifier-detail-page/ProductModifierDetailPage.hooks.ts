@@ -136,8 +136,9 @@ export default function useProductModifierDetailPage(modifierGroupId: string) {
     const confirmed = await confirm({
       title: "Hapus Penugasan Produk",
       message: `Produk "${product.name}" tidak akan lagi menggunakan grup variasi ini. Lanjutkan?`,
-      confirmText: "Hapus Penugasan",
+      confirmText: "Lanjut",
       cancelText: "Batal",
+      confirmColor: "error",
     });
 
     if (!confirmed) return;

@@ -11,6 +11,7 @@ import {
   Grid,
   IconButton,
   Stack,
+  Tooltip,
   Typography,
   useMediaQuery,
 } from "@mui/material";
@@ -117,22 +118,26 @@ export default function SalesPage() {
           >
             Dibayar
           </Button>
-          <IconButton
-            aria-label={`Edit penjualan ${order.orderNumber}`}
-            onClick={() => handleClickEditForm(order.id)}
-          >
-            <EditIcon />
-          </IconButton>
-          <IconButton
-            aria-label={`Hapus penjualan ${order.orderNumber}`}
-            onClick={() => handleClickDelete(order.id)}
-            color="error"
-            loading={
-              deleteOrder.isPending && deleteOrder.variables === order.id
-            }
-          >
-            <DeleteIcon />
-          </IconButton>
+          <Tooltip title="Edit penjualan">
+            <IconButton
+              aria-label={`Edit penjualan ${order.orderNumber}`}
+              onClick={() => handleClickEditForm(order.id)}
+            >
+              <EditIcon />
+            </IconButton>
+          </Tooltip>
+          <Tooltip title="Hapus penjualan">
+            <IconButton
+              aria-label={`Hapus penjualan ${order.orderNumber}`}
+              onClick={() => handleClickDelete(order.id)}
+              color="error"
+              loading={
+                deleteOrder.isPending && deleteOrder.variables === order.id
+              }
+            >
+              <DeleteIcon />
+            </IconButton>
+          </Tooltip>
         </>
       ) : !isMobile ? null : connectionStatus !== "ready" &&
         connectionStatus !== "checking" ? (
@@ -160,7 +165,7 @@ export default function SalesPage() {
 
   const renderDetailPanel = (row: MRT_Row<OrderResponse>) => (
     <StackDetailPanel spacing={2}>
-      <Typography>Penjualan #{row.original.orderNumber}</Typography>
+      <Typography>#{row.original.orderNumber}</Typography>
 
       <Box>
         <Typography>{`Dibuat\t: ${formatLocalDate(row.original.createdAt)}`}</Typography>
@@ -239,7 +244,7 @@ export default function SalesPage() {
                 {(item.modifiers ?? []).map((modifier, modifierIndex) => (
                   <Typography
                     variant="body2"
-                    color="text.secondary"
+                    sx={{ color: "text.secondary" }}
                     key={`${modifier.modifierOptionId ?? modifier.optionName}-${modifierIndex}`}
                   >
                     {`+ ${modifier.groupName}: ${modifier.optionName} (${currencyFormatter.format(modifier.unitPrice)})`}
@@ -256,7 +261,7 @@ export default function SalesPage() {
                   <Typography>
                     {currencyFormatter.format(item.unitTotal ?? item.unitPrice)}
                   </Typography>
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="body2" sx={{ color: "text.secondary" }}>
                     {`Dasar ${currencyFormatter.format(item.unitPrice)}`}
                   </Typography>
                 </BoxFlexEnd>
@@ -286,14 +291,14 @@ export default function SalesPage() {
   );
 
   const renderMobileCard = (order: OrderResponse) => (
-    <Card variant="outlined" sx={{ borderRadius: "16px" }}>
+    <Card variant="outlined" sx={{ borderWidth: "1px" }}>
       <CardContent sx={{ padding: "16px !important" }}>
         <BoxFlexSpaceBetween sx={{ alignItems: "flex-start", gap: 1 }}>
-          <Box sx={{ minWidth: 0 }}>
+          <Box>
             <Typography sx={{ fontWeight: 600 }}>
-              Penjualan #{order.orderNumber}
+              #{order.orderNumber}
             </Typography>
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" sx={{ color: "text.secondary" }}>
               {orderTypeLabels[order.type]}
             </Typography>
           </Box>
@@ -303,49 +308,61 @@ export default function SalesPage() {
             size="small"
           />
         </BoxFlexSpaceBetween>
-        <Stack spacing={0.75} sx={{ mt: 1.5 }}>
+
+        <Box sx={{ mt: 1.5 }}>
           <Typography variant="body2">
             Tanggal: {formatLocalDate(order.createdAt)}
           </Typography>
-          <BoxFlexSpaceBetween>
-            <Typography variant="body2">Jumlah barang</Typography>
-            <Typography variant="body2">{order.totalQuantity}</Typography>
-          </BoxFlexSpaceBetween>
-          <BoxFlexSpaceBetween>
-            <Typography variant="body2">Total penjualan</Typography>
-            <Typography variant="body2" sx={{ fontWeight: 600 }}>
-              {currencyFormatter.format(Number(order.totalAmount))}
-            </Typography>
-          </BoxFlexSpaceBetween>
-        </Stack>
+        </Box>
+
         {order.orderItems.length > 0 && (
           <>
             <Divider sx={{ my: 1.5 }} />
-            <Stack spacing={1}>
+            <Stack spacing={0.75}>
               {order.orderItems.map((item) => (
-                <Box key={item.id}>
+                <Stack key={item.id}>
                   <BoxFlexSpaceBetween sx={{ gap: 1 }}>
-                    <Typography variant="body2" sx={{ fontWeight: 500 }}>
-                      {item.product.name}
+                    <BoxFlex sx={{ gap: "4px" }}>
+                      <Typography variant="body2" sx={{ fontWeight: 500 }}>
+                        {item.product.name}
+                      </Typography>
+                      <Typography variant="body2">×{item.quantity}</Typography>
+                    </BoxFlex>
+
+                    <Typography variant="body2">
+                      {currencyFormatter.format(Number(item.subtotal))}
                     </Typography>
-                    <Typography variant="body2">× {item.quantity}</Typography>
                   </BoxFlexSpaceBetween>
                   {(item.modifiers ?? []).map((modifier, modifierIndex) => (
                     <Typography
                       variant="caption"
-                      color="text.secondary"
                       key={`${modifier.modifierOptionId ?? modifier.optionName}-${modifierIndex}`}
-                      sx={{ display: "block" }}
+                      sx={{ display: "block", color: "text.secondary" }}
                     >
                       {`+ ${modifier.groupName}: ${modifier.optionName} (${currencyFormatter.format(modifier.unitPrice)})`}
                     </Typography>
                   ))}
-                </Box>
+                </Stack>
               ))}
             </Stack>
           </>
         )}
+
         <Divider sx={{ my: 1.5 }} />
+
+        <BoxFlexSpaceBetween>
+          <Typography variant="body2">Jumlah barang</Typography>
+          <Typography variant="body2">{order.totalQuantity}</Typography>
+        </BoxFlexSpaceBetween>
+        <BoxFlexSpaceBetween>
+          <Typography sx={{ fontWeight: 600 }}>Total</Typography>
+          <Typography sx={{ fontWeight: 600 }}>
+            {currencyFormatter.format(Number(order.totalAmount))}
+          </Typography>
+        </BoxFlexSpaceBetween>
+
+        <Divider sx={{ my: 1.5 }} />
+
         {renderOrderActions(order)}
       </CardContent>
     </Card>

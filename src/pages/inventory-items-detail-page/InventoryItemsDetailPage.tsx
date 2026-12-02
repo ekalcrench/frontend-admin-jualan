@@ -7,6 +7,7 @@ import {
   IconButton,
   Skeleton,
   Stack,
+  Tooltip,
   Typography,
 } from "@mui/material";
 import type { MRT_Row } from "material-react-table";
@@ -69,27 +70,43 @@ function InventoryLots({ inventoryItemId }: { inventoryItemId: string }) {
 
   const renderRowActions = (row: MRT_Row<InventoryLotResponse>) => (
     <BoxFlexEnd>
-      <IconButton
-        aria-label={`Edit lot ${row.original.id}`}
-        onClick={() => handleClickEditForm(row.original)}
-      >
-        <EditIcon />
-      </IconButton>
+      <Tooltip title="Edit lot">
+        <IconButton
+          aria-label={`Edit lot ${row.original.id}`}
+          onClick={() => handleClickEditForm(row.original)}
+        >
+          <EditIcon />
+        </IconButton>
+      </Tooltip>
     </BoxFlexEnd>
   );
 
   const renderMobileCard = (lot: InventoryLotResponse) => (
-    <Card variant="outlined" sx={{ borderRadius: "16px" }}>
+    <Card variant="outlined" sx={{ borderWidth: "1px" }}>
       <CardContent sx={{ padding: "16px !important" }}>
         <Typography sx={{ fontWeight: 600 }}>
           {lot.supplierName ?? lot.preparationName ?? "Lot persediaan"}
         </Typography>
-        <Typography variant="body2" color="text.secondary">
-          {lot.invoiceNumber
-            ? `Invoice ${lot.invoiceNumber}`
-            : `Lot #${lot.id}`}
-        </Typography>
-        <Stack spacing={0.75} sx={{ mt: 1.5 }}>
+        {lot.invoiceNumber && (
+          <Typography variant="body2" sx={{ color: "text.secondary" }}>
+            {`#${lot.invoiceNumber}`}
+          </Typography>
+        )}
+
+        <Stack spacing={0.5} sx={{ mt: 1.5 }}>
+          <Typography variant="body2">
+            Diterima: {formatLocalDate(lot.receivedAt)}
+          </Typography>
+          <Typography variant="body2">
+            {lot.expiredAt
+              ? `Kadaluarsa: ${formatLocalDateOnly(lot.expiredAt)}`
+              : "Tidak memiliki tanggal kadaluarsa"}
+          </Typography>
+        </Stack>
+
+        <Divider sx={{ my: 1.5 }} />
+
+        <Stack spacing={0.5} sx={{ mt: 1.5 }}>
           <BoxFlexSpaceBetween>
             <Typography variant="body2">Jumlah awal</Typography>
             <Typography variant="body2">
@@ -114,23 +131,18 @@ function InventoryLots({ inventoryItemId }: { inventoryItemId: string }) {
               {currencyFormatter.format(lot.totalCost)}
             </Typography>
           </BoxFlexSpaceBetween>
-          <Typography variant="body2">
-            Diterima: {formatLocalDate(lot.receivedAt)}
-          </Typography>
-          <Typography variant="body2">
-            Kedaluwarsa:{" "}
-            {lot.expiredAt ? formatLocalDateOnly(lot.expiredAt) : "-"}
-          </Typography>
         </Stack>
+
         <Divider sx={{ my: 1.5 }} />
-        <BoxFlexSpaceBetween sx={{ justifyContent: "flex-end" }}>
+
+        <BoxFlexEnd>
           <IconButton
             aria-label={`Edit lot ${lot.id}`}
             onClick={() => handleClickEditForm(lot)}
           >
             <EditIcon />
           </IconButton>
-        </BoxFlexSpaceBetween>
+        </BoxFlexEnd>
       </CardContent>
     </Card>
   );

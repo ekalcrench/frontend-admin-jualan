@@ -110,10 +110,10 @@ export default function ModifierOptionsSection({
     return (
       <Typography
         variant="caption"
-        color="text.secondary"
         sx={{
           display: "block",
           marginTop: "4px",
+          color: "text.secondary",
           ...(!inventoryLabel && { fontStyle: "italic", opacity: 0.8 }),
         }}
       >
@@ -151,14 +151,14 @@ export default function ModifierOptionsSection({
               <TableCell>
                 <Typography sx={{ fontWeight: 600 }}>{option.name}</Typography>
                 {option.description && (
-                  <Typography variant="body2" color="text.secondary">
+                  <Typography variant="body2" sx={{ color: "text.secondary" }}>
                     {option.description}
                   </Typography>
                 )}
                 {renderInventoryInfo(option)}
               </TableCell>
               <TableCell>
-                <Typography sx={{ fontWeight: 500 }}>
+                <Typography>
                   {currencyFormatter.format(option.price)}
                 </Typography>
               </TableCell>
@@ -252,7 +252,7 @@ export default function ModifierOptionsSection({
           <BoxFlexSpaceBetween sx={{ alignItems: "flex-start", gap: "8px" }}>
             <Box sx={{ minWidth: 0 }}>
               <Typography sx={{ fontWeight: 600 }}>{option.name}</Typography>
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{ color: "text.secondary" }}>
                 {option.description || "Tanpa deskripsi"}
               </Typography>
               {renderInventoryInfo(option)}
@@ -274,14 +274,13 @@ export default function ModifierOptionsSection({
             <Typography sx={{ fontWeight: 600 }}>
               {currencyFormatter.format(option.price)}
             </Typography>
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" sx={{ color: "text.secondary" }}>
               Urutan {index + 1}
             </Typography>
           </BoxFlexSpaceBetween>
           <Typography
             variant="caption"
-            color="text.secondary"
-            sx={{ display: "block", marginTop: "4px" }}
+            sx={{ display: "block", marginTop: "4px", color: "text.secondary" }}
           >
             Diubah pada {formatLocalDate(option.updatedAt)}
           </Typography>

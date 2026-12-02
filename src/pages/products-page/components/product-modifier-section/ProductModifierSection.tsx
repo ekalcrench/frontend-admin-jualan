@@ -34,8 +34,7 @@ export default function ProductModifierSection({
       </Typography>
       <Typography
         variant="body2"
-        color="text.secondary"
-        sx={{ marginBottom: "16px" }}
+        sx={{ color: "text.secondary", marginBottom: "16px" }}
       >
         Tambahkan pilihan variasi atau add-on yang dapat dipilih pelanggan saat
         memesan
@@ -121,7 +120,10 @@ export default function ProductModifierSection({
                         />
                       )}
                     </BoxFlex>
-                    <Typography variant="caption" color="text.secondary">
+                    <Typography
+                      variant="caption"
+                      sx={{ color: "text.secondary" }}
+                    >
                       {formatSelectionMode(option.isRequired)} ·{" "}
                       {formatSelectionRule(option)}
                       {typeof option.optionsCount === "number" &&

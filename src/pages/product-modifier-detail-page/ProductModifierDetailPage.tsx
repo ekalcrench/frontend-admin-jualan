@@ -180,7 +180,6 @@ function ModifierGroupDetail({ modifierGroupId }: { modifierGroupId: string }) {
         open={isAssignDialogOpen}
         onClose={() => setIsAssignDialogOpen(false)}
         modifierGroupId={group.id}
-        groupName={group.name}
         assignedProducts={group.products}
       />
 
@@ -217,16 +216,6 @@ function ModifierGroupDetail({ modifierGroupId }: { modifierGroupId: string }) {
 
         <Stack spacing={4}>
           <BoxFlex sx={{ flexWrap: "wrap", gap: "4px" }}>
-            <Chip
-              label={`${options.length} opsi`}
-              size="small"
-              variant="outlined"
-            />
-            <Chip
-              label={`${group.products.length} produk`}
-              size="small"
-              variant="outlined"
-            />
             <Chip
               label={formatSelectionMode(group.isRequired)}
               size="small"
