@@ -73,13 +73,6 @@ export default function ProductsPage() {
     organizaiton?.role === userOrganizationRole.OWNER ||
     organizaiton?.role === userOrganizationRole.ADMIN;
   const canDelete = organizaiton?.role === userOrganizationRole.OWNER;
-  const tableEmptyStates = createCustomTableEmptyStates({
-    itemName: "produk",
-    search,
-    onResetFilter: handleResetFilter,
-    onRetry: refetch,
-  });
-
   const renderAddButton = () => (
     <Button
       variant="contained"
@@ -90,6 +83,14 @@ export default function ProductsPage() {
       Tambah Produk
     </Button>
   );
+
+  const tableEmptyStates = createCustomTableEmptyStates({
+    itemName: "produk",
+    search,
+    onResetFilter: handleResetFilter,
+    onRetry: refetch,
+    emptyAction: renderAddButton(),
+  });
 
   const renderRowActions = (row: MRT_Row<ProductResponse>) =>
     renderProductActions(row.original);

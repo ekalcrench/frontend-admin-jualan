@@ -81,13 +81,6 @@ export default function SalesPage() {
   } = useSalesPage();
 
   const isMobile = useMediaQuery((theme) => theme.breakpoints.down("md"));
-  const tableEmptyStates = createCustomTableEmptyStates({
-    itemName: "penjualan",
-    search,
-    onResetFilter: handleResetFilter,
-    onRetry: refetch,
-  });
-
   const renderAddButton = () => (
     <Button
       variant="contained"
@@ -98,6 +91,14 @@ export default function SalesPage() {
       Tambah Penjualan
     </Button>
   );
+
+  const tableEmptyStates = createCustomTableEmptyStates({
+    itemName: "penjualan",
+    search,
+    onResetFilter: handleResetFilter,
+    onRetry: refetch,
+    emptyAction: renderAddButton(),
+  });
 
   const renderRowActions = (row: MRT_Row<OrderResponse>) =>
     renderOrderActions(row.original);

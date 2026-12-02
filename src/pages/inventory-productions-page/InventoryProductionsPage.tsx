@@ -69,13 +69,6 @@ export default function InventoryProductionsPage() {
   } = useInventoryProductionsPage();
 
   const organization = useAuthStore((state) => state.organization);
-  const tableEmptyStates = createCustomTableEmptyStates({
-    itemName: "produksi inventaris",
-    search,
-    onResetFilter: handleResetFilter,
-    onRetry: refetch,
-  });
-
   const renderAddButton = () => (
     <Button
       variant="contained"
@@ -86,6 +79,14 @@ export default function InventoryProductionsPage() {
       Tambah Produksi
     </Button>
   );
+
+  const tableEmptyStates = createCustomTableEmptyStates({
+    itemName: "produksi inventaris",
+    search,
+    onResetFilter: handleResetFilter,
+    onRetry: refetch,
+    emptyAction: renderAddButton(),
+  });
 
   const renderRowActions = (row: MRT_Row<PreparationResponse>) =>
     renderPreparationActions(row.original);

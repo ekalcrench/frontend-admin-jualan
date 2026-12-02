@@ -72,13 +72,6 @@ export default function PurchasesPage() {
   } = usePurchasesPage();
 
   const organization = useAuthStore((state) => state.organization);
-  const tableEmptyStates = createCustomTableEmptyStates({
-    itemName: "pembelian",
-    search,
-    onResetFilter: handleResetFilter,
-    onRetry: refetch,
-  });
-
   const renderAddButton = () => (
     <Button
       variant="contained"
@@ -89,6 +82,14 @@ export default function PurchasesPage() {
       Tambah Pembelian
     </Button>
   );
+
+  const tableEmptyStates = createCustomTableEmptyStates({
+    itemName: "pembelian",
+    search,
+    onResetFilter: handleResetFilter,
+    onRetry: refetch,
+    emptyAction: renderAddButton(),
+  });
 
   const renderRowActions = (row: MRT_Row<PurchaseResponse>) =>
     renderPurchaseActions(row.original);

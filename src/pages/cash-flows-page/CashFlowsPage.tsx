@@ -67,13 +67,6 @@ export default function CashFlowsPage() {
     setIsFormOpen,
     setStartDate,
   } = useCashFlowsPage();
-  const tableEmptyStates = createCustomTableEmptyStates({
-    itemName: "arus kas",
-    search,
-    onResetFilter: handleResetFilter,
-    onRetry: refetch,
-  });
-
   const renderAddButton = () => (
     <Button
       variant="contained"
@@ -84,6 +77,14 @@ export default function CashFlowsPage() {
       Tambah Arus Kas
     </Button>
   );
+
+  const tableEmptyStates = createCustomTableEmptyStates({
+    itemName: "arus kas",
+    search,
+    onResetFilter: handleResetFilter,
+    onRetry: refetch,
+    emptyAction: renderAddButton(),
+  });
 
   const renderRowActions = (row: MRT_Row<CashTransactionResponse>) =>
     renderTransactionActions(row.original);

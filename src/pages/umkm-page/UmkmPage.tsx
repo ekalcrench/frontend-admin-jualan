@@ -48,13 +48,6 @@ export default function UmkmPage() {
   } = useUmkmPage();
 
   const userState = useAuthStore((state) => state.user);
-  const tableEmptyStates = createCustomTableEmptyStates({
-    itemName: "UMKM",
-    search,
-    onResetFilter: handleResetFilter,
-    onRetry: refetch,
-  });
-
   const addButton = () => {
     if (userState?.role === userRole.USER) return undefined;
 
@@ -69,6 +62,14 @@ export default function UmkmPage() {
       </Button>
     );
   };
+
+  const tableEmptyStates = createCustomTableEmptyStates({
+    itemName: "UMKM",
+    search,
+    onResetFilter: handleResetFilter,
+    onRetry: refetch,
+    emptyAction: addButton(),
+  });
 
   const renderRowActions = (id: string) => {
     return (

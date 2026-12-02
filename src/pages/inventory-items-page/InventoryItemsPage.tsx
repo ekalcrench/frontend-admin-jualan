@@ -59,13 +59,6 @@ export default function InventoryItemsPage() {
 
   const organizaiton = useAuthStore((state) => state.organization);
   const navigate = useNavigate();
-  const tableEmptyStates = createCustomTableEmptyStates({
-    itemName: "barang inventaris",
-    search,
-    onResetFilter: handleResetFilter,
-    onRetry: refetch,
-  });
-
   const renderAddButton = () => (
     <Button
       variant="contained"
@@ -76,6 +69,14 @@ export default function InventoryItemsPage() {
       Tambah Barang
     </Button>
   );
+
+  const tableEmptyStates = createCustomTableEmptyStates({
+    itemName: "barang inventaris",
+    search,
+    onResetFilter: handleResetFilter,
+    onRetry: refetch,
+    emptyAction: renderAddButton(),
+  });
 
   const renderRowActions = (item: InventoryItemResponse) => (
     <BoxFlex>

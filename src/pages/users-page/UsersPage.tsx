@@ -74,13 +74,6 @@ export default function UsersPage() {
 
   const organization = useAuthStore((state) => state.organization);
   const userState = useAuthStore((state) => state.user);
-  const tableEmptyStates = createCustomTableEmptyStates({
-    itemName: "pengguna",
-    search,
-    onResetFilter: handleResetFilter,
-    onRetry: refetch,
-  });
-
   const renderRowActions = (user: OrganizationUserResponse) => (
     <BoxFlex sx={{ gap: "4px", flexWrap: "wrap" }}>
       {user.status === userOrganizationStatus.PENDING_APPROVAL &&
@@ -232,6 +225,14 @@ export default function UsersPage() {
         Tambah Pengguna
       </Button>
     ) : undefined;
+
+  const tableEmptyStates = createCustomTableEmptyStates({
+    itemName: "pengguna",
+    search,
+    onResetFilter: handleResetFilter,
+    onRetry: refetch,
+    emptyAction: renderAddButton(),
+  });
 
   return (
     <Box>
