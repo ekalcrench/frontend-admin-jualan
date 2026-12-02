@@ -63,6 +63,7 @@ export default function UmkmPage() {
         variant="contained"
         startIcon={<AddIcon />}
         onClick={handleClickAddForm}
+        fullWidth
       >
         Tambah UMKM
       </Button>

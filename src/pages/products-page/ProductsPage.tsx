@@ -85,6 +85,7 @@ export default function ProductsPage() {
       variant="contained"
       startIcon={<AddIcon />}
       onClick={handleClickAddForm}
+      fullWidth
     >
       Tambah Produk
     </Button>

@@ -229,7 +229,7 @@ export default function UsersPage() {
         onClick={() => setIsFormOpen(true)}
         fullWidth
       >
-        Tambah User
+        Tambah Pengguna
       </Button>
     ) : undefined;
 

@@ -21,7 +21,7 @@ export default function UserForm(props: UserFormProps) {
       open={props.open}
       onClose={props.onClose}
       onOpen={props.onOpen}
-      title="Tambah User Baru"
+      title="Tambah Pengguna Baru"
       formProps={{ onSubmit: handleSubmit(onSubmit) }}
       footer={
         <Button type="submit" variant="contained" fullWidth loading={isLoading}>
@@ -29,37 +29,36 @@ export default function UserForm(props: UserFormProps) {
         </Button>
       }
     >
-        <CustomAutocomplete
-          name="userId"
-          control={control}
-          label="User"
-          placeholder="Ketik untuk mencari user"
-          renderErrorMessage
-          disabled={isLoading}
-          autocompleteProps={{
-            options: (userOptions ?? []).map((user) => ({
-              label: `${user.name} (${user.email})`,
-              value: user.id,
-            })),
-            onInputChange: (_, value, reason) => {
-              if (reason === "input") setPrefix(value);
-            },
-            loading: isLoadingGetOptions,
-          }}
-        />
+      <CustomAutocomplete
+        name="userId"
+        control={control}
+        label="User"
+        placeholder="Ketik untuk mencari user"
+        renderErrorMessage
+        disabled={isLoading}
+        autocompleteProps={{
+          options: (userOptions ?? []).map((user) => ({
+            label: `${user.name} (${user.email})`,
+            value: user.id,
+          })),
+          onInputChange: (_, value, reason) => {
+            if (reason === "input") setPrefix(value);
+          },
+          loading: isLoadingGetOptions,
+        }}
+      />
 
-        <CustomAutocomplete
-          name="role"
-          control={control}
-          label="Role"
-          placeholder="Pilih role user"
-          renderErrorMessage
-          disabled={isLoading}
-          autocompleteProps={{
-            options: userOrganizationRoleOptions,
-          }}
-        />
-
+      <CustomAutocomplete
+        name="role"
+        control={control}
+        label="Role"
+        placeholder="Pilih role user"
+        renderErrorMessage
+        disabled={isLoading}
+        autocompleteProps={{
+          options: userOrganizationRoleOptions,
+        }}
+      />
     </FormDrawer>
   );
 }

@@ -71,6 +71,7 @@ export default function InventoryItemsPage() {
       variant="contained"
       startIcon={<AddIcon />}
       onClick={handleClickAddForm}
+      fullWidth
     >
       Tambah Barang
     </Button>
