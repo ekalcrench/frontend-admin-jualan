@@ -6,6 +6,7 @@ import {
 } from "@/constants/inventoryTransaction";
 import { defaultParameter } from "@/constants/table";
 import { useInventoryTransactionsQuery } from "@/services/inventory-transactions/inventoryTransactions.query";
+import { useInventoryItemOptionsQuery } from "@/services/inventory-items/inventoryItems.query";
 import type {
   InventoryTransactionResponse,
   InventoryTransactionType,
@@ -25,6 +26,14 @@ export default function useInventoryTransactionsPage() {
   const size = Number(searchParams.get("size") ?? defaultParameter.size);
   const sortBy = searchParams.get("sortBy") ?? defaultParameter.sortBy;
   const search = searchParams.get("search") ?? undefined;
+  const startDate = searchParams.get("startDate") ?? undefined;
+  const endDate = searchParams.get("endDate") ?? undefined;
+  const typeParam = searchParams.get("type");
+  const type = Object.keys(inventoryTransactionTypeLabels).find(
+    (value): value is InventoryTransactionType => value === typeParam,
+  );
+  const inventoryItemId = searchParams.get("inventoryItemId") ?? undefined;
+  const inventoryItemOptionsQuery = useInventoryItemOptionsQuery(true);
 
   useEffect(() => {
     const params = new URLSearchParams(searchParams);
@@ -52,6 +61,10 @@ export default function useInventoryTransactionsPage() {
       size,
       sortBy,
       search,
+      startDate: startDate?.length ? startDate : undefined,
+      endDate: endDate?.length ? endDate : undefined,
+      type,
+      inventoryItemId,
     });
 
   const handleChangePage = (value: number) =>
@@ -71,6 +84,40 @@ export default function useInventoryTransactionsPage() {
   const handleResetFilter = () =>
     setSearchParams((previous) => {
       previous.delete("search");
+      previous.delete("type");
+      previous.delete("inventoryItemId");
+      previous.set("page", String(defaultParameter.page));
+      return previous;
+    });
+
+  const setStartDate = (value: string | undefined) =>
+    setSearchParams((previous) => {
+      if (value) previous.set("startDate", value);
+      else previous.delete("startDate");
+      previous.set("page", String(defaultParameter.page));
+      return previous;
+    });
+
+  const setEndDate = (value: string | undefined) =>
+    setSearchParams((previous) => {
+      if (value) previous.set("endDate", value);
+      else previous.delete("endDate");
+      previous.set("page", String(defaultParameter.page));
+      return previous;
+    });
+
+  const handleChangeType = (value?: InventoryTransactionType) =>
+    setSearchParams((previous) => {
+      if (value) previous.set("type", value);
+      else previous.delete("type");
+      previous.set("page", String(defaultParameter.page));
+      return previous;
+    });
+
+  const handleChangeInventoryItem = (value?: string) =>
+    setSearchParams((previous) => {
+      if (value) previous.set("inventoryItemId", value);
+      else previous.delete("inventoryItemId");
       previous.set("page", String(defaultParameter.page));
       return previous;
     });
@@ -142,17 +189,35 @@ export default function useInventoryTransactionsPage() {
     if (isError && error) apiErrorHandler(error);
   }, [isError, error]);
 
+  useEffect(() => {
+    if (
+      inventoryItemOptionsQuery.isError &&
+      inventoryItemOptionsQuery.error
+    ) {
+      apiErrorHandler(inventoryItemOptionsQuery.error);
+    }
+  }, [inventoryItemOptionsQuery.isError, inventoryItemOptionsQuery.error]);
+
   return {
     columns,
     data,
+    endDate,
+    inventoryItemId,
+    inventoryItemOptions: inventoryItemOptionsQuery.data ?? [],
     isLoading,
     isError,
     refetch,
     search: search ?? "",
     sortBy,
+    startDate,
+    type,
     handleChangePage,
     handleChangeSearch,
+    handleChangeInventoryItem,
     handleChangeSort,
+    handleChangeType,
     handleResetFilter,
+    setEndDate,
+    setStartDate,
   };
 }

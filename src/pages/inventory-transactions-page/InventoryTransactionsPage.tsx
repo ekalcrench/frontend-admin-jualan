@@ -8,6 +8,7 @@ import {
   Typography,
 } from "@mui/material";
 import CustomTable, {
+  CustomFilterChip,
   createCustomTableEmptyStates,
 } from "@/components/custom-table";
 import { getSortDirection, removeSortByDirection } from "@/utils/table";
@@ -22,20 +23,32 @@ import {
 import { currencyFormatter } from "@/utils/currency";
 import { formatLocalDate } from "@/utils/dateTime";
 import { BoxFlexSpaceBetween } from "@/styled/CustomBox";
+import { BoxFlex } from "@/styled/CustomBox";
+import ReportDate from "@/components/report-date";
+import type { InventoryTransactionType } from "@/types/inventoryTransaction";
 
 export default function InventoryTransactionsPage() {
   const {
     columns,
     data,
+    endDate,
+    inventoryItemId,
+    inventoryItemOptions,
     isLoading,
     isError,
     refetch,
     search,
     sortBy,
+    startDate,
+    type,
     handleChangePage,
     handleChangeSearch,
+    handleChangeInventoryItem,
     handleChangeSort,
+    handleChangeType,
     handleResetFilter,
+    setEndDate,
+    setStartDate,
   } = useInventoryTransactionsPage();
   const tableEmptyStates = createCustomTableEmptyStates({
     itemName: "riwayat inventaris",
@@ -109,33 +122,73 @@ export default function InventoryTransactionsPage() {
           subTitle="Melihat catatan perubahan stok barang, mulai dari barang masuk, barang keluar, hingga proses produksi"
         />
 
-        <CustomTable<InventoryTransactionResponse>
-          columns={columns}
-          {...tableEmptyStates}
-          renderMobileCard={renderMobileCard}
-          data={data?.items ?? []}
-          isLoading={isLoading}
-          isError={isError}
-          page={data?.pagination?.page}
-          size={data?.pagination?.size}
-          totalRows={data?.pagination?.total}
-          totalPages={data?.pagination?.totalPages}
-          handleChangePage={handleChangePage}
-          initialState={{
-            columnVisibility: {
-              updatedAt: false,
-            },
-          }}
-          sortBy={{
-            direction: getSortDirection(sortBy),
-            id: removeSortByDirection(sortBy),
-          }}
-          onSortChange={handleChangeSort}
-          handleResetFilter={handleResetFilter}
-          search={search}
-          handleSearch={handleChangeSearch}
-          searchPlaceholder="Cari berdasarkan nama barang atau jenis transaksi"
-        />
+        <Stack spacing={4}>
+          <ReportDate
+            endDate={endDate}
+            startDate={startDate}
+            setEndDate={setEndDate}
+            setStartDate={setStartDate}
+          />
+
+          <CustomTable<InventoryTransactionResponse>
+            columns={columns}
+            {...tableEmptyStates}
+            renderMobileCard={renderMobileCard}
+            data={data?.items ?? []}
+            filterComponents={
+              <BoxFlex sx={{ gap: 1 }}>
+                <CustomFilterChip<InventoryTransactionType>
+                  label="Jenis"
+                  value={type}
+                  options={[
+                    { label: "Semua" },
+                    ...Object.entries(inventoryTransactionTypeLabels).map(
+                      ([value, label]) => ({
+                        label,
+                        value: value as InventoryTransactionType,
+                      }),
+                    ),
+                  ]}
+                  onChange={handleChangeType}
+                />
+                <CustomFilterChip
+                  label="Barang"
+                  value={inventoryItemId}
+                  options={[
+                    { label: "Semua" },
+                    ...inventoryItemOptions.map((item) => ({
+                      label: item.name,
+                      value: item.id,
+                    })),
+                  ]}
+                  onChange={handleChangeInventoryItem}
+                />
+              </BoxFlex>
+            }
+            hasActiveFilters={Boolean(search.trim() || type || inventoryItemId)}
+            isLoading={isLoading}
+            isError={isError}
+            page={data?.pagination?.page}
+            size={data?.pagination?.size}
+            totalRows={data?.pagination?.total}
+            totalPages={data?.pagination?.totalPages}
+            handleChangePage={handleChangePage}
+            initialState={{
+              columnVisibility: {
+                updatedAt: false,
+              },
+            }}
+            sortBy={{
+              direction: getSortDirection(sortBy),
+              id: removeSortByDirection(sortBy),
+            }}
+            onSortChange={handleChangeSort}
+            handleResetFilter={handleResetFilter}
+            search={search}
+            handleSearch={handleChangeSearch}
+            searchPlaceholder="Cari berdasarkan nama barang atau jenis transaksi"
+          />
+        </Stack>
       </Stack>
     </Box>
   );

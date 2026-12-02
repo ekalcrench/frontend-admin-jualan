@@ -110,7 +110,7 @@ export const sidebarList: SidebarListItem[] = [
       {
         title: "Riwayat",
         url: paths.inventoryTransactions,
-        params: "page=1&size=20&sortBy=-createdAt",
+        params: `page=1&size=20&sortBy=-createdAt&startDate=${defaultParameterDate}&endDate=${defaultParameterDate}`,
         organizationRoleAccess: [
           organizationRole.ADMIN,
           organizationRole.OWNER,

@@ -26,4 +26,8 @@ export interface InventoryTransactionResponse extends BaseApiResponse {
 
 export interface InventoryTransactionFilterPayload extends DefaultFilter {
   search?: string;
+  startDate?: string;
+  endDate?: string;
+  type?: InventoryTransactionType;
+  inventoryItemId?: string;
 }
