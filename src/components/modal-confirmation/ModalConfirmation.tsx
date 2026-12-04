@@ -40,14 +40,14 @@ export default function ModalConfirmation({
 
       <ActionsDialogWarning>
         <Button onClick={onCancel} variant="outlined" sx={{ width: "6rem" }}>
-          {cancelText ?? "No"}
+          {cancelText ?? "Tidak"}
         </Button>
         <Button
           onClick={onConfirm}
           color={confirmColor ?? "success"}
           sx={{ width: "6rem", marginLeft: "1rem" }}
         >
-          {confirmText ?? "Yes"}
+          {confirmText ?? "Iya"}
         </Button>
       </ActionsDialogWarning>
     </Dialog>
