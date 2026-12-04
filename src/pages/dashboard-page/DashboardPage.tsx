@@ -14,8 +14,7 @@ export default function DashboardPage() {
     endDate,
     groupBy,
     setGroupBy,
-    handleStartDateChange,
-    handleEndDateChange,
+    handleDateRangeChange,
     overviewQuery,
     totalOrdersQuery,
     prevTotalOrdersQuery,
@@ -33,8 +32,7 @@ export default function DashboardPage() {
       <DashboardHeader
         startDate={startDate}
         endDate={endDate}
-        onStartDateChange={handleStartDateChange}
-        onEndDateChange={handleEndDateChange}
+        onDateRangeChange={handleDateRangeChange}
       />
 
       <DashboardKpiSection

@@ -57,6 +57,7 @@ export default function useReportDate({
   startDate,
   setEndDate,
   setStartDate,
+  setDateRange,
 }: ReportDateProps) {
   const { control, reset, handleSubmit, setValue } =
     useForm<ReportDateFormValues>({
@@ -89,9 +90,21 @@ export default function useReportDate({
     return { formattedStartDate, formattedEndDate };
   };
 
+  const applyDateRange = (
+    startDate: string | undefined,
+    endDate: string | undefined,
+  ) => {
+    if (setDateRange) {
+      setDateRange(startDate, endDate);
+      return;
+    }
+
+    setStartDate(startDate);
+    setEndDate(endDate);
+  };
+
   const handleClickAllTime = () => {
-    setStartDate(undefined);
-    setEndDate(undefined);
+    applyDateRange(undefined, undefined);
     setOpenCollapse(false);
     setReportDateType("ALL_TIME");
   };
@@ -108,8 +121,7 @@ export default function useReportDate({
       startDate,
       endDate,
     );
-    setStartDate(formattedStartDate);
-    setEndDate(formattedEndDate);
+    applyDateRange(formattedStartDate, formattedEndDate);
     setOpenCollapse(false);
     setReportDateType("TODAY");
   };
@@ -124,8 +136,7 @@ export default function useReportDate({
       startDate,
       endDate,
     );
-    setStartDate(formattedStartDate);
-    setEndDate(formattedEndDate);
+    applyDateRange(formattedStartDate, formattedEndDate);
     setOpenCollapse(false);
     setReportDateType("A_WEEK");
   };
@@ -140,8 +151,7 @@ export default function useReportDate({
       startDate,
       endDate,
     );
-    setStartDate(formattedStartDate);
-    setEndDate(formattedEndDate);
+    applyDateRange(formattedStartDate, formattedEndDate);
     setOpenCollapse(false);
     setReportDateType("A_MONTH");
   };
@@ -156,8 +166,7 @@ export default function useReportDate({
       startDate,
       endDate,
     );
-    setStartDate(formattedStartDate);
-    setEndDate(formattedEndDate);
+    applyDateRange(formattedStartDate, formattedEndDate);
     setOpenCollapse(false);
     setReportDateType("A_YEAR");
   };
@@ -169,8 +178,7 @@ export default function useReportDate({
   };
 
   const onSubmit = (values: ReportDateFormValues) => {
-    setStartDate(values.startDate);
-    setEndDate(values.endDate);
+    applyDateRange(values.startDate, values.endDate);
   };
 
   return {

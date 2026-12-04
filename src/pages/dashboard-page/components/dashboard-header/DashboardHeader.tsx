@@ -6,8 +6,7 @@ import { DashboardHeaderProps } from "./DashboardHeader.types";
 export default function DashboardHeader({
   startDate,
   endDate,
-  onStartDateChange,
-  onEndDateChange,
+  onDateRangeChange,
 }: DashboardHeaderProps) {
   return (
     <Stack spacing={{ xs: 1, sm: 3 }} sx={{ overflow: "visible" }}>
@@ -18,8 +17,9 @@ export default function DashboardHeader({
       <ReportDate
         startDate={startDate}
         endDate={endDate}
-        setStartDate={onStartDateChange}
-        setEndDate={onEndDateChange}
+        setStartDate={(value) => onDateRangeChange(value, endDate)}
+        setEndDate={(value) => onDateRangeChange(startDate, value)}
+        setDateRange={onDateRangeChange}
       />
     </Stack>
   );

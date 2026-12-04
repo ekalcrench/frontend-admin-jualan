@@ -171,3 +171,16 @@ export interface OrderOverviewItemsResponse {
   leastSellItemsName: string;
   leastSellItemsLatestSold: string;
 }
+
+export interface OrderRecentItems {
+  id: string;
+  orderNumber: string;
+  customerName: string | null;
+  totalAmount: number;
+  status: OrderStatus;
+  createdAt: string;
+}
+
+export interface OrderRecentResponse {
+  items: OrderRecentItems[];
+}

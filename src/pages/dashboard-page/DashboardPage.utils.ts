@@ -238,16 +238,3 @@ export function buildTopSellingProducts(
     })
     .slice(0, limit);
 }
-
-export function getCustomerDisplayName(order: OrderResponse): string | null {
-  if (order.type === "DELIVERY" && order.deliveryOrder?.name) {
-    return order.deliveryOrder.name;
-  }
-  if (order.type === "TAKEAWAY" && order.takeawayOrder?.name) {
-    return order.takeawayOrder.name;
-  }
-  if (order.type === "DINE_IN" && order.dineInOrder?.name) {
-    return order.dineInOrder.name;
-  }
-  return null;
-}

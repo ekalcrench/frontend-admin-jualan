@@ -79,6 +79,7 @@ export const api = {
     markPaid: (id: string) => `/orders/${id}/mark-paid`,
     overview: "/orders/overview",
     overviewItems: "/orders/overview-items",
+    recent: "/orders/recent",
   },
   inventoryTransactions: {
     base: "/inventory-transactions",

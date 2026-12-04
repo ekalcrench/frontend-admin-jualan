@@ -8,6 +8,7 @@ import {
   OrderOverviewParams,
   OrderOverviewResponse,
   OrderOverviewItemsResponse,
+  OrderRecentResponse,
 } from "@/types/order";
 import { ordersKeys } from "./orders.constants";
 import {
@@ -15,12 +16,10 @@ import {
   fetchOrders,
   fetchOrderOverview,
   fetchOrderOverviewItems,
+  fetchOrderRecent,
 } from "./orders.api";
 
-export function useOrderQuery(
-  payload: OrderFilterPayload,
-  enabled = true,
-) {
+export function useOrderQuery(payload: OrderFilterPayload, enabled = true) {
   return useQuery<PaginatedData<OrderResponse>>({
     queryKey: ordersKeys.list(payload),
     queryFn: () => fetchOrders(payload),
@@ -114,5 +113,13 @@ export function useOrderOverviewItemsQuery(params: OrderOverviewParams) {
     retry: false,
     refetchOnWindowFocus: false,
     refetchOnReconnect: false,
+  });
+}
+
+export function useOrderRecent() {
+  return useQuery<OrderRecentResponse>({
+    queryKey: ordersKeys.recent,
+    queryFn: () => fetchOrderRecent(),
+    staleTime: fiveMinutes,
   });
 }

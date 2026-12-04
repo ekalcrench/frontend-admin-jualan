@@ -4,28 +4,23 @@ import {
   useOrderOverviewQuery,
   useOrderPeriodOrdersQuery,
   useOrderQuery,
+  useOrderRecent,
 } from "@/services/orders/orders.query";
 import { useCashTransactionBalanceQuery } from "@/services/cash-transactions/cashTransactions.query";
 import { useInventoryItemAssetsQuery } from "@/services/inventory-items/inventoryItems.query";
 import { useProductLowestStocksQuery } from "@/services/products/products.query";
-import { DashboardDatePreset, SalesTrendGroupBy } from "./DashboardPage.types";
+import { SalesTrendGroupBy } from "./DashboardPage.types";
 import {
   buildSalesTrendData,
   buildTopSellingProducts,
-  getPresetDateRange,
   getPreviousDateRange,
 } from "./DashboardPage.utils";
+import { useSearchParams } from "react-router-dom";
 
 export default function useDashboardPage() {
-  const [datePreset, setDatePreset] =
-    useState<DashboardDatePreset>("LAST_7_DAYS");
-  const initialRange = useMemo(() => getPresetDateRange("LAST_7_DAYS"), []);
-  const [startDate, setStartDate] = useState<string | undefined>(
-    initialRange.startDate,
-  );
-  const [endDate, setEndDate] = useState<string | undefined>(
-    initialRange.endDate,
-  );
+  const [searchParams, setSearchParams] = useSearchParams();
+  const startDate = searchParams.get("startDate") || undefined;
+  const endDate = searchParams.get("endDate") || undefined;
   const [groupBy, setGroupBy] = useState<SalesTrendGroupBy>("daily");
 
   const previousRange = useMemo(
@@ -33,33 +28,17 @@ export default function useDashboardPage() {
     [startDate, endDate],
   );
 
-  const handleSelectPreset = (
-    preset: Exclude<DashboardDatePreset, "CUSTOM">,
+  const handleDateRangeChange = (
+    nextStartDate: string | undefined,
+    nextEndDate: string | undefined,
   ) => {
-    const range = getPresetDateRange(preset);
-    setDatePreset(preset);
-    setStartDate(range.startDate);
-    setEndDate(range.endDate);
-
-    if (preset === "TODAY" || preset === "LAST_7_DAYS") {
-      setGroupBy("daily");
-    }
-  };
-
-  const handleApplyCustomRange = (customStart: string, customEnd: string) => {
-    setDatePreset("CUSTOM");
-    setStartDate(customStart);
-    setEndDate(customEnd);
-  };
-
-  const handleStartDateChange = (value: string | undefined) => {
-    setDatePreset("CUSTOM");
-    setStartDate(value);
-  };
-
-  const handleEndDateChange = (value: string | undefined) => {
-    setDatePreset("CUSTOM");
-    setEndDate(value);
+    setSearchParams((previous) => {
+      if (nextStartDate) previous.set("startDate", nextStartDate);
+      else previous.delete("startDate");
+      if (nextEndDate) previous.set("endDate", nextEndDate);
+      else previous.delete("endDate");
+      return previous;
+    });
   };
 
   const overviewQuery = useOrderOverviewQuery({ startDate, endDate });
@@ -86,11 +65,7 @@ export default function useDashboardPage() {
   const cashBalanceQuery = useCashTransactionBalanceQuery({});
   const inventoryAssetsQuery = useInventoryItemAssetsQuery();
   const lowestStocksQuery = useProductLowestStocksQuery();
-  const recentOrdersQuery = useOrderQuery({
-    page: 1,
-    size: 5,
-    sortBy: defaultParameter.sortBy,
-  });
+  const recentOrdersQuery = useOrderRecent();
 
   const salesTrendData = useMemo(
     () =>
@@ -109,23 +84,15 @@ export default function useDashboardPage() {
   );
 
   useEffect(() => {
-    console.log(">>> salesTrendData", salesTrendData);
-  }, [salesTrendData]);
-
-  useEffect(() => {
-    console.log(">>> topProductsData", topProductsData);
-  }, [topProductsData]);
+    console.log(">>> recentOrdersQuery");
+  }, [recentOrdersQuery]);
 
   return {
-    datePreset,
     startDate,
     endDate,
     groupBy,
     setGroupBy,
-    handleSelectPreset,
-    handleApplyCustomRange,
-    handleStartDateChange,
-    handleEndDateChange,
+    handleDateRangeChange,
     overviewQuery,
     totalOrdersQuery,
     prevTotalOrdersQuery,

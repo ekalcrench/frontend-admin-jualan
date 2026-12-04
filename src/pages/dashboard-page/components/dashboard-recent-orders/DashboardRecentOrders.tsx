@@ -15,10 +15,7 @@ import { useNavigate } from "react-router-dom";
 import { paths } from "@/constants/path";
 import { orderStatusColorMapping, orderStatusLabels } from "@/constants/order";
 import { formatLocalDate } from "@/utils/dateTime";
-import {
-  formatDashboardCurrency,
-  getCustomerDisplayName,
-} from "../../DashboardPage.utils";
+import { formatDashboardCurrency } from "../../DashboardPage.utils";
 import { BoxFlex, BoxFlexSpaceBetween } from "@/styled/CustomBox";
 import RetryAlert from "@/components/retry-alert";
 import { DashboardRecentOrdersProps } from "./DashboardRecentOrders.types";
@@ -31,6 +28,116 @@ export default function DashboardRecentOrders({
 }: DashboardRecentOrdersProps) {
   const navigate = useNavigate();
   const visibleOrders = (orders ?? []).slice(0, 5);
+
+  const renderLoading = () => (
+    <Stack spacing={1.25} divider={<Divider />}>
+      {Array.from({ length: 5 }).map((_, index) => (
+        <BoxFlexSpaceBetween
+          key={index}
+          sx={{
+            alignItems: "flex-start",
+            gap: "16px",
+          }}
+        >
+          <Box>
+            <Skeleton variant="text" width={124} sx={{ fontSize: "14px" }} />
+            <Skeleton variant="text" width={80} sx={{ fontSize: "14px" }} />
+            <Skeleton variant="text" width={106} sx={{ fontSize: "12px" }} />
+          </Box>
+
+          <BoxFlex
+            sx={{
+              flexShrink: 0,
+              gap: "8px",
+              flexDirection: "column",
+              alignItems: "flex-end",
+            }}
+          >
+            <Skeleton variant="rounded" width={64} height={24} />
+            <Skeleton variant="rounded" width={80} height={20} />
+          </BoxFlex>
+        </BoxFlexSpaceBetween>
+      ))}
+    </Stack>
+  );
+
+  const renderEmptyOrder = () => (
+    <Stack
+      spacing={1}
+      sx={{
+        alignItems: "center",
+        justifyContent: "center",
+        py: 4,
+        px: 2,
+        borderRadius: "12px",
+        backgroundColor: "background.default",
+        textAlign: "center",
+      }}
+    >
+      <ReceiptLongOutlinedIcon sx={{ fontSize: 32, color: "text.secondary" }} />
+      <Typography variant="body2" sx={{ fontWeight: 500 }}>
+        Belum ada pesanan masuk
+      </Typography>
+      <Typography variant="caption" sx={{ color: "text.secondary" }}>
+        Transaksi terbaru akan muncul secara otomatis di sini.
+      </Typography>
+    </Stack>
+  );
+
+  const renderRecentOrders = () => (
+    <Stack spacing={1.25} divider={<Divider />}>
+      {visibleOrders.map((order) => (
+        <BoxFlexSpaceBetween
+          key={order.id}
+          sx={{
+            alignItems: "flex-start",
+            gap: "16px",
+          }}
+        >
+          <Box sx={{ minWidth: 0 }}>
+            <Typography variant="body2" sx={{ fontWeight: 600 }}>
+              #{order.orderNumber}
+            </Typography>
+            {order.customerName && (
+              <Typography
+                variant="body2"
+                sx={{
+                  color: "text.secondary",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {order.customerName}
+              </Typography>
+            )}
+            <Typography variant="caption" sx={{ color: "text.secondary" }}>
+              {formatLocalDate(order.createdAt)}
+            </Typography>
+          </Box>
+
+          <BoxFlex
+            sx={{
+              flexShrink: 0,
+              gap: "8px",
+              flexDirection: "column",
+              alignItems: "flex-end",
+            }}
+          >
+            <Chip
+              size="small"
+              label={orderStatusLabels[order.status]}
+              color={orderStatusColorMapping[order.status]}
+              sx={{ fontWeight: 500 }}
+            />
+            <Typography variant="body2" sx={{ fontWeight: 600 }}>
+              {formatDashboardCurrency(Number(order.totalAmount ?? 0))}
+            </Typography>
+          </BoxFlex>
+        </BoxFlexSpaceBetween>
+      ))}
+    </Stack>
+  );
 
   return (
     <Card variant="outlined" sx={{ height: "100%" }}>
@@ -56,120 +163,16 @@ export default function DashboardRecentOrders({
           </BoxFlexSpaceBetween>
 
           {isLoading ? (
-            <Stack spacing={1.5}>
-              {Array.from({ length: 5 }).map((_, index) => (
-                <Stack
-                  key={index}
-                  direction="row"
-                  spacing={2}
-                  sx={{
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                  }}
-                >
-                  <Box sx={{ flex: 1 }}>
-                    <Skeleton variant="rounded" width="45%" height={18} />
-                    <Skeleton
-                      variant="rounded"
-                      width="35%"
-                      height={14}
-                      sx={{ mt: 0.5 }}
-                    />
-                  </Box>
-                  <Skeleton variant="rounded" width={96} height={22} />
-                </Stack>
-              ))}
-            </Stack>
+            renderLoading()
           ) : isError ? (
             <RetryAlert
               onRetry={onRetry}
               message="Gagal memuat daftar pesanan terbaru"
             />
           ) : !visibleOrders.length ? (
-            <Stack
-              spacing={1}
-              sx={{
-                alignItems: "center",
-                justifyContent: "center",
-                py: 4,
-                px: 2,
-                borderRadius: "12px",
-                backgroundColor: "background.default",
-                textAlign: "center",
-              }}
-            >
-              <ReceiptLongOutlinedIcon
-                sx={{ fontSize: 32, color: "text.secondary" }}
-              />
-              <Typography variant="body2" sx={{ fontWeight: 500 }}>
-                Belum ada pesanan masuk
-              </Typography>
-              <Typography variant="caption" sx={{ color: "text.secondary" }}>
-                Transaksi terbaru akan muncul secara otomatis di sini.
-              </Typography>
-            </Stack>
+            renderEmptyOrder()
           ) : (
-            <Stack spacing={1.25} divider={<Divider />}>
-              {visibleOrders.map((order) => {
-                const customerName = getCustomerDisplayName(order);
-
-                return (
-                  <BoxFlexSpaceBetween
-                    key={order.id}
-                    sx={{
-                      alignItems: "flex-start",
-                      gap: "16px",
-                    }}
-                  >
-                    <Box sx={{ minWidth: 0 }}>
-                      <Typography variant="body2" sx={{ fontWeight: 600 }}>
-                        #{order.orderNumber}
-                      </Typography>
-                      {customerName && (
-                        <Typography
-                          variant="body2"
-                          sx={{
-                            color: "text.secondary",
-                            overflow: "hidden",
-                            textOverflow: "ellipsis",
-                            whiteSpace: "nowrap",
-                          }}
-                        >
-                          {customerName}
-                        </Typography>
-                      )}
-                      <Typography
-                        variant="caption"
-                        sx={{ color: "text.secondary" }}
-                      >
-                        {formatLocalDate(order.createdAt)}
-                      </Typography>
-                    </Box>
-
-                    <BoxFlex
-                      sx={{
-                        flexShrink: 0,
-                        gap: "8px",
-                        flexDirection: "column",
-                        alignItems: "flex-end",
-                      }}
-                    >
-                      <Chip
-                        size="small"
-                        label={orderStatusLabels[order.status]}
-                        color={orderStatusColorMapping[order.status]}
-                        sx={{ fontWeight: 500 }}
-                      />
-                      <Typography variant="body2" sx={{ fontWeight: 600 }}>
-                        {formatDashboardCurrency(
-                          Number(order.totalAmount ?? 0),
-                        )}
-                      </Typography>
-                    </BoxFlex>
-                  </BoxFlexSpaceBetween>
-                );
-              })}
-            </Stack>
+            renderRecentOrders()
           )}
         </Stack>
       </CardContent>

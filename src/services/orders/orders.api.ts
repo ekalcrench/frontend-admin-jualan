@@ -9,6 +9,7 @@ import {
   OrderOverviewItemsResponse,
   CreateOrder,
   EditOrder,
+  OrderRecentResponse,
 } from "@/types/order";
 
 export async function fetchOrders(
@@ -44,6 +45,11 @@ export async function fetchOrderOverviewItems(
       params,
     },
   );
+  return response.data;
+}
+
+export async function fetchOrderRecent(): Promise<OrderRecentResponse> {
+  const response = await apiClient.get<OrderRecentResponse>(api.orders.recent);
   return response.data;
 }
 

@@ -13,11 +13,19 @@ import { inventoryLotKeys } from "../inventory-lots/inventoryLots.constants";
 import { inventoryTransactionKeys } from "../inventory-transactions/inventoryTransactions.constants";
 import { cashTransactionsKeys } from "../cash-transactions/cashTransactions.constants";
 
-function invalidateOrderMutationQueries(client: QueryClient) {
+function invalidateOrderMutationQueries(
+  client: QueryClient,
+  allOrders?: boolean,
+) {
   const queryKeys = [
-    ...(client
-      ? [ordersKeys.lists, ordersKeys.overviews, ordersKeys.overviewItems]
-      : [ordersKeys.all]),
+    ...(allOrders
+      ? [ordersKeys.all]
+      : [
+          ordersKeys.lists,
+          ordersKeys.overviews,
+          ordersKeys.overviewItems,
+          ordersKeys.recent,
+        ]),
     productsKeys.lists,
     inventoryItemKeys.lists,
     inventoryItemKeys.optionsWithStock,
@@ -58,7 +66,7 @@ export function useDeleteOrderMutation() {
   return useMutation<boolean, Error, string>({
     mutationFn: deleteOrder,
     onSuccess: (_result, _payload, _onMutateResult, context) => {
-      invalidateOrderMutationQueries(context.client);
+      invalidateOrderMutationQueries(context.client, true);
     },
   });
 }
@@ -67,7 +75,7 @@ export function useMarkPaidOrderMutation() {
   return useMutation<OrderResponse, Error, string>({
     mutationFn: markPaidOrder,
     onSuccess: (result, _payload, _onMutateResult, context) => {
-      context.client.invalidateQueries({ queryKey: ordersKeys.lists });
+      invalidateOrderMutationQueries(context.client);
       invalidateCashTransactionQueries(context.client);
       context.client.setQueryData(ordersKeys.detail(result.id), result);
     },

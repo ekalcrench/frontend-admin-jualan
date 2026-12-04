@@ -19,7 +19,7 @@ export const sidebarList: SidebarListItem[] = [
   {
     title: "Dashboard",
     url: paths.dashboard,
-    params: "page=1&size=20&sortBy=-createdAt",
+    params: `page=1&size=20&sortBy=-createdAt&startDate=${defaultParameterDate}&endDate=${defaultParameterDate}`,
     icon: <DashboardIcon />,
     userRoleAccess: [userRole.ADMIN, userRole.SUPER_ADMIN],
     organizationRoleAccess: [organizationRole.ADMIN, organizationRole.OWNER],

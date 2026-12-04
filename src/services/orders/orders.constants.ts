@@ -20,4 +20,6 @@ export const ordersKeys = {
   overviewItems: ["orders", "overview-items"] as const,
   overviewItem: (params: OrderOverviewParams) =>
     ["orders", "overview-items", params] as const,
+
+  recent: ["orders", "recent"] as const,
 };
