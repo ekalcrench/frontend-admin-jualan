@@ -2,7 +2,7 @@ import { Grid, Typography, Skeleton } from "@mui/material";
 import useInventoryItemOverview from "./InventoryItemOverview.hooks";
 import { currencyFormatter } from "@/utils/currency";
 import { BoxFlex } from "@/styled/CustomBox";
-import AccountBalanceIcon from "@mui/icons-material/AccountBalance";
+import WarehouseOutlinedIcon from "@mui/icons-material/WarehouseOutlined";
 import { CardBalance } from "@/styled/CustomCard";
 
 export default function InventoryItemOverview() {
@@ -13,8 +13,8 @@ export default function InventoryItemOverview() {
       <Grid size={{ xs: 12, md: 4, xl: 3 }}>
         <CardBalance>
           <BoxFlex sx={{ marginBottom: "12px", gap: "8px" }}>
-            <AccountBalanceIcon />
-            <Typography>Total nilai assets</Typography>
+            <WarehouseOutlinedIcon />
+            <Typography>Total Nilai Aset</Typography>
           </BoxFlex>
           {isLoading ? (
             <Skeleton variant="rounded" width={160} height={32} />

@@ -6,6 +6,10 @@ export const ordersKeys = {
   lists: ["orders", "list"] as const,
   list: (params: OrderFilterPayload) => ["orders", "list", params] as const,
 
+  periodOrders: ["orders", "period"] as const,
+  periodOrder: (params: OrderOverviewParams) =>
+    ["orders", "period", params] as const,
+
   details: ["orders", "detail"] as const,
   detail: (id?: string) => ["orders", "detail", id] as const,
 

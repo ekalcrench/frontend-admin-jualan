@@ -138,7 +138,7 @@ export default function AllUsersPage() {
   );
 
   const renderMobileCard = (user: User) => (
-    <Card variant="outlined" sx={{ borderWidth: "1px" }}>
+    <Card variant="outlined">
       <CardContent sx={{ padding: "16px !important" }}>
         <BoxFlexSpaceBetween sx={{ gap: 1, alignItems: "flex-start" }}>
           <Box sx={{ minWidth: 0 }}>

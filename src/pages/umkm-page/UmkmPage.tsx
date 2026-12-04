@@ -106,7 +106,7 @@ export default function UmkmPage() {
   };
 
   const renderMobileCard = (organization: OrganizationResponse) => (
-    <Card variant="outlined" sx={{ borderWidth: "1px" }}>
+    <Card variant="outlined">
       <CardContent sx={{ padding: "16px !important" }}>
         <Typography sx={{ fontWeight: 600 }}>{organization.name}</Typography>
 

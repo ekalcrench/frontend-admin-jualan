@@ -34,7 +34,7 @@ export default function ModifierGroupCard({
   onDelete,
 }: ModifierGroupCardProps) {
   return (
-    <Card variant="outlined" sx={{ borderWidth: "1px" }}>
+    <Card variant="outlined">
       <CardContent sx={{ padding: "16px !important" }}>
         <BoxFlexSpaceBetween sx={{ alignItems: "flex-start", gap: "12px" }}>
           <Box sx={{ minWidth: 0 }}>

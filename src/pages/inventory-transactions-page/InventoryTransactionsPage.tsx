@@ -58,7 +58,7 @@ export default function InventoryTransactionsPage() {
   });
 
   const renderMobileCard = (transaction: InventoryTransactionResponse) => (
-    <Card variant="outlined" sx={{ borderWidth: "1px" }}>
+    <Card variant="outlined">
       <CardContent sx={{ padding: "16px !important" }}>
         <BoxFlexSpaceBetween sx={{ gap: 1, alignItems: "flex-start" }}>
           <Typography sx={{ fontWeight: 600, minWidth: 0 }}>

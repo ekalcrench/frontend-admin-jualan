@@ -1,31 +1,106 @@
-import { Box, Stack, Typography } from "@mui/material";
+import { Box, Grid, Stack } from "@mui/material";
 import useDashboardPage from "./DashboardPage.hooks";
-import ReportDate from "@/components/report-date";
-import PageTitle from "@/components/page-title";
-import { BoxCenter } from "@/styled/CustomBox";
+import DashboardHeader from "./components/dashboard-header";
+import DashboardKpiSection from "./components/dashboard-kpi-section";
+import DashboardSalesChart from "./components/dashboard-sales-chart";
+import DashboardFinancialOverview from "./components/dashboard-financial-overview";
+import DashboardInventoryAlerts from "./components/dashboard-inventory-alerts";
+import DashboardTopProducts from "./components/dashboard-top-products";
+import DashboardRecentOrders from "./components/dashboard-recent-orders";
 
 export default function DashboardPage() {
-  const { endDate, startDate, setEndDate, setStartDate } = useDashboardPage();
+  const {
+    startDate,
+    endDate,
+    groupBy,
+    setGroupBy,
+    handleStartDateChange,
+    handleEndDateChange,
+    overviewQuery,
+    totalOrdersQuery,
+    prevTotalOrdersQuery,
+    periodOrdersQuery,
+    salesTrendData,
+    topProductsData,
+    cashBalanceQuery,
+    inventoryAssetsQuery,
+    lowestStocksQuery,
+    recentOrdersQuery,
+  } = useDashboardPage();
 
   return (
-    <Box>
-      {/* <Stack spacing={4}> */}
-      {/* <PageTitle
-        title="Dashboard"
-        subTitle="Melihat ringkasan performa UMKM Anda"
-      /> */}
+    <Stack spacing={4}>
+      <DashboardHeader
+        startDate={startDate}
+        endDate={endDate}
+        onStartDateChange={handleStartDateChange}
+        onEndDateChange={handleEndDateChange}
+      />
 
-      {/* <ReportDate
-          endDate={endDate}
-          startDate={startDate}
-          setEndDate={setEndDate}
-          setStartDate={setStartDate}
-        /> */}
+      <DashboardKpiSection
+        overviewData={overviewQuery.data}
+        totalOrders={totalOrdersQuery.data?.pagination?.total}
+        prevTotalOrders={prevTotalOrdersQuery.data?.pagination?.total}
+        isOverviewLoading={overviewQuery.isLoading}
+        isTotalOrdersLoading={totalOrdersQuery.isLoading}
+        isOverviewError={overviewQuery.isError}
+        isTotalOrdersError={totalOrdersQuery.isError}
+        onRetryOverview={() => void overviewQuery.refetch()}
+        onRetryTotalOrders={() => void totalOrdersQuery.refetch()}
+        startDate={startDate}
+        endDate={endDate}
+      />
 
-      <BoxCenter sx={{ height: "calc(100vh - 80px)" }}>
-        <Typography variant="h6">Coming soon...</Typography>
-      </BoxCenter>
-      {/* </Stack> */}
-    </Box>
+      <DashboardSalesChart
+        data={salesTrendData}
+        groupBy={groupBy}
+        onChangeGroupBy={setGroupBy}
+        isLoading={periodOrdersQuery.isLoading}
+        isError={periodOrdersQuery.isError}
+        onRetry={() => void periodOrdersQuery.refetch()}
+      />
+
+      <Grid container spacing={2.5}>
+        <Grid size={{ xs: 12, md: 6 }}>
+          <DashboardFinancialOverview
+            cashBalance={cashBalanceQuery.data?.balance}
+            inventoryAssets={inventoryAssetsQuery.data?.totalAssets}
+            isCashLoading={cashBalanceQuery.isLoading}
+            isAssetsLoading={inventoryAssetsQuery.isLoading}
+            isCashError={cashBalanceQuery.isError}
+            isAssetsError={inventoryAssetsQuery.isError}
+            onRetryCash={() => void cashBalanceQuery.refetch()}
+            onRetryAssets={() => void inventoryAssetsQuery.refetch()}
+          />
+        </Grid>
+
+        <Grid size={{ xs: 12, md: 6 }}>
+          <DashboardInventoryAlerts
+            items={lowestStocksQuery.data}
+            isLoading={lowestStocksQuery.isLoading}
+            isError={lowestStocksQuery.isError}
+            onRetry={() => void lowestStocksQuery.refetch()}
+          />
+        </Grid>
+
+        <Grid size={{ xs: 12, md: 6 }}>
+          <DashboardTopProducts
+            items={topProductsData}
+            isLoading={periodOrdersQuery.isLoading}
+            isError={periodOrdersQuery.isError}
+            onRetry={() => void periodOrdersQuery.refetch()}
+          />
+        </Grid>
+
+        <Grid size={{ xs: 12, md: 6 }}>
+          <DashboardRecentOrders
+            orders={recentOrdersQuery.data?.items}
+            isLoading={recentOrdersQuery.isLoading}
+            isError={recentOrdersQuery.isError}
+            onRetry={() => void recentOrdersQuery.refetch()}
+          />
+        </Grid>
+      </Grid>
+    </Stack>
   );
 }

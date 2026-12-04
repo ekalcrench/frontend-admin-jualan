@@ -39,6 +39,12 @@ export const BoxFlexColumn = styled(Box)<BoxProps>(() => ({
   flexDirection: "column",
 }));
 
+export const BoxFlexCenter = styled(Box)<BoxProps>(() => ({
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+}));
+
 export const BoxFlexEnd = styled(Box)<BoxProps>(() => ({
   display: "flex",
   alignItems: "center",

@@ -239,7 +239,7 @@ export default function ProductsPage() {
     const isIngredientsExpanded = expandedProductIds.has(product.id);
 
     return (
-      <Card variant="outlined" sx={{ borderWidth: "1px" }}>
+      <Card variant="outlined">
         <CardContent sx={{ padding: "16px !important" }}>
           <BoxFlexSpaceBetween sx={{ alignItems: "flex-start", gap: 1 }}>
             <Typography sx={{ fontWeight: 600, minWidth: 0 }}>

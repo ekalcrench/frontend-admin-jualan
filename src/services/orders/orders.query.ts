@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { fiveMinutes } from "@/constants/time";
+import { defaultParameter } from "@/constants/table";
 import { PaginatedData } from "@/types/table";
 import {
   OrderFilterPayload,
@@ -16,10 +17,62 @@ import {
   fetchOrderOverviewItems,
 } from "./orders.api";
 
-export function useOrderQuery(payload: OrderFilterPayload) {
+export function useOrderQuery(
+  payload: OrderFilterPayload,
+  enabled = true,
+) {
   return useQuery<PaginatedData<OrderResponse>>({
     queryKey: ordersKeys.list(payload),
     queryFn: () => fetchOrders(payload),
+    enabled,
+    staleTime: fiveMinutes,
+    retry: false,
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
+  });
+}
+
+async function fetchPeriodOrders(
+  startDate?: string,
+  endDate?: string,
+): Promise<OrderResponse[]> {
+  const pageSize = 100;
+  const maxPages = 5;
+  const firstPage = await fetchOrders({
+    page: 1,
+    size: pageSize,
+    sortBy: defaultParameter.sortBy,
+    startDate,
+    endDate,
+  });
+
+  const allItems = [...(firstPage.items ?? [])];
+  const totalPages = Math.min(firstPage.pagination?.totalPages ?? 1, maxPages);
+
+  if (totalPages > 1) {
+    const remainingPages = await Promise.all(
+      Array.from({ length: totalPages - 1 }, (_, index) =>
+        fetchOrders({
+          page: index + 2,
+          size: pageSize,
+          sortBy: defaultParameter.sortBy,
+          startDate,
+          endDate,
+        }),
+      ),
+    );
+    for (const pageData of remainingPages) {
+      allItems.push(...(pageData.items ?? []));
+    }
+  }
+
+  return allItems;
+}
+
+export function useOrderPeriodOrdersQuery(params: OrderOverviewParams) {
+  return useQuery<OrderResponse[]>({
+    queryKey: ordersKeys.periodOrder(params),
+    queryFn: () => fetchPeriodOrders(params.startDate, params.endDate),
     staleTime: fiveMinutes,
     retry: false,
     refetchOnWindowFocus: false,

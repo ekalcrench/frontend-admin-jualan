@@ -117,7 +117,7 @@ export default function InventoryItemsPage() {
   );
 
   const renderMobileCard = (item: InventoryItemResponse) => (
-    <Card variant="outlined" sx={{ borderWidth: "1px" }}>
+    <Card variant="outlined">
       <CardContent sx={{ padding: "16px !important" }}>
         <BoxFlex sx={{ gap: "4px", flexWrap: "wrap" }}>
           <Typography sx={{ fontWeight: 600 }}>{item.name}</Typography>

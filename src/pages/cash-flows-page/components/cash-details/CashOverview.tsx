@@ -1,4 +1,4 @@
-import { Grid, Typography, Skeleton } from "@mui/material";
+import { Grid, Typography, Skeleton, useMediaQuery } from "@mui/material";
 import useCashOverview from "./CashOverview.hooks";
 import { currencyFormatter } from "@/utils/currency";
 import { BoxFlex } from "@/styled/CustomBox";
@@ -20,6 +20,8 @@ import ShoppingBasketIcon from "@mui/icons-material/ShoppingBasket";
 export default function CashOverview(props: CashOverviewProps) {
   const { data, dataCashFlow, isLoading, isLoadingCashFlow } =
     useCashOverview(props);
+
+  const isMobile = useMediaQuery((theme) => theme.breakpoints.down("sm"));
 
   const previousPeriodLabel = getPreviousPeriodLabel(
     props.startDate ?? "",
@@ -45,13 +47,20 @@ export default function CashOverview(props: CashOverviewProps) {
       <Grid size={{ xs: 12, md: 4, xl: 3 }}>
         <CardBalance>
           <BoxFlex sx={{ marginBottom: "12px", gap: "8px" }}>
-            <AccountBalanceIcon />
-            <Typography>Sisa cash</Typography>
+            <AccountBalanceIcon fontSize="small" />
+            <Typography>Saldo Kas</Typography>
           </BoxFlex>
           {isLoading ? (
             <Skeleton variant="rounded" width={160} height={32} />
           ) : (
-            <Typography variant="h5">
+            <Typography
+              variant={"h5"}
+              sx={{
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap",
+              }}
+            >
               {data === undefined
                 ? "-"
                 : currencyFormatter.format(data?.balance ?? 0)}
@@ -69,17 +78,24 @@ export default function CashOverview(props: CashOverviewProps) {
           )}
         </CardBalance>
       </Grid>
-      <Grid size={{ xs: 12, md: 4, xl: 3 }}>
+      <Grid size={{ xs: 6, md: 4, xl: 3 }}>
         <CardOverview>
           <BoxFlex sx={{ marginBottom: "12px", gap: "8px" }}>
-            <SavingsIcon color="info" />
-            <Typography>Cash masuk</Typography>
+            <SavingsIcon color="info" fontSize="small" />
+            <Typography>Kas Masuk</Typography>
           </BoxFlex>
 
           {isLoadingCashFlow ? (
             <Skeleton variant="rounded" width={160} height={32} />
           ) : (
-            <Typography variant="h5">
+            <Typography
+              variant={isMobile ? "h6" : "h5"}
+              sx={{
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap",
+              }}
+            >
               {dataCashFlow === undefined
                 ? "-"
                 : currencyFormatter.format(dataCashFlow?.cashIn ?? 0)}
@@ -125,17 +141,24 @@ export default function CashOverview(props: CashOverviewProps) {
           ) : null}
         </CardOverview>
       </Grid>
-      <Grid size={{ xs: 12, md: 4, xl: 3 }}>
+      <Grid size={{ xs: 6, md: 4, xl: 3 }}>
         <CardOverview>
           <BoxFlex sx={{ marginBottom: "12px", gap: "8px" }}>
-            <ShoppingBasketIcon color="info" />
-            <Typography>Cash keluar</Typography>
+            <ShoppingBasketIcon color="info" fontSize="small" />
+            <Typography>Kas Keluar</Typography>
           </BoxFlex>
 
           {isLoadingCashFlow ? (
             <Skeleton variant="rounded" width={160} height={32} />
           ) : (
-            <Typography variant="h5">
+            <Typography
+              variant={isMobile ? "h6" : "h5"}
+              sx={{
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap",
+              }}
+            >
               {dataCashFlow === undefined
                 ? "-"
                 : currencyFormatter.format(dataCashFlow?.cashOut ?? 0)}

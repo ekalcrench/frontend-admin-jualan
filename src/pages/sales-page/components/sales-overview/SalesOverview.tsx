@@ -18,6 +18,7 @@ import {
   CustomTrendingDownIcon,
 } from "@/styled/CustomIcon";
 import { CardOverview } from "@/styled/CustomCard";
+import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
 
 export default function SalesOverview(props: SalesOverviewProps) {
   const { data, dataOverviewItems, isLoading, isLoadingOverviewItems } =
@@ -54,7 +55,7 @@ export default function SalesOverview(props: SalesOverviewProps) {
           <CardOverview>
             <BoxFlex sx={{ marginBottom: "12px", gap: "8px" }}>
               <CurrencyExchangeIcon color="info" />
-              <Typography>Omset Penjualan</Typography>
+              <Typography>Total Omzet</Typography>
             </BoxFlex>
             {isLoading ? (
               <Skeleton variant="rounded" width={160} height={32} />
@@ -162,8 +163,8 @@ export default function SalesOverview(props: SalesOverviewProps) {
         <Grid size={{ xs: 12, md: 4, xl: 3 }}>
           <CardOverview>
             <BoxFlex sx={{ marginBottom: "12px", gap: "8px" }}>
-              <SellIcon color="info" />
-              <Typography>Barang Terjual</Typography>
+              <Inventory2OutlinedIcon color="info" />
+              <Typography>Produk Terjual</Typography>
             </BoxFlex>
             {isLoading ? (
               <Skeleton variant="rounded" width={160} height={32} />

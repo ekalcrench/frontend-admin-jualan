@@ -129,21 +129,21 @@ export default function CustomTable<TData extends MRT_RowData>({
         <Stack spacing={2}>
           {isLoading && data.length === 0 ? (
             <>
-              <Card variant="outlined" sx={{ borderRadius: "16px" }}>
+              <Card variant="outlined">
                 <CardContent>
                   <Skeleton variant="text" width="60%" height={28} />
                   <Skeleton variant="text" width="85%" />
                   <Skeleton variant="rounded" width="100%" height={52} />
                 </CardContent>
               </Card>
-              <Card variant="outlined" sx={{ borderRadius: "16px" }}>
+              <Card variant="outlined">
                 <CardContent>
                   <Skeleton variant="text" width="60%" height={28} />
                   <Skeleton variant="text" width="85%" />
                   <Skeleton variant="rounded" width="100%" height={52} />
                 </CardContent>
               </Card>
-              <Card variant="outlined" sx={{ borderRadius: "16px" }}>
+              <Card variant="outlined">
                 <CardContent>
                   <Skeleton variant="text" width="60%" height={28} />
                   <Skeleton variant="text" width="85%" />
@@ -167,118 +167,114 @@ export default function CustomTable<TData extends MRT_RowData>({
                 alignItems: "center",
               }}
             >
-              {isError
-                ? (renderErrorState ?? errorMessage)
-                : emptyContent}
+              {isError ? (renderErrorState ?? errorMessage) : emptyContent}
             </Box>
           )}
         </Stack>
       ) : (
         <MaterialReactTable
-        getRowId={(row) => row.id}
-        {...tableOptions}
-        localization={{
-          ...tableOptions.localization,
-          actions: "Aksi",
-          sortByColumnAsc: "",
-          sortByColumnDesc: "",
-          sortedByColumnAsc: "",
-          sortedByColumnDesc: "",
-        }}
-        columns={columns}
-        data={data}
-        onSortingChange={(updaterOrValue) => {
-          if (typeof updaterOrValue !== "function") return;
+          getRowId={(row) => row.id}
+          {...tableOptions}
+          localization={{
+            ...tableOptions.localization,
+            actions: "Aksi",
+            sortByColumnAsc: "",
+            sortByColumnDesc: "",
+            sortedByColumnAsc: "",
+            sortedByColumnDesc: "",
+          }}
+          columns={columns}
+          data={data}
+          onSortingChange={(updaterOrValue) => {
+            if (typeof updaterOrValue !== "function") return;
 
-          onSort(updaterOrValue(sorting));
-        }}
-        initialState={{
-          ...tableOptions.initialState,
-          ...(enableRowActions && {
-            columnPinning: {
-              right: ["mrt-row-actions"],
+            onSort(updaterOrValue(sorting));
+          }}
+          initialState={{
+            ...tableOptions.initialState,
+            ...(enableRowActions && {
+              columnPinning: {
+                right: ["mrt-row-actions"],
+              },
+            }),
+          }}
+          state={{
+            ...tableOptions.state,
+            ...(sortBy
+              ? {
+                  sorting: [
+                    { id: sortBy.id, desc: sortBy.direction === descDirection },
+                  ],
+                }
+              : {}),
+            ...(page !== undefined && size !== undefined
+              ? {
+                  pagination: {
+                    pageIndex: page,
+                    pageSize: size,
+                  },
+                }
+              : {}),
+            showLoadingOverlay: false,
+            showSkeletons: isLoading,
+            isLoading: isLoading,
+            columnVisibility,
+          }}
+          enableRowActions={enableRowActions}
+          enableBottomToolbar={false}
+          enableColumnActions={false}
+          enableColumnDragging={false}
+          enableRowDragging={false}
+          enableTableFooter={false}
+          enableTopToolbar={false}
+          enableSortingRemoval={false}
+          enableColumnOrdering
+          enableColumnResizing
+          enableSorting
+          manualFiltering
+          manualPagination
+          manualSorting
+          displayColumnDefOptions={{
+            ...(columnRowActionsSize && {
+              "mrt-row-actions": {
+                size: columnRowActionsSize,
+                grow: false,
+              },
+            }),
+          }}
+          renderEmptyRowsFallback={() => (
+            <BoxCenter
+              sx={{
+                height: "100%",
+                minHeight: "100px",
+                backgroundColor: "white",
+              }}
+            >
+              {isError ? (renderErrorState ?? errorMessage) : emptyContent}
+            </BoxCenter>
+          )}
+          muiTablePaperProps={{
+            sx: {
+              borderRadius: "16px",
+              boxShadow: boxShadowMain,
             },
-          }),
-        }}
-        state={{
-          ...tableOptions.state,
-          ...(sortBy
-            ? {
-                sorting: [
-                  { id: sortBy.id, desc: sortBy.direction === descDirection },
-                ],
-              }
-            : {}),
-          ...(page !== undefined && size !== undefined
-            ? {
-                pagination: {
-                  pageIndex: page,
-                  pageSize: size,
-                },
-              }
-            : {}),
-          showLoadingOverlay: false,
-          showSkeletons: isLoading,
-          isLoading: isLoading,
-          columnVisibility,
-        }}
-        enableRowActions={enableRowActions}
-        enableBottomToolbar={false}
-        enableColumnActions={false}
-        enableColumnDragging={false}
-        enableRowDragging={false}
-        enableTableFooter={false}
-        enableTopToolbar={false}
-        enableSortingRemoval={false}
-        enableColumnOrdering
-        enableColumnResizing
-        enableSorting
-        manualFiltering
-        manualPagination
-        manualSorting
-        displayColumnDefOptions={{
-          ...(columnRowActionsSize && {
-            "mrt-row-actions": {
-              size: columnRowActionsSize,
-              grow: false,
-            },
-          }),
-        }}
-        renderEmptyRowsFallback={() => (
-          <BoxCenter
-            sx={{
-              height: "100%",
-              minHeight: "100px",
+          }}
+          muiTableHeadRowProps={{
+            sx: {
               backgroundColor: "white",
-            }}
-          >
-            {isError
-              ? (renderErrorState ?? errorMessage)
-              : emptyContent}
-          </BoxCenter>
-        )}
-        muiTablePaperProps={{
-          sx: {
-            borderRadius: "16px",
-            boxShadow: boxShadowMain,
-          },
-        }}
-        muiTableHeadRowProps={{
-          sx: {
-            backgroundColor: "white",
-          },
-        }}
-        muiTableBodyRowProps={{
-          sx: {
-            backgroundColor: "white",
-          },
-        }}
-        muiDetailPanelProps={{
-          sx: {
-            display: "block",
-          },
-        }}
-        muiSkeletonProps={{ height: 24 }}
+            },
+          }}
+          muiTableBodyRowProps={{
+            sx: {
+              backgroundColor: "white",
+            },
+          }}
+          muiDetailPanelProps={{
+            sx: {
+              display: "block",
+            },
+          }}
+          muiSkeletonProps={{ height: 24 }}
         />
       )}
 

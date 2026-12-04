@@ -1,6 +1,9 @@
 import { createTheme, type PaletteColor } from "@mui/material/styles";
 import { boxShadowDialog, borderRadiusCard } from "@/constants/styled";
 
+const bodyFont = '"Plus Jakarta Sans Variable", system-ui, sans-serif';
+const headingFont = '"Geist Variable", system-ui, sans-serif';
+
 let theme = createTheme({
   palette: {
     mode: "light",
@@ -54,35 +57,35 @@ let theme = createTheme({
     },
   },
   typography: {
-    fontFamily: "Inter, sans-serif",
+    fontFamily: bodyFont,
 
     h1: {
-      fontFamily: "Poppins, sans-serif",
+      fontFamily: headingFont,
       fontWeight: 600,
     },
 
     h2: {
-      fontFamily: "Poppins, sans-serif",
+      fontFamily: headingFont,
       fontWeight: 600,
     },
 
     h3: {
-      fontFamily: "Poppins, sans-serif",
+      fontFamily: headingFont,
       fontWeight: 600,
     },
 
     h4: {
-      fontFamily: "Poppins, sans-serif",
+      fontFamily: headingFont,
       fontWeight: 600,
     },
 
     h5: {
-      fontFamily: "Poppins, sans-serif",
+      fontFamily: headingFont,
       fontWeight: 600,
     },
 
     h6: {
-      fontFamily: "Poppins, sans-serif",
+      fontFamily: headingFont,
       fontWeight: 600,
     },
   },
@@ -130,7 +133,6 @@ let theme = createTheme({
           minWidth: "0px",
           lineHeight: 1.4,
           fontWeight: 500,
-          fontFamily: "Poppins, sans-serif",
           borderRadius: "12px",
           ...(ownerState.variant === "contained" && {
             boxShadow: "none",
@@ -171,7 +173,7 @@ let theme = createTheme({
           boxSizing: "border-box",
           backgroundColor: palette.background.card,
           ...(ownerState.variant === "outlined" && {
-            borderWidth: "2px",
+            borderWidth: "1px",
           }),
         }),
       },
@@ -416,7 +418,6 @@ let theme = createTheme({
     //       padding: "24px 20px",
     //       borderRadius: "10px !important",
     //       boxSizing: "border-box",
-    //       // fontFamily: poppins.style.fontFamily,
     //       boxShadow: "none",
     //       [breakpoints.down(600)]: {
     //         padding: "20px 16px",
@@ -435,7 +436,6 @@ let theme = createTheme({
     //       height: "auto !important",
     //       minHeight: "auto !important",
     //       boxSizing: "border-box",
-    //       // fontFamily: poppins.style.fontFamily,
     //     }),
     //     content: ({ ownerState, theme: { palette, breakpoints } }) => ({
     //       margin: "0px !important",
@@ -450,7 +450,6 @@ let theme = createTheme({
     //       paddingRight: "48px",
     //       paddingBottom: 0,
     //       boxSizing: "border-box",
-    //       // fontFamily: poppins.style.fontFamily,
     //     }),
     //   },
     // },

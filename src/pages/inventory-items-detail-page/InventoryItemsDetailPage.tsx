@@ -82,7 +82,7 @@ function InventoryLots({ inventoryItemId }: { inventoryItemId: string }) {
   );
 
   const renderMobileCard = (lot: InventoryLotResponse) => (
-    <Card variant="outlined" sx={{ borderWidth: "1px" }}>
+    <Card variant="outlined">
       <CardContent sx={{ padding: "16px !important" }}>
         <Typography sx={{ fontWeight: 600 }}>
           {lot.supplierName ?? lot.preparationName ?? "Lot persediaan"}

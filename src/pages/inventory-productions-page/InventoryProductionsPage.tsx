@@ -240,7 +240,7 @@ export default function InventoryProductionsPage() {
   );
 
   const renderMobileCard = (preparation: PreparationResponse) => (
-    <Card variant="outlined" sx={{ borderRadius: "16px" }}>
+    <Card variant="outlined">
       <CardContent sx={{ padding: "16px !important" }}>
         <BoxFlexSpaceBetween sx={{ alignItems: "flex-start", gap: 1 }}>
           <Typography sx={{ fontWeight: 600 }}>
