@@ -1,9 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
-import { defaultParameter } from "@/constants/table";
+import { useMemo, useState } from "react";
 import {
   useOrderOverviewQuery,
   useOrderPeriodOrdersQuery,
-  useOrderQuery,
   useOrderRecent,
 } from "@/services/orders/orders.query";
 import { useCashTransactionBalanceQuery } from "@/services/cash-transactions/cashTransactions.query";
@@ -42,25 +40,6 @@ export default function useDashboardPage() {
   };
 
   const overviewQuery = useOrderOverviewQuery({ startDate, endDate });
-  const totalOrdersQuery = useOrderQuery({
-    page: 1,
-    size: 1,
-    sortBy: defaultParameter.sortBy,
-    startDate,
-    endDate,
-    status: "PAID",
-  });
-  const prevTotalOrdersQuery = useOrderQuery(
-    {
-      page: 1,
-      size: 1,
-      sortBy: defaultParameter.sortBy,
-      startDate: previousRange?.startDate,
-      endDate: previousRange?.endDate,
-      status: "PAID",
-    },
-    Boolean(previousRange?.startDate && previousRange?.endDate),
-  );
   const periodOrdersQuery = useOrderPeriodOrdersQuery({ startDate, endDate });
   const cashBalanceQuery = useCashTransactionBalanceQuery({});
   const inventoryAssetsQuery = useInventoryItemAssetsQuery();
@@ -83,19 +62,11 @@ export default function useDashboardPage() {
     [periodOrdersQuery.data],
   );
 
-  useEffect(() => {
-    console.log(">>> recentOrdersQuery");
-  }, [recentOrdersQuery]);
-
   return {
     startDate,
     endDate,
     groupBy,
-    setGroupBy,
-    handleDateRangeChange,
     overviewQuery,
-    totalOrdersQuery,
-    prevTotalOrdersQuery,
     periodOrdersQuery,
     salesTrendData,
     topProductsData,
@@ -103,5 +74,7 @@ export default function useDashboardPage() {
     inventoryAssetsQuery,
     lowestStocksQuery,
     recentOrdersQuery,
+    handleDateRangeChange,
+    setGroupBy,
   };
 }

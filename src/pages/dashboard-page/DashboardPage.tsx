@@ -13,11 +13,7 @@ export default function DashboardPage() {
     startDate,
     endDate,
     groupBy,
-    setGroupBy,
-    handleDateRangeChange,
     overviewQuery,
-    totalOrdersQuery,
-    prevTotalOrdersQuery,
     periodOrdersQuery,
     salesTrendData,
     topProductsData,
@@ -25,6 +21,8 @@ export default function DashboardPage() {
     inventoryAssetsQuery,
     lowestStocksQuery,
     recentOrdersQuery,
+    handleDateRangeChange,
+    setGroupBy,
   } = useDashboardPage();
 
   return (
@@ -37,14 +35,9 @@ export default function DashboardPage() {
 
       <DashboardKpiSection
         overviewData={overviewQuery.data}
-        totalOrders={totalOrdersQuery.data?.pagination?.total}
-        prevTotalOrders={prevTotalOrdersQuery.data?.pagination?.total}
         isOverviewLoading={overviewQuery.isLoading}
-        isTotalOrdersLoading={totalOrdersQuery.isLoading}
         isOverviewError={overviewQuery.isError}
-        isTotalOrdersError={totalOrdersQuery.isError}
         onRetryOverview={() => void overviewQuery.refetch()}
-        onRetryTotalOrders={() => void totalOrdersQuery.refetch()}
         startDate={startDate}
         endDate={endDate}
       />

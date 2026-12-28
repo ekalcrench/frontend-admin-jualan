@@ -1,4 +1,4 @@
-import { Box, Button, Grid, Skeleton, Stack, Typography } from "@mui/material";
+import { Box, Grid, Skeleton, Stack, Typography } from "@mui/material";
 import { BoxFlex } from "@/styled/CustomBox";
 import { CardOverview } from "@/styled/CustomCard";
 import {
@@ -11,12 +11,17 @@ import {
 } from "@/styled/CustomIcon";
 import RetryAlert from "@/components/retry-alert";
 import { DashboardKpiSectionProps } from "./DashboardKpiSection.types";
-import RefreshIcon from "@mui/icons-material/Refresh";
 import useDashboardKpiSection from "./DashboardKpiSection.hooks";
 import { KpiItem } from "./DashboardKpiSection.types";
 
 export default function DashboardKpiSection(props: DashboardKpiSectionProps) {
-  const { isOverviewError, onRetryOverview, startDate, endDate } = props;
+  const {
+    isOverviewError,
+    isOverviewLoading,
+    startDate,
+    endDate,
+    onRetryOverview,
+  } = props;
 
   const { comparisonLabel, items } = useDashboardKpiSection(props);
 
@@ -32,21 +37,10 @@ export default function DashboardKpiSection(props: DashboardKpiSectionProps) {
     </>
   );
 
-  const renderErrorItem = (item: KpiItem) => (
-    <Stack spacing={0.75} sx={{ alignItems: "flex-start" }}>
-      <Typography variant="body2" sx={{ color: "error.main", fontWeight: 500 }}>
-        Gagal memuat
-      </Typography>
-      <Button
-        variant="text"
-        size="small"
-        onClick={item.onRetry}
-        startIcon={<RefreshIcon />}
-        sx={{ p: 0, minHeight: "auto" }}
-      >
-        Muat ulang
-      </Button>
-    </Stack>
+  const renderErrorItem = () => (
+    <Typography sx={{ color: "error.main", fontWeight: 500 }}>
+      Gagal memuat
+    </Typography>
   );
 
   const renderBodyItem = (item: KpiItem) => {
@@ -125,10 +119,10 @@ export default function DashboardKpiSection(props: DashboardKpiSectionProps) {
                     </Typography>
                   </BoxFlex>
 
-                  {item.isLoading
+                  {isOverviewLoading
                     ? renderLoadingItem()
-                    : item.isError
-                      ? renderErrorItem(item)
+                    : isOverviewError
+                      ? renderErrorItem()
                       : renderBodyItem(item)}
                 </Box>
               </CardOverview>

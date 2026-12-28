@@ -11,14 +11,6 @@ import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
 
 export default function useDashboardKpiSection({
   overviewData,
-  totalOrders,
-  prevTotalOrders,
-  isOverviewLoading,
-  isTotalOrdersLoading,
-  isOverviewError,
-  isTotalOrdersError,
-  onRetryOverview,
-  onRetryTotalOrders,
   startDate,
   endDate,
 }: DashboardKpiSectionProps) {
@@ -43,9 +35,6 @@ export default function useDashboardKpiSection({
       ),
       currentValue: overviewData?.totalAmount,
       previousValue: overviewData?.prevTotalAmount,
-      isLoading: isOverviewLoading,
-      isError: isOverviewError,
-      onRetry: onRetryOverview,
     },
     {
       key: "grossProfit",
@@ -62,26 +51,22 @@ export default function useDashboardKpiSection({
       ),
       currentValue: overviewData?.totalGrossProfit,
       previousValue: overviewData?.prevTotalGrossProfit,
-      isLoading: isOverviewLoading,
-      isError: isOverviewError,
-      onRetry: onRetryOverview,
     },
     {
       key: "totalOrders",
       label: "Total Pesanan",
       value:
-        totalOrders !== undefined ? formatDashboardNumber(totalOrders) : "—",
+        overviewData !== undefined
+          ? formatDashboardNumber(overviewData.totalOrder)
+          : "—",
       icon: (
         <ReceiptLongIcon
           color="info"
           sx={{ fontSize: { xs: "16px", md: "20px" } }}
         />
       ),
-      currentValue: totalOrders,
-      previousValue: prevTotalOrders,
-      isLoading: isTotalOrdersLoading,
-      isError: isTotalOrdersError,
-      onRetry: onRetryTotalOrders,
+      currentValue: overviewData?.totalOrder,
+      previousValue: overviewData?.prevTotalOrder,
     },
     {
       key: "itemsSold",
@@ -98,9 +83,6 @@ export default function useDashboardKpiSection({
       ),
       currentValue: overviewData?.totalQuantity,
       previousValue: overviewData?.prevTotalQuantity,
-      isLoading: isOverviewLoading,
-      isError: isOverviewError,
-      onRetry: onRetryOverview,
     },
   ];
 
