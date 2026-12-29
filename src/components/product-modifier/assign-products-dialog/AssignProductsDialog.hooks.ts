@@ -2,9 +2,11 @@ import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { useProductOptionsQuery } from "@/services/products/products.query";
 import { useUpdateProductModifierGroupAssignmentsMutation } from "@/services/product-modifiers/productModifiers.mutation";
-import type { ProductOptions } from "@/types/product";
 import { apiErrorHandler } from "@/utils/api";
-import type { AssignProductsDialogProps } from "./AssignProductsDialog.types";
+import type {
+  AssignProductOptions,
+  AssignProductsDialogProps,
+} from "./AssignProductsDialog.types";
 
 export default function useAssignProductsDialog(
   props: AssignProductsDialogProps,
@@ -16,8 +18,7 @@ export default function useAssignProductsDialog(
     error,
     refetch,
   } = useProductOptionsQuery(props.open);
-  const updateAssignments =
-    useUpdateProductModifierGroupAssignmentsMutation();
+  const updateAssignments = useUpdateProductModifierGroupAssignmentsMutation();
 
   const [search, setSearch] = useState("");
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
@@ -38,20 +39,25 @@ export default function useAssignProductsDialog(
     [props.assignedProducts],
   );
 
-  const availableProducts = useMemo<ProductOptions[]>(() => {
+  const availableProducts = useMemo<AssignProductOptions[]>(() => {
     const products = productOptions ?? [];
-    const productMap = new Map(products.map((product) => [product.id, product]));
+    const productMap = new Map<string, AssignProductOptions>(
+      products.map((product): [string, AssignProductOptions] => [
+        product.id,
+        {
+          id: product.id,
+          name: product.name,
+          isActive: product.isActive,
+        },
+      ]),
+    );
 
     props.assignedProducts.forEach((product) => {
       if (!productMap.has(product.id)) {
         productMap.set(product.id, {
           id: product.id,
           name: product.name,
-          sellingPrice: product.sellingPrice,
           isActive: false,
-          stockManagement: "UNTRACKED",
-          inventoryPolicy: "STRICT",
-          stock: null,
         });
       }
     });
@@ -77,8 +83,7 @@ export default function useAssignProductsDialog(
 
   const addedProductIds = selectedIds.filter((id) => !assignedSet.has(id));
   const removedProductIds = assignedIds.filter((id) => !selectedSet.has(id));
-  const hasChanges =
-    addedProductIds.length > 0 || removedProductIds.length > 0;
+  const hasChanges = addedProductIds.length > 0 || removedProductIds.length > 0;
 
   const handleToggleProduct = (productId: string) => {
     setSelectedIds((previous) =>
@@ -115,15 +120,15 @@ export default function useAssignProductsDialog(
     assignedSet,
     filteredProducts,
     hasChanges,
-    isLoading,
     isError,
+    isLoading,
     isSaving: updateAssignments.isPending,
-    refetch,
     search,
     selectedIds,
     selectedSet,
-    setSearch,
-    handleToggleProduct,
     handleSubmit,
+    handleToggleProduct,
+    refetch,
+    setSearch,
   };
 }

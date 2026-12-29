@@ -6,3 +6,9 @@ export interface AssignProductsDialogProps {
   assignedProducts: ProductModifierGroupAssignedProduct[];
   onClose(): void;
 }
+
+export interface AssignProductOptions {
+  id: string;
+  name: string;
+  isActive: boolean;
+}

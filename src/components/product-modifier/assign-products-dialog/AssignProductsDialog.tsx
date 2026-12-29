@@ -16,7 +16,6 @@ import {
   Typography,
 } from "@mui/material";
 import { BoxCenter, BoxFlexSpaceBetween } from "@/styled/CustomBox";
-import { currencyFormatter } from "@/utils/currency";
 import useAssignProductsDialog from "./AssignProductsDialog.hooks";
 import type { AssignProductsDialogProps } from "./AssignProductsDialog.types";
 
@@ -25,16 +24,16 @@ export default function AssignProductsDialog(props: AssignProductsDialogProps) {
     assignedSet,
     filteredProducts,
     hasChanges,
-    isLoading,
     isError,
+    isLoading,
     isSaving,
-    refetch,
     search,
     selectedIds,
     selectedSet,
-    setSearch,
-    handleToggleProduct,
     handleSubmit,
+    handleToggleProduct,
+    refetch,
+    setSearch,
   } = useAssignProductsDialog(props);
 
   return (
