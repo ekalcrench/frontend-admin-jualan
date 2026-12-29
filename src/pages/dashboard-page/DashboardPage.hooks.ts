@@ -1,14 +1,12 @@
-import { useMemo } from "react";
 import {
   useOrderOverviewQuery,
-  useOrderPeriodOrdersQuery,
   useOrderRecentQuery,
   useOrderSalesTrendQuery,
+  useOrderTopProductsQuery,
 } from "@/services/orders/orders.query";
 import { useCashTransactionBalanceQuery } from "@/services/cash-transactions/cashTransactions.query";
 import { useInventoryItemAssetsQuery } from "@/services/inventory-items/inventoryItems.query";
 import { useProductLowestStocksQuery } from "@/services/products/products.query";
-import { buildTopSellingProducts } from "./DashboardPage.utils";
 import { useSearchParams } from "react-router-dom";
 
 export default function useDashboardPage() {
@@ -30,25 +28,19 @@ export default function useDashboardPage() {
   };
 
   const overviewQuery = useOrderOverviewQuery({ startDate, endDate });
-  const periodOrdersQuery = useOrderPeriodOrdersQuery({ startDate, endDate });
   const salesTrendQuery = useOrderSalesTrendQuery({ startDate, endDate });
   const cashBalanceQuery = useCashTransactionBalanceQuery({});
   const inventoryAssetsQuery = useInventoryItemAssetsQuery();
   const lowestStocksQuery = useProductLowestStocksQuery();
+  const topProductsQuery = useOrderTopProductsQuery({ startDate, endDate });
   const recentOrdersQuery = useOrderRecentQuery();
-
-  const topProductsData = useMemo(
-    () => buildTopSellingProducts(periodOrdersQuery.data ?? [], 5),
-    [periodOrdersQuery.data],
-  );
 
   return {
     startDate,
     endDate,
     overviewQuery,
-    periodOrdersQuery,
     salesTrendQuery,
-    topProductsData,
+    topProductsQuery,
     cashBalanceQuery,
     inventoryAssetsQuery,
     lowestStocksQuery,

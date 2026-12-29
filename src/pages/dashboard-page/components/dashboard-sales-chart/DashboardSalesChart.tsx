@@ -23,8 +23,8 @@ import {
 } from "recharts";
 import {
   formatCompactCurrency,
-  formatDashboardCurrency,
-} from "../../DashboardPage.utils";
+  formatZeroDigitCurrency,
+} from "@/utils/currency";
 import type {
   CustomTooltipProps,
   DashboardSalesChartProps,
@@ -86,7 +86,7 @@ function SalesChartTooltip({ active, payload, label }: CustomTooltipProps) {
               </Typography>
             </BoxFlex>
             <Typography variant="caption" sx={{ fontWeight: 600 }}>
-              {formatDashboardCurrency(Number(entry.value ?? 0))}
+              {formatZeroDigitCurrency(Number(entry.value ?? 0))}
             </Typography>
           </BoxFlexSpaceBetween>
         ))}

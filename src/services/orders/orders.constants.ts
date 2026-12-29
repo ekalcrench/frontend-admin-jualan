@@ -2,6 +2,7 @@ import {
   OrderFilterPayload,
   OrderOverviewParams,
   OrderSalesTrendParams,
+  OrderTopProductsParams,
 } from "@/types/order";
 
 export const ordersKeys = {
@@ -9,10 +10,6 @@ export const ordersKeys = {
 
   lists: ["orders", "list"] as const,
   list: (params: OrderFilterPayload) => ["orders", "list", params] as const,
-
-  periodOrders: ["orders", "period"] as const,
-  periodOrder: (params: OrderOverviewParams) =>
-    ["orders", "period", params] as const,
 
   details: ["orders", "detail"] as const,
   detail: (id?: string) => ["orders", "detail", id] as const,
@@ -30,4 +27,8 @@ export const ordersKeys = {
   salesTrends: ["orders", "sales-trend"] as const,
   salesTrend: (params: OrderSalesTrendParams) =>
     ["orders", "sales-trend", params] as const,
+
+  topProducts: ["orders", "top-products"] as const,
+  topProduct: (params: OrderTopProductsParams) =>
+    ["orders", "top-products", params] as const,
 };

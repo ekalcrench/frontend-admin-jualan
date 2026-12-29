@@ -174,17 +174,13 @@ export interface OrderOverviewItemsResponse {
   leastSellItemsLatestSold: string;
 }
 
-export interface OrderRecentItems {
+export interface OrderRecentResponse {
   id: string;
   orderNumber: string;
   customerName: string | null;
   totalAmount: number;
   status: OrderStatus;
   createdAt: string;
-}
-
-export interface OrderRecentResponse {
-  items: OrderRecentItems[];
 }
 
 export type SalesTrendType = "HOUR" | "DAY" | "MONTH" | "YEAR";
@@ -203,4 +199,18 @@ export interface OrderSalesTrendItems {
 export interface OrderSalesTrendResponse {
   type: SalesTrendType;
   items: OrderSalesTrendItems[];
+}
+
+export interface OrderTopProductsParams {
+  startDate?: string;
+  endDate?: string;
+  limit?: number;
+}
+
+export interface OrderTopProductsResponse {
+  productId: string;
+  productName: string;
+  totalQuantity: number;
+  totalRevenue: number;
+  totalGrossProfit: number;
 }

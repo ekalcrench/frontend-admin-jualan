@@ -1,8 +1,6 @@
 import { getPreviousPeriodLabel } from "@/utils/dateTime";
-import {
-  formatDashboardCurrency,
-  formatDashboardNumber,
-} from "../../DashboardPage.utils";
+import { formatZeroDigitCurrency } from "@/utils/currency";
+import { formatZeroDigitNumber } from "@/utils/number";
 import { DashboardKpiSectionProps, KpiItem } from "./DashboardKpiSection.types";
 import CurrencyExchangeIcon from "@mui/icons-material/CurrencyExchange";
 import MonetizationOnIcon from "@mui/icons-material/MonetizationOn";
@@ -25,7 +23,7 @@ export default function useDashboardKpiSection({
       label: "Total Omzet",
       value:
         overviewData !== undefined
-          ? formatDashboardCurrency(overviewData.totalAmount ?? 0)
+          ? formatZeroDigitCurrency(overviewData.totalAmount ?? 0)
           : "—",
       icon: (
         <CurrencyExchangeIcon
@@ -41,7 +39,7 @@ export default function useDashboardKpiSection({
       label: "Keuntungan Kotor",
       value:
         overviewData !== undefined
-          ? formatDashboardCurrency(overviewData.totalGrossProfit ?? 0)
+          ? formatZeroDigitCurrency(overviewData.totalGrossProfit ?? 0)
           : "—",
       icon: (
         <MonetizationOnIcon
@@ -57,7 +55,7 @@ export default function useDashboardKpiSection({
       label: "Total Pesanan",
       value:
         overviewData !== undefined
-          ? formatDashboardNumber(overviewData.totalOrder)
+          ? formatZeroDigitNumber(overviewData.totalOrder)
           : "—",
       icon: (
         <ReceiptLongIcon
@@ -73,7 +71,7 @@ export default function useDashboardKpiSection({
       label: "Produk Terjual",
       value:
         overviewData !== undefined
-          ? formatDashboardNumber(overviewData.totalQuantity ?? 0)
+          ? formatZeroDigitNumber(overviewData.totalQuantity ?? 0)
           : "—",
       icon: (
         <Inventory2OutlinedIcon

@@ -14,7 +14,7 @@ import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { useNavigate } from "react-router-dom";
 import { paths } from "@/constants/path";
-import { formatDashboardNumber } from "../../DashboardPage.utils";
+import { formatZeroDigitNumber } from "@/utils/number";
 import RetryAlert from "@/components/retry-alert/RetryAlert";
 import { DashboardInventoryAlertsProps } from "./DashboardInventoryAlerts.types";
 import { BoxFlex, BoxFlexSpaceBetween } from "@/styled/CustomBox";
@@ -119,8 +119,8 @@ export default function DashboardInventoryAlerts({
                       size="small"
                       label={
                         isOutOfStock
-                          ? `Habis (${formatDashboardNumber(item.stock)})`
-                          : `Sisa ${formatDashboardNumber(item.stock)}`
+                          ? `Habis (${formatZeroDigitNumber(item.stock)})`
+                          : `Sisa ${formatZeroDigitNumber(item.stock)}`
                       }
                       color={isOutOfStock ? "error" : "warning"}
                       variant={isOutOfStock ? "filled" : "outlined"}

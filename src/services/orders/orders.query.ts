@@ -11,6 +11,8 @@ import {
   OrderRecentResponse,
   OrderSalesTrendParams,
   OrderSalesTrendResponse,
+  OrderTopProductsParams,
+  OrderTopProductsResponse,
 } from "@/types/order";
 import { ordersKeys } from "./orders.constants";
 import {
@@ -20,6 +22,7 @@ import {
   fetchOrderOverviewItems,
   fetchOrderRecent,
   fetchOrderSalesTrend,
+  fetchOrderTopProducts,
 } from "./orders.api";
 
 export function useOrderQuery(payload: OrderFilterPayload, enabled = true) {
@@ -27,54 +30,6 @@ export function useOrderQuery(payload: OrderFilterPayload, enabled = true) {
     queryKey: ordersKeys.list(payload),
     queryFn: () => fetchOrders(payload),
     enabled,
-    staleTime: fiveMinutes,
-    retry: false,
-    refetchOnWindowFocus: false,
-    refetchOnReconnect: false,
-  });
-}
-
-async function fetchPeriodOrders(
-  startDate?: string,
-  endDate?: string,
-): Promise<OrderResponse[]> {
-  const pageSize = 100;
-  const maxPages = 5;
-  const firstPage = await fetchOrders({
-    page: 1,
-    size: pageSize,
-    sortBy: defaultParameter.sortBy,
-    startDate,
-    endDate,
-  });
-
-  const allItems = [...(firstPage.items ?? [])];
-  const totalPages = Math.min(firstPage.pagination?.totalPages ?? 1, maxPages);
-
-  if (totalPages > 1) {
-    const remainingPages = await Promise.all(
-      Array.from({ length: totalPages - 1 }, (_, index) =>
-        fetchOrders({
-          page: index + 2,
-          size: pageSize,
-          sortBy: defaultParameter.sortBy,
-          startDate,
-          endDate,
-        }),
-      ),
-    );
-    for (const pageData of remainingPages) {
-      allItems.push(...(pageData.items ?? []));
-    }
-  }
-
-  return allItems;
-}
-
-export function useOrderPeriodOrdersQuery(params: OrderOverviewParams) {
-  return useQuery<OrderResponse[]>({
-    queryKey: ordersKeys.periodOrder(params),
-    queryFn: () => fetchPeriodOrders(params.startDate, params.endDate),
     staleTime: fiveMinutes,
     retry: false,
     refetchOnWindowFocus: false,
@@ -120,7 +75,7 @@ export function useOrderOverviewItemsQuery(params: OrderOverviewParams) {
 }
 
 export function useOrderRecentQuery() {
-  return useQuery<OrderRecentResponse>({
+  return useQuery<OrderRecentResponse[]>({
     queryKey: ordersKeys.recent,
     queryFn: () => fetchOrderRecent(),
     staleTime: fiveMinutes,
@@ -131,6 +86,14 @@ export function useOrderSalesTrendQuery(params: OrderSalesTrendParams) {
   return useQuery<OrderSalesTrendResponse>({
     queryKey: ordersKeys.salesTrend(params),
     queryFn: () => fetchOrderSalesTrend(params),
+    staleTime: fiveMinutes,
+  });
+}
+
+export function useOrderTopProductsQuery(params: OrderTopProductsParams) {
+  return useQuery<OrderTopProductsResponse[]>({
+    queryKey: ordersKeys.topProduct(params),
+    queryFn: () => fetchOrderTopProducts(params),
     staleTime: fiveMinutes,
   });
 }

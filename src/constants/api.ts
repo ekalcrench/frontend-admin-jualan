@@ -81,6 +81,7 @@ export const api = {
     overviewItems: "/orders/overview-items",
     recent: "/orders/recent",
     salesTrend: "/orders/sales-trend",
+    topProducts: "/orders/top-products",
   },
   inventoryTransactions: {
     base: "/inventory-transactions",

@@ -14,11 +14,3 @@ export interface CustomDateFilterValues {
   startDate: string;
   endDate: string;
 }
-
-export interface TopSellingProduct {
-  productId: string;
-  productName: string;
-  quantitySold: number;
-  revenue: number;
-  grossProfit: number;
-}

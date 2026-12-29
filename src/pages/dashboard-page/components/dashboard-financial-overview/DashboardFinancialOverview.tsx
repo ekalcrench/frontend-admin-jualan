@@ -13,7 +13,7 @@ import WarehouseOutlinedIcon from "@mui/icons-material/WarehouseOutlined";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { useNavigate } from "react-router-dom";
 import { paths } from "@/constants/path";
-import { formatDashboardCurrency } from "../../DashboardPage.utils";
+import { formatZeroDigitCurrency } from "@/utils/currency";
 import { DashboardFinancialOverviewProps } from "./DashboardFinancialOverview.types";
 import { BoxFlex, BoxFlexSpaceBetween } from "@/styled/CustomBox";
 
@@ -85,7 +85,7 @@ export default function DashboardFinancialOverview({
                   }}
                 >
                   {cashBalance !== undefined
-                    ? formatDashboardCurrency(cashBalance)
+                    ? formatZeroDigitCurrency(cashBalance)
                     : "—"}
                 </Typography>
               )}
@@ -134,7 +134,7 @@ export default function DashboardFinancialOverview({
                   }}
                 >
                   {inventoryAssets !== undefined
-                    ? formatDashboardCurrency(inventoryAssets)
+                    ? formatZeroDigitCurrency(inventoryAssets)
                     : "—"}
                 </Typography>
               )}

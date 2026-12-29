@@ -12,10 +12,8 @@ import StarOutlineRoundedIcon from "@mui/icons-material/StarOutlineRounded";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { useNavigate } from "react-router-dom";
 import { paths } from "@/constants/path";
-import {
-  formatDashboardCurrency,
-  formatDashboardNumber,
-} from "../../DashboardPage.utils";
+import { formatZeroDigitCurrency } from "@/utils/currency";
+import { formatZeroDigitNumber } from "@/utils/number";
 import { DashboardTopProductsProps } from "./DashboardTopProducts.types";
 import { BoxFlex, BoxFlexSpaceBetween } from "@/styled/CustomBox";
 import RetryAlert from "@/components/retry-alert";
@@ -139,20 +137,20 @@ export default function DashboardTopProducts({
                         variant="caption"
                         sx={{ color: "text.secondary" }}
                       >
-                        {formatDashboardNumber(product.quantitySold)} terjual
+                        {formatZeroDigitNumber(product.totalQuantity)} terjual
                       </Typography>
                     </Box>
                   </BoxFlex>
 
                   <Box sx={{ textAlign: "right", flexShrink: 0 }}>
                     <Typography variant="body2" sx={{ fontWeight: 600 }}>
-                      {formatDashboardCurrency(product.revenue)}
+                      {formatZeroDigitCurrency(product.totalRevenue)}
                     </Typography>
                     <Typography
                       variant="caption"
                       sx={{ color: "success.main", fontWeight: 500 }}
                     >
-                      Laba {formatDashboardCurrency(product.grossProfit)}
+                      Laba {formatZeroDigitCurrency(product.totalGrossProfit)}
                     </Typography>
                   </Box>
                 </BoxFlexSpaceBetween>

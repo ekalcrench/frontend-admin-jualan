@@ -1,4 +1,4 @@
-import { Box, Grid, Stack } from "@mui/material";
+import { Grid, Stack } from "@mui/material";
 import useDashboardPage from "./DashboardPage.hooks";
 import DashboardHeader from "./components/dashboard-header";
 import DashboardKpiSection from "./components/dashboard-kpi-section";
@@ -13,9 +13,8 @@ export default function DashboardPage() {
     startDate,
     endDate,
     overviewQuery,
-    periodOrdersQuery,
     salesTrendQuery,
-    topProductsData,
+    topProductsQuery,
     cashBalanceQuery,
     inventoryAssetsQuery,
     lowestStocksQuery,
@@ -63,7 +62,7 @@ export default function DashboardPage() {
 
         <Grid size={{ xs: 12, md: 6 }}>
           <DashboardInventoryAlerts
-            items={lowestStocksQuery.data}
+            items={lowestStocksQuery.data ?? []}
             isLoading={lowestStocksQuery.isLoading}
             isError={lowestStocksQuery.isError}
             onRetry={() => void lowestStocksQuery.refetch()}
@@ -72,16 +71,16 @@ export default function DashboardPage() {
 
         <Grid size={{ xs: 12, md: 6 }}>
           <DashboardTopProducts
-            items={topProductsData}
-            isLoading={periodOrdersQuery.isLoading}
-            isError={periodOrdersQuery.isError}
-            onRetry={() => void periodOrdersQuery.refetch()}
+            items={topProductsQuery.data ?? []}
+            isLoading={topProductsQuery.isLoading}
+            isError={topProductsQuery.isError}
+            onRetry={() => void topProductsQuery.refetch()}
           />
         </Grid>
 
         <Grid size={{ xs: 12, md: 6 }}>
           <DashboardRecentOrders
-            orders={recentOrdersQuery.data?.items}
+            orders={recentOrdersQuery.data ?? []}
             isLoading={recentOrdersQuery.isLoading}
             isError={recentOrdersQuery.isError}
             onRetry={() => void recentOrdersQuery.refetch()}

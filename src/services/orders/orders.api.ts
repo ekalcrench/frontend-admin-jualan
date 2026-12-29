@@ -12,6 +12,8 @@ import {
   OrderRecentResponse,
   OrderSalesTrendResponse,
   OrderSalesTrendParams,
+  OrderTopProductsParams,
+  OrderTopProductsResponse,
 } from "@/types/order";
 
 export async function fetchOrders(
@@ -50,8 +52,10 @@ export async function fetchOrderOverviewItems(
   return response.data;
 }
 
-export async function fetchOrderRecent(): Promise<OrderRecentResponse> {
-  const response = await apiClient.get<OrderRecentResponse>(api.orders.recent);
+export async function fetchOrderRecent(): Promise<OrderRecentResponse[]> {
+  const response = await apiClient.get<OrderRecentResponse[]>(
+    api.orders.recent,
+  );
   return response.data;
 }
 
@@ -65,6 +69,18 @@ export async function fetchOrderSalesTrend(
 ): Promise<OrderSalesTrendResponse> {
   const response = await apiClient.get<OrderSalesTrendResponse>(
     api.orders.salesTrend,
+    {
+      params,
+    },
+  );
+  return response.data;
+}
+
+export async function fetchOrderTopProducts(
+  params: OrderTopProductsParams,
+): Promise<OrderTopProductsResponse[]> {
+  const response = await apiClient.get<OrderTopProductsResponse[]>(
+    api.orders.topProducts,
     {
       params,
     },

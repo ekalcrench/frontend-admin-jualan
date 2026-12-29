@@ -12,5 +12,6 @@ export const productsKeys = {
   options: ["products", "options"] as const,
   optionList: (activeOnly = false) =>
     ["products", "options", activeOnly] as const,
-  lowestStocks: ["products", "lowestStocks"] as const,
+
+  lowestStocks: ["products", "lowest-stocks"] as const,
 };

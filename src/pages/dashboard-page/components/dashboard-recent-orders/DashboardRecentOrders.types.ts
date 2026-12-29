@@ -1,7 +1,7 @@
-import { OrderRecentItems } from "@/types/order";
+import { OrderRecentResponse } from "@/types/order";
 
 export interface DashboardRecentOrdersProps {
-  orders?: OrderRecentItems[];
+  orders: OrderRecentResponse[];
   isLoading: boolean;
   isError: boolean;
   onRetry: () => void;

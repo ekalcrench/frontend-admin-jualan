@@ -15,7 +15,7 @@ import { useNavigate } from "react-router-dom";
 import { paths } from "@/constants/path";
 import { orderStatusColorMapping, orderStatusLabels } from "@/constants/order";
 import { formatLocalDate } from "@/utils/dateTime";
-import { formatDashboardCurrency } from "../../DashboardPage.utils";
+import { formatZeroDigitCurrency } from "@/utils/currency";
 import { BoxFlex, BoxFlexSpaceBetween } from "@/styled/CustomBox";
 import RetryAlert from "@/components/retry-alert";
 import { DashboardRecentOrdersProps } from "./DashboardRecentOrders.types";
@@ -131,7 +131,7 @@ export default function DashboardRecentOrders({
               sx={{ fontWeight: 500 }}
             />
             <Typography variant="body2" sx={{ fontWeight: 600 }}>
-              {formatDashboardCurrency(Number(order.totalAmount ?? 0))}
+              {formatZeroDigitCurrency(Number(order.totalAmount ?? 0))}
             </Typography>
           </BoxFlex>
         </BoxFlexSpaceBetween>

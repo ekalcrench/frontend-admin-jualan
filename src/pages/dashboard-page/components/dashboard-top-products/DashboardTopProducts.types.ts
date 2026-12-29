@@ -1,7 +1,7 @@
-import { TopSellingProduct } from "../../DashboardPage.types";
+import { OrderTopProductsResponse } from "@/types/order";
 
 export interface DashboardTopProductsProps {
-  items: TopSellingProduct[];
+  items: OrderTopProductsResponse[];
   isLoading: boolean;
   isError: boolean;
   onRetry: () => void;
