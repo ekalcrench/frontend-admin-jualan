@@ -9,6 +9,8 @@ import {
   OrderOverviewResponse,
   OrderOverviewItemsResponse,
   OrderRecentResponse,
+  OrderSalesTrendParams,
+  OrderSalesTrendResponse,
 } from "@/types/order";
 import { ordersKeys } from "./orders.constants";
 import {
@@ -17,6 +19,7 @@ import {
   fetchOrderOverview,
   fetchOrderOverviewItems,
   fetchOrderRecent,
+  fetchOrderSalesTrend,
 } from "./orders.api";
 
 export function useOrderQuery(payload: OrderFilterPayload, enabled = true) {
@@ -116,10 +119,18 @@ export function useOrderOverviewItemsQuery(params: OrderOverviewParams) {
   });
 }
 
-export function useOrderRecent() {
+export function useOrderRecentQuery() {
   return useQuery<OrderRecentResponse>({
     queryKey: ordersKeys.recent,
     queryFn: () => fetchOrderRecent(),
+    staleTime: fiveMinutes,
+  });
+}
+
+export function useOrderSalesTrendQuery(params: OrderSalesTrendParams) {
+  return useQuery<OrderSalesTrendResponse>({
+    queryKey: ordersKeys.salesTrend(params),
+    queryFn: () => fetchOrderSalesTrend(params),
     staleTime: fiveMinutes,
   });
 }

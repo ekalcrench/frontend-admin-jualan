@@ -12,17 +12,15 @@ export default function DashboardPage() {
   const {
     startDate,
     endDate,
-    groupBy,
     overviewQuery,
     periodOrdersQuery,
-    salesTrendData,
+    salesTrendQuery,
     topProductsData,
     cashBalanceQuery,
     inventoryAssetsQuery,
     lowestStocksQuery,
     recentOrdersQuery,
     handleDateRangeChange,
-    setGroupBy,
   } = useDashboardPage();
 
   return (
@@ -43,12 +41,10 @@ export default function DashboardPage() {
       />
 
       <DashboardSalesChart
-        data={salesTrendData}
-        groupBy={groupBy}
-        onChangeGroupBy={setGroupBy}
-        isLoading={periodOrdersQuery.isLoading}
-        isError={periodOrdersQuery.isError}
-        onRetry={() => void periodOrdersQuery.refetch()}
+        data={salesTrendQuery.data}
+        isLoading={salesTrendQuery.isLoading}
+        isError={salesTrendQuery.isError}
+        onRetry={() => void salesTrendQuery.refetch()}
       />
 
       <Grid container spacing={2.5}>

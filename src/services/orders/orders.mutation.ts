@@ -18,14 +18,7 @@ function invalidateOrderMutationQueries(
   allOrders?: boolean,
 ) {
   const queryKeys = [
-    ...(allOrders
-      ? [ordersKeys.all]
-      : [
-          ordersKeys.lists,
-          ordersKeys.overviews,
-          ordersKeys.overviewItems,
-          ordersKeys.recent,
-        ]),
+    ...(allOrders ? [ordersKeys.all] : [ordersKeys.lists, ordersKeys.recent]),
     productsKeys.lists,
     inventoryItemKeys.lists,
     inventoryItemKeys.optionsWithStock,
@@ -75,7 +68,9 @@ export function useMarkPaidOrderMutation() {
   return useMutation<OrderResponse, Error, string>({
     mutationFn: markPaidOrder,
     onSuccess: (result, _payload, _onMutateResult, context) => {
-      invalidateOrderMutationQueries(context.client);
+      context.client.invalidateQueries({ queryKey: ordersKeys.overviews });
+      context.client.invalidateQueries({ queryKey: ordersKeys.overviewItems });
+      context.client.invalidateQueries({ queryKey: ordersKeys.salesTrends });
       invalidateCashTransactionQueries(context.client);
       context.client.setQueryData(ordersKeys.detail(result.id), result);
     },

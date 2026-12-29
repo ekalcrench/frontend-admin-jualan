@@ -10,6 +10,8 @@ import {
   CreateOrder,
   EditOrder,
   OrderRecentResponse,
+  OrderSalesTrendResponse,
+  OrderSalesTrendParams,
 } from "@/types/order";
 
 export async function fetchOrders(
@@ -55,6 +57,18 @@ export async function fetchOrderRecent(): Promise<OrderRecentResponse> {
 
 export async function fetchOrderById(id: string): Promise<OrderResponse> {
   const response = await apiClient.get<OrderResponse>(api.orders.byId(id));
+  return response.data;
+}
+
+export async function fetchOrderSalesTrend(
+  params: OrderSalesTrendParams,
+): Promise<OrderSalesTrendResponse> {
+  const response = await apiClient.get<OrderSalesTrendResponse>(
+    api.orders.salesTrend,
+    {
+      params,
+    },
+  );
   return response.data;
 }
 

@@ -5,8 +5,6 @@ export type DashboardDatePreset =
   | "THIS_MONTH"
   | "CUSTOM";
 
-export type SalesTrendGroupBy = "daily" | "weekly" | "monthly";
-
 export interface DateRangeValue {
   startDate: string;
   endDate: string;
@@ -17,13 +15,6 @@ export interface CustomDateFilterValues {
   endDate: string;
 }
 
-export interface SalesTrendPoint {
-  bucketKey: string;
-  label: string;
-  revenue: number;
-  grossProfit: number;
-}
-
 export interface TopSellingProduct {
   productId: string;
   productName: string;
@@ -31,4 +22,3 @@ export interface TopSellingProduct {
   revenue: number;
   grossProfit: number;
 }
-

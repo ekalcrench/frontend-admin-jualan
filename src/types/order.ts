@@ -156,11 +156,13 @@ export interface OrderOverviewParams {
 
 export interface OrderOverviewResponse {
   totalAmount: number;
-  totalQuantity: number;
   totalGrossProfit: number;
+  totalOrder: number;
+  totalQuantity: number;
   prevTotalAmount: number;
-  prevTotalQuantity: number;
+  prevTotalOrder: number;
   prevTotalGrossProfit: number;
+  prevTotalQuantity: number;
 }
 
 export interface OrderOverviewItemsResponse {
@@ -183,4 +185,22 @@ export interface OrderRecentItems {
 
 export interface OrderRecentResponse {
   items: OrderRecentItems[];
+}
+
+export type SalesTrendType = "HOUR" | "DAY" | "MONTH" | "YEAR";
+
+export interface OrderSalesTrendParams {
+  startDate?: string;
+  endDate?: string;
+}
+
+export interface OrderSalesTrendItems {
+  date: string;
+  revenue: number;
+  grossProfit: number;
+}
+
+export interface OrderSalesTrendResponse {
+  type: SalesTrendType;
+  items: OrderSalesTrendItems[];
 }

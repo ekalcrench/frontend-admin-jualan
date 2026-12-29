@@ -1,7 +1,5 @@
 import {
   Box,
-  Button,
-  ButtonGroup,
   Card,
   CardContent,
   Skeleton,
@@ -11,6 +9,8 @@ import {
   useTheme,
 } from "@mui/material";
 import ShowChartIcon from "@mui/icons-material/ShowChart";
+import dayjs from "dayjs";
+import "dayjs/locale/id";
 import {
   CartesianGrid,
   Legend,
@@ -25,15 +25,33 @@ import {
   formatCompactCurrency,
   formatDashboardCurrency,
 } from "../../DashboardPage.utils";
-import { DashboardSalesChartProps } from "./DashboardSalesChart.types";
-import { GROUP_OPTIONS } from "./DashboardSalesChart.constants";
-import { CustomTooltipProps } from "./DashboardSalesChart.types";
+import type {
+  CustomTooltipProps,
+  DashboardSalesChartProps,
+} from "./DashboardSalesChart.types";
+import type { SalesTrendType } from "@/types/order";
 import {
   BoxFlex,
   BoxFlexCenter,
   BoxFlexSpaceBetween,
 } from "@/styled/CustomBox";
 import RetryAlert from "@/components/retry-alert";
+
+function formatSalesTrendLabel(date: string, type: SalesTrendType): string {
+  const value = dayjs(date).locale("id");
+  if (!value.isValid()) return date;
+
+  switch (type) {
+    case "HOUR":
+      return value.format("HH:mm");
+    case "DAY":
+      return value.format("DD MMM");
+    case "MONTH":
+      return value.format("MMM YYYY");
+    case "YEAR":
+      return value.format("YYYY");
+  }
+}
 
 function SalesChartTooltip({ active, payload, label }: CustomTooltipProps) {
   if (!active || !payload?.length) return null;
@@ -79,15 +97,18 @@ function SalesChartTooltip({ active, payload, label }: CustomTooltipProps) {
 
 export default function DashboardSalesChart({
   data,
-  groupBy,
-  onChangeGroupBy,
   isLoading,
   isError,
   onRetry,
 }: DashboardSalesChartProps) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
-  const hasAnySales = data.some(
+  const chartData =
+    data?.items.map((item) => ({
+      ...item,
+      label: formatSalesTrendLabel(item.date, data.type),
+    })) ?? [];
+  const hasAnySales = chartData.some(
     (point) => point.revenue !== 0 || point.grossProfit !== 0,
   );
 
@@ -95,27 +116,7 @@ export default function DashboardSalesChart({
     <Card variant="outlined">
       <CardContent sx={{ p: { xs: "16px !important", sm: "20px !important" } }}>
         <Stack spacing={2.5}>
-          <BoxFlexSpaceBetween
-            sx={{
-              alignItems: "flex-start",
-              flexDirection: { xs: "column", sm: "row" },
-              gap: "16px",
-            }}
-          >
-            <Typography variant="h6">Grafik Penjualan</Typography>
-
-            <ButtonGroup size="small" fullWidth={isMobile}>
-              {GROUP_OPTIONS.map((option) => (
-                <Button
-                  key={option.value}
-                  variant={groupBy === option.value ? "contained" : "outlined"}
-                  onClick={() => onChangeGroupBy(option.value)}
-                >
-                  {option.label}
-                </Button>
-              ))}
-            </ButtonGroup>
-          </BoxFlexSpaceBetween>
+          <Typography variant="h6">Grafik Penjualan</Typography>
 
           {isLoading ? (
             <Skeleton variant="rounded" width="100%" height={280} />
@@ -124,7 +125,7 @@ export default function DashboardSalesChart({
               onRetry={onRetry}
               message="Gagal memuat data grafik tren penjualan"
             />
-          ) : !data.length || !hasAnySales ? (
+          ) : !chartData.length || !hasAnySales ? (
             <BoxFlexCenter
               sx={{
                 flexDirection: "column",
@@ -145,7 +146,7 @@ export default function DashboardSalesChart({
             >
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart
-                  data={data}
+                  data={chartData}
                   margin={{ top: 16, right: 24, left: 0, bottom: 0 }}
                 >
                   <CartesianGrid

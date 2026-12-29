@@ -1,9 +1,7 @@
-import { SalesTrendPoint, SalesTrendGroupBy } from "../../DashboardPage.types";
+import type { OrderSalesTrendResponse } from "@/types/order";
 
 export interface DashboardSalesChartProps {
-  data: SalesTrendPoint[];
-  groupBy: SalesTrendGroupBy;
-  onChangeGroupBy: (value: SalesTrendGroupBy) => void;
+  data?: OrderSalesTrendResponse;
   isLoading: boolean;
   isError: boolean;
   onRetry: () => void;

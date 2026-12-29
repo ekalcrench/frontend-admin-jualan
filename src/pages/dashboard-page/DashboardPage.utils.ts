@@ -5,8 +5,6 @@ import { OrderResponse } from "@/types/order";
 import {
   DashboardDatePreset,
   DateRangeValue,
-  SalesTrendGroupBy,
-  SalesTrendPoint,
   TopSellingProduct,
 } from "./DashboardPage.types";
 
@@ -72,130 +70,6 @@ export function getPresetDateRange(
         endDate: now.endOf("day").toISOString(),
       };
   }
-}
-
-export function getPreviousDateRange(
-  startDate?: string,
-  endDate?: string,
-): DateRangeValue | null {
-  if (!startDate || !endDate) return null;
-
-  const start = dayjs(startDate);
-  const end = dayjs(endDate);
-  if (!start.isValid() || !end.isValid()) return null;
-
-  const diffDays = Math.max(
-    0,
-    end.startOf("day").diff(start.startOf("day"), "day"),
-  );
-  const prevEnd = start.subtract(1, "day").endOf("day");
-  const prevStart = prevEnd.subtract(diffDays, "day").startOf("day");
-
-  return {
-    startDate: prevStart.toISOString(),
-    endDate: prevEnd.toISOString(),
-  };
-}
-
-function calculateOrderGrossProfit(order: OrderResponse): number {
-  if (!order.orderItems?.length) return 0;
-
-  return order.orderItems.reduce((sum, item) => {
-    const subtotal = Number(item.subtotal ?? 0);
-    const unitCost = Number(item.unitCost ?? 0);
-    const quantity = Number(item.quantity ?? 0);
-    return sum + (subtotal - unitCost * quantity);
-  }, 0);
-}
-
-export function buildSalesTrendData(
-  orders: OrderResponse[],
-  groupBy: SalesTrendGroupBy,
-  startDate?: string,
-  endDate?: string,
-): SalesTrendPoint[] {
-  const bucketMap = new Map<string, SalesTrendPoint>();
-
-  // Pre-populate continuous date buckets when a valid range is available
-  if (startDate && endDate) {
-    let cursor = dayjs(startDate);
-    const end = dayjs(endDate);
-
-    if (cursor.isValid() && end.isValid() && !cursor.isAfter(end)) {
-      const unit =
-        groupBy === "daily" ? "day" : groupBy === "weekly" ? "week" : "month";
-      cursor =
-        groupBy === "weekly" ? cursor.startOf("isoWeek") : cursor.startOf(unit);
-      const limitEnd =
-        groupBy === "weekly" ? end.endOf("isoWeek") : end.endOf(unit);
-
-      let safetyCount = 0;
-      while (!cursor.isAfter(limitEnd) && safetyCount < 120) {
-        const key =
-          groupBy === "daily"
-            ? cursor.format("YYYY-MM-DD")
-            : groupBy === "weekly"
-              ? `${cursor.isoWeekYear()}-W${String(cursor.isoWeek()).padStart(2, "0")}`
-              : cursor.format("YYYY-MM");
-
-        const label =
-          groupBy === "daily"
-            ? cursor.format("DD MMM")
-            : groupBy === "weekly"
-              ? `${cursor.startOf("isoWeek").format("DD MMM")}`
-              : cursor.format("MMM YYYY");
-
-        if (!bucketMap.has(key)) {
-          bucketMap.set(key, {
-            bucketKey: key,
-            label,
-            revenue: 0,
-            grossProfit: 0,
-          });
-        }
-
-        cursor = cursor.add(
-          1,
-          groupBy === "daily" ? "day" : groupBy === "weekly" ? "week" : "month",
-        );
-        safetyCount += 1;
-      }
-    }
-  }
-
-  for (const order of orders) {
-    const created = dayjs(order.createdAt);
-    if (!created.isValid()) continue;
-
-    const key =
-      groupBy === "daily"
-        ? created.format("YYYY-MM-DD")
-        : groupBy === "weekly"
-          ? `${created.isoWeekYear()}-W${String(created.isoWeek()).padStart(2, "0")}`
-          : created.format("YYYY-MM");
-
-    const label =
-      groupBy === "daily"
-        ? created.format("DD MMM")
-        : groupBy === "weekly"
-          ? `${created.startOf("isoWeek").format("DD MMM")}`
-          : created.format("MMM YYYY");
-
-    const existing = bucketMap.get(key) ?? {
-      bucketKey: key,
-      label,
-      revenue: 0,
-      grossProfit: 0,
-    };
-
-    existing.revenue += Number(order.totalAmount ?? 0);
-    existing.grossProfit += calculateOrderGrossProfit(order);
-    bucketMap.set(key, existing);
-  }
-
-  return Array.from(bucketMap.values()).sort((a, b) =>
-    a.bucketKey.localeCompare(b.bucketKey),
-  );
 }
 
 export function buildTopSellingProducts(
