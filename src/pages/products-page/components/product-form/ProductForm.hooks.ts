@@ -21,12 +21,6 @@ import {
   useProductModifierGroupsQuery,
 } from "@/services/product-modifiers/productModifiers.query";
 import { useReplaceProductModifierGroupsMutation } from "@/services/product-modifiers/productModifiers.mutation";
-import type {
-  CreateProduct,
-  CreateProductIngredients,
-  EditProduct,
-  EditProductIngredients,
-} from "@/services/products/products.types";
 import type { InventoryUnit } from "@/types/inventoryItem";
 import { apiErrorHandler } from "@/utils/api";
 import { areSameIds } from "@/utils/productModifier";
@@ -40,11 +34,21 @@ import type {
   ProductIngredientFormValues,
 } from "./ProductForm.types";
 import type { ProductModifierGroupOption } from "../product-modifier-section/ProductModifierSection.types";
+import type {
+  CreateProduct,
+  CreateProductIngredients,
+  EditProductIngredients,
+  EditProduct,
+} from "@/types/product";
 
 function toCreateProduct(values: ProductFormValues): CreateProduct {
   return {
     name: values.name,
     sellingPrice: values.sellingPrice ?? 0,
+    costingMethod: values.costingMethod,
+    ...(values.costingMethod === "MANUAL" && {
+      manualCost: values.manualCost ?? 0,
+    }),
     isActive: values.isActive,
     stockManagement: values.stockManagement,
     inventoryPolicy: values.inventoryPolicy,
@@ -145,6 +149,10 @@ export default function useProductForm(props: ProductFormProps) {
     control,
     name: "stockManagement",
   });
+  const costingMethod = useWatch({
+    control,
+    name: "costingMethod",
+  });
 
   const [deletedProductIngredientIds, setDeletedProductIngredientIds] =
     useState<string[]>([]);
@@ -164,6 +172,8 @@ export default function useProductForm(props: ProductFormProps) {
     reset({
       name: product.name,
       sellingPrice: product.sellingPrice,
+      costingMethod: product.costingMethod,
+      manualCost: product.manualCost,
       isActive: product.isActive,
       stockManagement: product.stockManagement,
       inventoryPolicy: product.inventoryPolicy,
@@ -320,6 +330,13 @@ export default function useProductForm(props: ProductFormProps) {
             ...(dirtyFields.sellingPrice && {
               sellingPrice: values.sellingPrice ?? 0,
             }),
+            ...(dirtyFields.costingMethod && {
+              costingMethod: values.costingMethod,
+            }),
+            ...(dirtyFields.manualCost &&
+              values.costingMethod === "MANUAL" && {
+                manualCost: values.manualCost ?? 0,
+              }),
             ...(dirtyFields.isActive && {
               isActive: values.isActive,
             }),
@@ -453,6 +470,7 @@ export default function useProductForm(props: ProductFormProps) {
     fields,
     stockManagement,
     handleStockManagementChange,
+    costingMethod,
     inventoryItemOptions,
     productIngredientInventoryUnits,
     isLoading,

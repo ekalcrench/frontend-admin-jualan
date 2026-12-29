@@ -22,7 +22,12 @@ import { inventoryUnitLabels } from "@/constants/inventoryItem";
 import CustomTable, {
   createCustomTableEmptyStates,
 } from "@/components/custom-table";
-import { BoxFlex, BoxFlexEnd, BoxFlexSpaceBetween } from "@/styled/CustomBox";
+import {
+  BoxCenter,
+  BoxFlex,
+  BoxFlexEnd,
+  BoxFlexSpaceBetween,
+} from "@/styled/CustomBox";
 import { TypographyTab } from "@/styled/CustomTypography";
 import type { ProductResponse } from "@/types/product";
 import { getSortDirection, removeSortByDirection } from "@/utils/table";
@@ -30,7 +35,7 @@ import ProductForm from "./components/product-form";
 import useProductsPage from "./ProductsPage.hooks";
 import { StackDetailPanel } from "./ProductsPage.styles";
 import { currencyFormatter } from "@/utils/currency";
-import { calculateProductCapitalCost } from "@/utils/product";
+import { getProductCapitalCost } from "@/utils/product";
 import { numberFormat } from "@/utils/number";
 import useAuthStore from "@/store/auth-store";
 import { userOrganizationRole } from "@/constants/user";
@@ -143,9 +148,7 @@ export default function ProductsPage() {
   );
 
   const renderDetailPanel = (row: MRT_Row<ProductResponse>) => {
-    const totalCapital = calculateProductCapitalCost(
-      row.original.productIngredients,
-    );
+    const totalCapital = getProductCapitalCost(row.original);
     const sellingPrice = row.original.sellingPrice;
 
     return (
@@ -179,63 +182,80 @@ export default function ProductsPage() {
         </Grid>
 
         <Box>
-          <Grid container columnSpacing={2}>
-            <Grid size={6}>
-              <Typography>Bahan</Typography>
-            </Grid>
-            <Grid size={3}>
-              <Typography>Jumlah</Typography>
-            </Grid>
-            <Grid size={3}>
-              <BoxFlexEnd>
-                <Typography>Modal</Typography>
-              </BoxFlexEnd>
-            </Grid>
-          </Grid>
-          <Divider sx={{ marginTop: "4px", marginBottom: "8px" }} />
-          <Grid container>
-            {row.original.productIngredients.map((ingredient) => (
-              <Grid container size={12} columnSpacing={2} key={ingredient.id}>
-                <Grid size={6}>
-                  <Typography>{ingredient.inventoryItem.name}</Typography>
+          {row.original.productIngredients.length > 0 && (
+            <>
+              <Grid container columnSpacing={2}>
+                <Grid size={row.original.costingMethod === "MANUAL" ? 9 : 6}>
+                  <Typography>Bahan</Typography>
                 </Grid>
                 <Grid size={3}>
-                  <Typography>
-                    {`${ingredient.quantity.toLocaleString("id-ID")} ${inventoryUnitLabels[ingredient.inventoryItem.unit]}`}
-                  </Typography>
+                  <Typography>Jumlah</Typography>
                 </Grid>
-                <Grid size={3}>
-                  <BoxFlexEnd>
-                    <Typography>
-                      {ingredient.unitCost === null
-                        ? "-"
-                        : currencyFormatter.format(
-                            ingredient.quantity * ingredient.unitCost,
-                          )}
-                    </Typography>
-                  </BoxFlexEnd>
-                </Grid>
+                {row.original.costingMethod === "AUTOMATIC" && (
+                  <Grid size={3}>
+                    <BoxFlexEnd>
+                      <Typography>Modal</Typography>
+                    </BoxFlexEnd>
+                  </Grid>
+                )}
               </Grid>
-            ))}
-          </Grid>
-          <Divider sx={{ marginTop: "8px", marginBottom: "4px" }} />
-          <BoxFlexSpaceBetween>
-            <Typography sx={{ fontWeight: 700 }}>Total</Typography>
-            <Typography>
-              {totalCapital === null
-                ? "-"
-                : currencyFormatter.format(totalCapital)}
-            </Typography>
-          </BoxFlexSpaceBetween>
+              <Divider sx={{ marginTop: "4px", marginBottom: "8px" }} />
+              <Grid container>
+                {row.original.productIngredients.map((ingredient) => (
+                  <Grid
+                    container
+                    size={12}
+                    columnSpacing={2}
+                    key={ingredient.id}
+                  >
+                    <Grid
+                      size={row.original.costingMethod === "MANUAL" ? 9 : 6}
+                    >
+                      <Typography>{ingredient.inventoryItem.name}</Typography>
+                    </Grid>
+                    <Grid size={3}>
+                      <Typography>
+                        {`${ingredient.quantity.toLocaleString("id-ID")} ${inventoryUnitLabels[ingredient.inventoryItem.unit]}`}
+                      </Typography>
+                    </Grid>
+                    {row.original.costingMethod === "AUTOMATIC" && (
+                      <Grid size={3}>
+                        <BoxFlexEnd>
+                          <Typography>
+                            {ingredient.unitCost === null
+                              ? "-"
+                              : currencyFormatter.format(
+                                  ingredient.quantity * ingredient.unitCost,
+                                )}
+                          </Typography>
+                        </BoxFlexEnd>
+                      </Grid>
+                    )}
+                  </Grid>
+                ))}
+              </Grid>
+              {row.original.costingMethod === "AUTOMATIC" && (
+                <>
+                  <Divider sx={{ marginTop: "8px", marginBottom: "4px" }} />
+                  <BoxFlexSpaceBetween>
+                    <Typography sx={{ fontWeight: 700 }}>Total</Typography>
+                    <Typography>
+                      {totalCapital === null
+                        ? "-"
+                        : currencyFormatter.format(totalCapital)}
+                    </Typography>
+                  </BoxFlexSpaceBetween>
+                </>
+              )}
+            </>
+          )}
         </Box>
       </StackDetailPanel>
     );
   };
 
   const renderMobileCard = (product: ProductResponse) => {
-    const totalCapital = calculateProductCapitalCost(
-      product.productIngredients,
-    );
+    const totalCapital = getProductCapitalCost(product);
     const isIngredientsExpanded = expandedProductIds.has(product.id);
 
     return (
@@ -326,7 +346,9 @@ export default function ProductsPage() {
             <BoxFlexSpaceBetween>
               <Typography variant="body2">Harga modal</Typography>
               <Typography variant="body2">
-                {totalCapital ? currencyFormatter.format(totalCapital) : "-"}
+                {totalCapital !== null
+                  ? currencyFormatter.format(totalCapital)
+                  : "-"}
               </Typography>
             </BoxFlexSpaceBetween>
             <BoxFlexSpaceBetween>
@@ -382,6 +404,7 @@ export default function ProductsPage() {
             columnVisibility: {
               createdAt: false,
               updatedAt: false,
+              costingMethod: false,
             },
           }}
           sortBy={{

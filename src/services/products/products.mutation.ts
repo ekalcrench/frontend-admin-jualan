@@ -1,6 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import { ProductResponse } from "@/types/product";
-import { CreateProduct, EditProduct } from "./products.types";
+import { CreateProduct, EditProduct, ProductResponse } from "@/types/product";
 import { createProduct, deleteProduct, editProduct } from "./products.api";
 import { productsKeys } from "./products.constants";
 

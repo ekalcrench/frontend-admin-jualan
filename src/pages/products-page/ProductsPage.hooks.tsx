@@ -9,7 +9,7 @@ import type { ProductResponse } from "@/types/product";
 import type { ColumnSort, PaginatedData } from "@/types/table";
 import { apiErrorHandler } from "@/utils/api";
 import { currencyFormatter } from "@/utils/currency";
-import { calculateProductCapitalCost } from "@/utils/product";
+import { getProductCapitalCost } from "@/utils/product";
 import { formatLocalDate } from "@/utils/dateTime";
 import { Chip } from "@mui/material";
 import { type MRT_ColumnDef } from "material-react-table";
@@ -98,6 +98,15 @@ export default function useProductsPage() {
     () => [
       { accessorKey: "name", header: "Nama Produk", size: 240 },
       {
+        accessorKey: "costingMethod",
+        header: "Metode Harga Modal",
+        size: 170,
+        Cell: ({ cell }) =>
+          cell.getValue<ProductResponse["costingMethod"]>() === "MANUAL"
+            ? "Manual"
+            : "Otomatis",
+      },
+      {
         accessorKey: "isActive",
         header: "Status",
         size: 110,
@@ -116,11 +125,11 @@ export default function useProductsPage() {
         size: 160,
         enableSorting: false,
         Cell: ({ row }) => {
-          const capitalCost = calculateProductCapitalCost(
-            row.original.productIngredients,
-          );
+          const capitalCost = getProductCapitalCost(row.original);
 
-          return capitalCost ? currencyFormatter.format(capitalCost) : "-";
+          return capitalCost !== null
+            ? currencyFormatter.format(capitalCost)
+            : "-";
         },
       },
       {
@@ -140,14 +149,6 @@ export default function useProductsPage() {
           ) : (
             numberFormat.format(Number(cell.getValue<number>()))
           ),
-      },
-      {
-        accessorKey: "ingredientCount",
-        header: "Total Bahan",
-        size: 140,
-        enableSorting: false,
-        Cell: ({ cell }) =>
-          `${numberFormat.format(Number(cell.getValue<number>()))} bahan`,
       },
       {
         accessorKey: "createdAt",

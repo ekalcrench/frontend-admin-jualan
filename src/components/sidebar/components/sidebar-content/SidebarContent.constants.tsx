@@ -11,7 +11,7 @@ import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import CategoryIcon from "@mui/icons-material/Category";
 import TuneRoundedIcon from "@mui/icons-material/TuneRounded";
 import HistoryIcon from "@mui/icons-material/History";
-import { defaultParameterDate } from "@/constants/table";
+import { defaultEndDate, defaultStartDate } from "@/constants/table";
 import ShoppingBasketIcon from "@mui/icons-material/ShoppingBasket";
 import PersonIcon from "@mui/icons-material/Person";
 
@@ -19,7 +19,7 @@ export const sidebarList: SidebarListItem[] = [
   {
     title: "Dashboard",
     url: paths.dashboard,
-    params: `page=1&size=20&sortBy=-createdAt&startDate=${defaultParameterDate}&endDate=${defaultParameterDate}`,
+    params: `page=1&size=20&sortBy=-createdAt&startDate=${defaultStartDate}&endDate=${defaultEndDate}`,
     icon: <DashboardIcon />,
     userRoleAccess: [userRole.ADMIN, userRole.SUPER_ADMIN],
     organizationRoleAccess: [organizationRole.ADMIN, organizationRole.OWNER],
@@ -30,7 +30,7 @@ export const sidebarList: SidebarListItem[] = [
   {
     title: "Penjualan",
     url: paths.sales,
-    params: `page=1&size=20&sortBy=-createdAt&startDate=${defaultParameterDate}&endDate=${defaultParameterDate}`,
+    params: `page=1&size=20&sortBy=-createdAt&startDate=${defaultStartDate}&endDate=${defaultEndDate}`,
     icon: <ShoppingCartIcon />,
     organizationRoleAccess: [
       organizationRole.ADMIN,
@@ -41,7 +41,7 @@ export const sidebarList: SidebarListItem[] = [
   {
     title: "Belanja",
     url: paths.purchases,
-    params: `page=1&size=20&sortBy=-createdAt&startDate=${defaultParameterDate}&endDate=${defaultParameterDate}`,
+    params: `page=1&size=20&sortBy=-createdAt&startDate=${defaultStartDate}&endDate=${defaultEndDate}`,
     icon: <ShoppingBasketIcon />,
     organizationRoleAccess: [
       organizationRole.ADMIN,
@@ -52,7 +52,7 @@ export const sidebarList: SidebarListItem[] = [
   {
     title: "Arus Kas",
     url: paths.cashFlows,
-    params: `page=1&size=20&sortBy=-transactionAt&startDate=${defaultParameterDate}&endDate=${defaultParameterDate}`,
+    params: `page=1&size=20&sortBy=-transactionAt&startDate=${defaultStartDate}&endDate=${defaultEndDate}`,
     icon: <HistoryIcon />,
     userRoleAccess: [userRole.ADMIN, userRole.SUPER_ADMIN],
     organizationRoleAccess: [organizationRole.OWNER],
@@ -100,7 +100,7 @@ export const sidebarList: SidebarListItem[] = [
       {
         title: "Produksi",
         url: paths.inventoryProductions,
-        params: `page=1&size=20&sortBy=-createdAt&startDate=${defaultParameterDate}&endDate=${defaultParameterDate}`,
+        params: `page=1&size=20&sortBy=-createdAt&startDate=${defaultStartDate}&endDate=${defaultEndDate}`,
         organizationRoleAccess: [
           organizationRole.ADMIN,
           organizationRole.OWNER,
@@ -110,7 +110,7 @@ export const sidebarList: SidebarListItem[] = [
       {
         title: "Riwayat",
         url: paths.inventoryTransactions,
-        params: `page=1&size=20&sortBy=-createdAt&startDate=${defaultParameterDate}&endDate=${defaultParameterDate}`,
+        params: `page=1&size=20&sortBy=-createdAt&startDate=${defaultStartDate}&endDate=${defaultEndDate}`,
         organizationRoleAccess: [
           organizationRole.ADMIN,
           organizationRole.OWNER,

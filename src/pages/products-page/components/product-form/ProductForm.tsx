@@ -32,6 +32,7 @@ export default function ProductForm(props: ProductFormProps) {
     fields,
     stockManagement,
     handleStockManagementChange,
+    costingMethod,
     inventoryItemOptions,
     productIngredientInventoryUnits,
     isLoading,
@@ -88,6 +89,65 @@ export default function ProductForm(props: ProductFormProps) {
           />
         </Grid>
       </Grid>
+
+      <Box
+        sx={{
+          border: "1px solid",
+          borderColor: "divider",
+          borderRadius: "16px",
+          padding: "16px",
+          marginBottom: "20px",
+        }}
+      >
+        <Typography sx={{ fontWeight: 600, marginBottom: "4px" }}>
+          Harga Modal
+        </Typography>
+        <Typography
+          variant="body2"
+          sx={{ color: "text.secondary", marginBottom: "8px" }}
+        >
+          Pilih cara menghitung harga modal produk
+        </Typography>
+        <FormControl component="fieldset" fullWidth>
+          <Controller
+            name="costingMethod"
+            control={control}
+            render={({ field }) => (
+              <RadioGroup
+                {...field}
+                onChange={(_event, value) => field.onChange(value)}
+              >
+                <FormControlLabel
+                  value="AUTOMATIC"
+                  control={<Radio size="small" />}
+                  label={
+                    <Typography variant="body2">
+                      Otomatis dari total biaya bahan
+                    </Typography>
+                  }
+                />
+                <FormControlLabel
+                  value="MANUAL"
+                  control={<Radio size="small" />}
+                  label={<Typography variant="body2">Isi Manual</Typography>}
+                />
+              </RadioGroup>
+            )}
+          />
+        </FormControl>
+
+        {costingMethod === "MANUAL" && (
+          <CustomInputNumber
+            name="manualCost"
+            control={control}
+            placeholder="Contoh: 10.000"
+            startAdornment="Rp."
+            renderErrorMessage
+            disabled={isLoading}
+            boxFieldWrapperProps={{ sx: { marginTop: "8px" } }}
+          />
+        )}
+      </Box>
 
       <CustomCheckbox
         name="isActive"

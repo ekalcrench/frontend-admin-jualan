@@ -1,6 +1,9 @@
 import { LabelValue } from "@/types/generalTypes";
 import type { InventoryItemOptions, InventoryPolicy } from "@/types/inventoryItem";
-import type { ProductStockManagement } from "@/types/product";
+import type {
+  ProductCostingMethod,
+  ProductStockManagement,
+} from "@/types/product";
 import type { DrawerProps } from "@mui/material";
 import type { Dispatch } from "react";
 
@@ -19,6 +22,8 @@ export interface ProductIngredientFormValues {
 export interface ProductFormValues {
   name: string;
   sellingPrice: number | null;
+  costingMethod: ProductCostingMethod;
+  manualCost: number | null;
   isActive: boolean;
   stockManagement: ProductStockManagement;
   inventoryPolicy: InventoryPolicy;

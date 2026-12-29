@@ -2,12 +2,13 @@ import { apiClient } from "@/config/api";
 import { api } from "@/constants/api";
 import { PaginatedData } from "@/types/table";
 import {
+  CreateProduct,
+  EditProduct,
   ProductFilterPayload,
   ProductLowestStock,
   ProductOptions,
   ProductResponse,
 } from "@/types/product";
-import { CreateProduct, EditProduct } from "./products.types";
 
 export async function fetchProducts(
   payload: ProductFilterPayload,
@@ -24,12 +25,9 @@ export async function fetchProducts(
 export async function fetchProductOptions(
   activeOnly = false,
 ): Promise<ProductOptions[]> {
-  const response = await apiClient.get<ProductOptions[]>(
-    api.products.options,
-    {
-      params: { activeOnly },
-    },
-  );
+  const response = await apiClient.get<ProductOptions[]>(api.products.options, {
+    params: { activeOnly },
+  });
   return response.data;
 }
 

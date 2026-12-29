@@ -1,5 +1,4 @@
 import { DefaultFilter } from "@/types/table";
-import { getCurrentDate } from "@/utils/dateTime";
 import { SortDirection } from "@mui/material";
 
 export const ascDirection: SortDirection = "asc";
@@ -13,4 +12,20 @@ export const defaultParameter: DefaultFilter = {
   sortBy: "-createdDate",
 };
 
-export const defaultParameterDate = getCurrentDate();
+const today = new Date();
+
+export const defaultStartDate = new Date(
+  today.getFullYear(),
+  today.getMonth(),
+  today.getDate(),
+).toISOString();
+
+export const defaultEndDate = new Date(
+  today.getFullYear(),
+  today.getMonth(),
+  today.getDate(),
+  23,
+  59,
+  59,
+  999,
+).toISOString();

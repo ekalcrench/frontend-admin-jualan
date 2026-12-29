@@ -13,3 +13,14 @@ export function calculateProductCapitalCost(
 
   return total;
 }
+
+export function getProductCapitalCost(
+  product: Pick<
+    ProductResponse,
+    "costingMethod" | "manualCost" | "productIngredients"
+  >,
+): number | null {
+  return product.costingMethod === "MANUAL"
+    ? product.manualCost
+    : calculateProductCapitalCost(product.productIngredients);
+}
