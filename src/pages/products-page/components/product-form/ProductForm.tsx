@@ -3,7 +3,6 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import {
   Box,
   Button,
-  Divider,
   FormControl,
   FormControlLabel,
   Grid,
@@ -15,7 +14,6 @@ import {
 } from "@mui/material";
 import { Controller } from "react-hook-form";
 import CustomAutocomplete from "@/components/custom-autocomplete";
-import CustomCheckbox from "@/components/custom-checkbox";
 import CustomInput from "@/components/custom-input";
 import CustomInputNumber from "@/components/custom-input-number";
 import FormDrawer from "@/components/form-drawer";
@@ -28,26 +26,26 @@ import ProductModifierSection from "../product-modifier-section";
 
 export default function ProductForm(props: ProductFormProps) {
   const {
+    canManage,
     control,
-    fields,
-    stockManagement,
-    handleStockManagementChange,
     costingMethod,
+    fields,
     inventoryItemOptions,
-    productIngredientInventoryUnits,
     isLoading,
     isLoadingGetOptions,
+    isModifierGroupsError,
+    isModifierGroupsLoading,
     modifierGroupOptions,
     selectedModifierGroupIds,
-    canManage,
-    isModifierGroupsLoading,
-    isModifierGroupsError,
+    productIngredientInventoryUnits,
+    stockManagement,
     append,
-    refetchModifierGroups,
-    handleRemoveProductIngredient,
     handleModifierGroupChange,
+    handleStockManagementChange,
+    handleRemoveProductIngredient,
     handleSubmit,
     onSubmit,
+    refetchModifierGroups,
   } = useProductForm(props);
 
   return (
@@ -148,23 +146,6 @@ export default function ProductForm(props: ProductFormProps) {
           />
         )}
       </Box>
-
-      <CustomCheckbox
-        name="isActive"
-        control={control}
-        label="Produk aktif"
-        disabled={isLoading}
-      />
-      <Typography
-        variant="body2"
-        sx={{
-          marginLeft: "32px",
-          marginBottom: "20px",
-          color: "text.secondary",
-        }}
-      >
-        Produk nonaktif tidak akan muncul saat membuat pesanan baru
-      </Typography>
 
       <Box
         sx={{
@@ -300,8 +281,8 @@ export default function ProductForm(props: ProductFormProps) {
         variant="body2"
         sx={{ color: "text.secondary", marginBottom: "16px" }}
       >
-        Atur bahan untuk perhitungan HPP. Jika manajemen stok diatur berdasarkan
-        jumlah bahan, maka stok bahan akan berkurang secara otomatis.
+        Jika "Manajemen Stok" diatur berdasarkan jumlah bahan, maka stok bahan
+        akan berkurang secara otomatis.
       </Typography>
 
       <Stack spacing={2}>
@@ -386,7 +367,7 @@ export default function ProductForm(props: ProductFormProps) {
         </Button>
       </BoxFlexEnd>
 
-      <Divider sx={{ marginTop: "24px", marginBottom: "24px" }} />
+      <Box sx={{ marginTop: "20px" }} />
 
       <ProductModifierSection
         options={modifierGroupOptions}

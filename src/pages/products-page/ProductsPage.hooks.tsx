@@ -1,5 +1,6 @@
 import { defaultParameter } from "@/constants/table";
 import {
+  useActivateProductMutation,
   useDeleteProductMutation,
   useEditProductMutation,
 } from "@/services/products/products.mutation";
@@ -172,6 +173,7 @@ export default function useProductsPage() {
 
   const deleteProduct = useDeleteProductMutation();
   const editProduct = useEditProductMutation();
+  const activateProduct = useActivateProductMutation();
   const confirm = useConfirmationStore((state) => state.confirm);
 
   const handleClickDelete = async (id: string) => {
@@ -199,8 +201,8 @@ export default function useProductsPage() {
     if (product.isActive) {
       const confirmed = await confirm({
         title: "Nonaktifkan Produk",
-        message: `Produk "${product.name}" tidak akan muncul saat membuat pesanan baru. Riwayat transaksi tetap tersedia. Lanjutkan?`,
-        confirmText: "Nonaktifkan",
+        message: `Produk "${product.name}" tidak akan muncul saat membuat pesanan baru. Lanjutkan?`,
+        confirmText: "Lanjutkan",
         cancelText: "Batal",
       });
 
@@ -208,7 +210,7 @@ export default function useProductsPage() {
     }
 
     try {
-      await editProduct.mutateAsync({
+      await activateProduct.mutateAsync({
         id: product.id,
         isActive: !product.isActive,
       });

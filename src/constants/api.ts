@@ -52,6 +52,7 @@ export const api = {
     byId: (id: string) => `/products/${id}`,
     options: "/products/options",
     lowestStocks: "/products/lowest-stocks",
+    activate: (id: string) => `/products/${id}/activate`,
   },
   productModifierGroups: {
     base: "/product-modifier-groups",

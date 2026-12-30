@@ -4,6 +4,7 @@ import { PaginatedData } from "@/types/table";
 import {
   CreateProduct,
   EditProduct,
+  ProductActivate,
   ProductFilterPayload,
   ProductLowestStock,
   ProductOptions,
@@ -66,5 +67,16 @@ export async function editProduct(data: EditProduct): Promise<ProductResponse> {
 
 export async function deleteProduct(id: string): Promise<boolean> {
   const response = await apiClient.delete<boolean>(api.products.byId(id));
+  return response.data;
+}
+
+export async function activateProduct(
+  data: ProductActivate,
+): Promise<{ isActive: boolean }> {
+  const { id, isActive } = data;
+  const response = await apiClient.post<{ isActive: boolean }>(
+    api.products.activate(id),
+    { isActive },
+  );
   return response.data;
 }

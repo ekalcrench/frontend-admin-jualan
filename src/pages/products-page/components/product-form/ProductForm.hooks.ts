@@ -49,7 +49,6 @@ function toCreateProduct(values: ProductFormValues): CreateProduct {
     ...(values.costingMethod === "MANUAL" && {
       manualCost: values.manualCost ?? 0,
     }),
-    isActive: values.isActive,
     stockManagement: values.stockManagement,
     inventoryPolicy: values.inventoryPolicy,
     ...(values.stockManagement === "MANUAL" && {
@@ -174,7 +173,6 @@ export default function useProductForm(props: ProductFormProps) {
       sellingPrice: product.sellingPrice,
       costingMethod: product.costingMethod,
       manualCost: product.manualCost,
-      isActive: product.isActive,
       stockManagement: product.stockManagement,
       inventoryPolicy: product.inventoryPolicy,
       stock: product.stockManagement === "MANUAL" ? product.stock : null,
@@ -337,9 +335,6 @@ export default function useProductForm(props: ProductFormProps) {
               values.costingMethod === "MANUAL" && {
                 manualCost: values.manualCost ?? 0,
               }),
-            ...(dirtyFields.isActive && {
-              isActive: values.isActive,
-            }),
             ...(dirtyFields.stockManagement && {
               stockManagement: values.stockManagement,
             }),
@@ -466,25 +461,25 @@ export default function useProductForm(props: ProductFormProps) {
   }, [isErrorGetOptions, errorGetOptions]);
 
   return {
+    canManage,
     control,
-    fields,
-    stockManagement,
-    handleStockManagementChange,
     costingMethod,
+    fields,
     inventoryItemOptions,
-    productIngredientInventoryUnits,
     isLoading,
     isLoadingGetOptions,
+    isModifierGroupsError,
+    isModifierGroupsLoading,
     modifierGroupOptions,
     selectedModifierGroupIds,
-    canManage,
-    isModifierGroupsLoading,
-    isModifierGroupsError,
+    productIngredientInventoryUnits,
+    stockManagement,
     append,
-    refetchModifierGroups,
-    handleRemoveProductIngredient,
     handleModifierGroupChange,
+    handleStockManagementChange,
+    handleRemoveProductIngredient,
     handleSubmit,
     onSubmit,
+    refetchModifierGroups,
   };
 }

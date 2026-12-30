@@ -19,7 +19,6 @@ export interface CreateProduct {
   sellingPrice: number;
   costingMethod: ProductCostingMethod;
   manualCost?: number;
-  isActive: boolean;
   stockManagement: ProductStockManagement;
   inventoryPolicy: InventoryPolicy;
   stock?: number;
@@ -38,6 +37,11 @@ export interface EditProduct extends Partial<
   id: string;
   productIngredients?: EditProductIngredients[];
   deletedProductIngredientIds?: string[];
+}
+
+export interface ProductActivate {
+  id: string;
+  isActive: boolean;
 }
 
 interface ProductIngredients {

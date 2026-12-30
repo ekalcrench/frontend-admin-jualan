@@ -1,5 +1,8 @@
 import { LabelValue } from "@/types/generalTypes";
-import type { InventoryItemOptions, InventoryPolicy } from "@/types/inventoryItem";
+import type {
+  InventoryItemOptions,
+  InventoryPolicy,
+} from "@/types/inventoryItem";
 import type {
   ProductCostingMethod,
   ProductStockManagement,
@@ -24,7 +27,6 @@ export interface ProductFormValues {
   sellingPrice: number | null;
   costingMethod: ProductCostingMethod;
   manualCost: number | null;
-  isActive: boolean;
   stockManagement: ProductStockManagement;
   inventoryPolicy: InventoryPolicy;
   stock: number | null;

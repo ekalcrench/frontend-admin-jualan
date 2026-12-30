@@ -1,6 +1,16 @@
 import { useMutation } from "@tanstack/react-query";
-import { CreateProduct, EditProduct, ProductResponse } from "@/types/product";
-import { createProduct, deleteProduct, editProduct } from "./products.api";
+import {
+  CreateProduct,
+  EditProduct,
+  ProductActivate,
+  ProductResponse,
+} from "@/types/product";
+import {
+  activateProduct,
+  createProduct,
+  deleteProduct,
+  editProduct,
+} from "./products.api";
 import { productsKeys } from "./products.constants";
 
 export function useCreateProductMutation() {
@@ -28,6 +38,15 @@ export function useEditProductMutation() {
 export function useDeleteProductMutation() {
   return useMutation<boolean, Error, string>({
     mutationFn: deleteProduct,
+    onSuccess: (_result, _payload, _onMutateResult, context) => {
+      context.client.invalidateQueries({ queryKey: productsKeys.all });
+    },
+  });
+}
+
+export function useActivateProductMutation() {
+  return useMutation<{ isActive: boolean }, Error, ProductActivate>({
+    mutationFn: activateProduct,
     onSuccess: (_result, _payload, _onMutateResult, context) => {
       context.client.invalidateQueries({ queryKey: productsKeys.all });
     },
