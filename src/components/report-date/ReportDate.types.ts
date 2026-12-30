@@ -16,4 +16,8 @@ export interface ReportDateProps {
   endDate: string | undefined;
   setStartDate: (value: string | undefined) => void;
   setEndDate: (value: string | undefined) => void;
+  setDateRange?: (
+    startDate: string | undefined,
+    endDate: string | undefined,
+  ) => void;
 }

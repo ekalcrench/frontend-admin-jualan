@@ -1,12 +1,13 @@
-import { SwipeableDrawerProps } from "@mui/material";
+import { DrawerProps } from "@mui/material";
 import z from "zod";
 import { umkmFormSchema } from "./UmkmForm.constants";
 import { Dispatch } from "react";
-import { Organization } from "@/types/organization";
+import { OrganizationResponse } from "@/types/organization";
 
-export interface UmkmFormProps extends SwipeableDrawerProps {
+export interface UmkmFormProps extends DrawerProps {
+  onOpen?: () => void;
   setIsFormOpen: Dispatch<boolean>;
-  onSuccess?: (organization: Organization) => void;
+  onSuccess?: (organization: OrganizationResponse) => void;
   id?: string;
 }
 

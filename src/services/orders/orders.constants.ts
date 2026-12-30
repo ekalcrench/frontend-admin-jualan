@@ -1,4 +1,9 @@
-import { OrderFilterPayload, OrderOverviewParams } from "@/types/order";
+import {
+  OrderFilterPayload,
+  OrderOverviewParams,
+  OrderSalesTrendParams,
+  OrderTopProductsParams,
+} from "@/types/order";
 
 export const ordersKeys = {
   all: ["orders"] as const,
@@ -16,4 +21,14 @@ export const ordersKeys = {
   overviewItems: ["orders", "overview-items"] as const,
   overviewItem: (params: OrderOverviewParams) =>
     ["orders", "overview-items", params] as const,
+
+  recent: ["orders", "recent"] as const,
+
+  salesTrends: ["orders", "sales-trend"] as const,
+  salesTrend: (params: OrderSalesTrendParams) =>
+    ["orders", "sales-trend", params] as const,
+
+  topProducts: ["orders", "top-products"] as const,
+  topProduct: (params: OrderTopProductsParams) =>
+    ["orders", "top-products", params] as const,
 };

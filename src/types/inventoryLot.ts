@@ -1,7 +1,14 @@
 import { BaseApiResponse } from "./api";
 import { DefaultFilter } from "./table";
 
-export interface InventoryLotsResponse extends BaseApiResponse {
+export interface EditInventoryLot {
+  id: string;
+  remainingQuantity?: number;
+  receivedAt?: string;
+  expiredAt?: string | null;
+}
+
+export interface InventoryLotResponse extends BaseApiResponse {
   id: string;
   inventoryItemId: string;
   purchaseItemId: string | null;
@@ -20,4 +27,6 @@ export interface InventoryLotsResponse extends BaseApiResponse {
 export interface InventoryLotFilterPayload extends DefaultFilter {
   inventoryItemId: string;
   search?: string;
+  startDate?: string;
+  endDate?: string;
 }

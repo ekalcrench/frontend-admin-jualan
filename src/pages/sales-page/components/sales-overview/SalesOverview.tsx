@@ -18,6 +18,7 @@ import {
   CustomTrendingDownIcon,
 } from "@/styled/CustomIcon";
 import { CardOverview } from "@/styled/CustomCard";
+import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
 
 export default function SalesOverview(props: SalesOverviewProps) {
   const { data, dataOverviewItems, isLoading, isLoadingOverviewItems } =
@@ -53,8 +54,8 @@ export default function SalesOverview(props: SalesOverviewProps) {
         <Grid size={{ xs: 12, md: 4, xl: 3 }}>
           <CardOverview>
             <BoxFlex sx={{ marginBottom: "12px", gap: "8px" }}>
-              <CurrencyExchangeIcon color="primary" />
-              <Typography>Omset Penjualan</Typography>
+              <CurrencyExchangeIcon color="info" />
+              <Typography>Total Omzet</Typography>
             </BoxFlex>
             {isLoading ? (
               <Skeleton variant="rounded" width={160} height={32} />
@@ -80,9 +81,9 @@ export default function SalesOverview(props: SalesOverviewProps) {
                     marginTop: "4px",
                     color:
                       amountPercentage! > 0
-                        ? "success.light"
+                        ? "success.main"
                         : amountPercentage! < 0
-                          ? "error.light"
+                          ? "error.main"
                           : "inherit",
                   }}
                 >
@@ -107,7 +108,7 @@ export default function SalesOverview(props: SalesOverviewProps) {
         <Grid size={{ xs: 12, md: 4, xl: 3 }}>
           <CardOverview>
             <BoxFlex sx={{ marginBottom: "12px", gap: "8px" }}>
-              <MonetizationOnIcon color="success" />
+              <MonetizationOnIcon color="info" />
               <Typography>Keuntungan Kotor</Typography>
             </BoxFlex>
             {isLoading ? (
@@ -135,9 +136,9 @@ export default function SalesOverview(props: SalesOverviewProps) {
                     marginTop: "4px",
                     color:
                       grossProfitPercentage! > 0
-                        ? "success.light"
+                        ? "success.main"
                         : grossProfitPercentage! < 0
-                          ? "error.light"
+                          ? "error.main"
                           : "inherit",
                   }}
                 >
@@ -162,8 +163,8 @@ export default function SalesOverview(props: SalesOverviewProps) {
         <Grid size={{ xs: 12, md: 4, xl: 3 }}>
           <CardOverview>
             <BoxFlex sx={{ marginBottom: "12px", gap: "8px" }}>
-              <SellIcon color="action" />
-              <Typography>Barang Terjual</Typography>
+              <Inventory2OutlinedIcon color="info" />
+              <Typography>Produk Terjual</Typography>
             </BoxFlex>
             {isLoading ? (
               <Skeleton variant="rounded" width={160} height={32} />
@@ -190,9 +191,9 @@ export default function SalesOverview(props: SalesOverviewProps) {
                     marginTop: "4px",
                     color:
                       quantityPercentage! > 0
-                        ? "success.light"
+                        ? "success.main"
                         : quantityPercentage! < 0
-                          ? "error.light"
+                          ? "error.main"
                           : "inherit",
                   }}
                 >
@@ -221,7 +222,7 @@ export default function SalesOverview(props: SalesOverviewProps) {
         <Grid size={{ xs: 12, md: 6, xl: 4 }}>
           <CardOverview>
             <BoxFlex sx={{ marginBottom: "12px", gap: "8px" }}>
-              <SellIcon color="primary" />
+              <SellIcon color="info" />
               <Typography>Paling Laku</Typography>
             </BoxFlex>
 
@@ -275,7 +276,7 @@ export default function SalesOverview(props: SalesOverviewProps) {
         <Grid size={{ xs: 12, md: 6, xl: 4 }}>
           <CardOverview>
             <BoxFlex sx={{ marginBottom: "12px", gap: "8px" }}>
-              <SellIcon color="error" />
+              <SellIcon color="info" />
               <Typography>Paling Tidak Laku</Typography>
             </BoxFlex>
             <Box>

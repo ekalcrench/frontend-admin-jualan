@@ -1,14 +1,31 @@
-import { styled, SwipeableDrawer, SwipeableDrawerProps } from "@mui/material";
+import { Drawer, DrawerProps, styled } from "@mui/material";
+import { FormDrawerSize } from "./FormDrawer.types";
 
-export const CustomFormDrawer = styled(SwipeableDrawer)<SwipeableDrawerProps>(
-  ({ theme: { palette } }) => ({
+const drawerWidths: Record<FormDrawerSize, string> = {
+  small: "440px",
+  medium: "480px",
+  large: "560px",
+};
+
+export const CustomFormDrawer = styled(Drawer, {
+  shouldForwardProp: (prop) => prop !== "size",
+})<DrawerProps & { size?: FormDrawerSize }>(
+  ({ size = "small", theme: { palette, breakpoints } }) => ({
     "& .MuiDrawer-paper": {
-      width: "440px",
+      width: drawerWidths[size],
+      maxWidth: "100%",
       backgroundColor: palette.background.default,
-      padding: "24px",
+      padding: "24px 0px",
+      display: "flex",
+      flexDirection: "column",
+      overflow: "hidden",
       boxShadow: "none",
       border: "none",
       color: palette.text.primary,
+      [breakpoints.down(600)]: {
+        width: "100%",
+        padding: "16px 0px",
+      },
     },
   }),
 );

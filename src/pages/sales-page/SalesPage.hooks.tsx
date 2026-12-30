@@ -1,16 +1,26 @@
-import { orderStatusColorMapping, orderStatusMapping } from "@/constants/order";
-import { defaultParameter, defaultParameterDate } from "@/constants/table";
+import {
+  orderStatusColorMapping,
+  orderStatusLabels,
+  orderTypeOptions,
+  orderTypeLabels,
+} from "@/constants/order";
+import { defaultParameter } from "@/constants/table";
+import { useThermalPrinter } from "@/hooks/useThermalPrinter";
 import {
   useDeleteOrderMutation,
   useMarkPaidOrderMutation,
 } from "@/services/orders/orders.mutation";
 import { useOrderQuery } from "@/services/orders/orders.query";
+import { useOrganizationByIdQuery } from "@/services/organizations/organizations.query";
+import useAuthStore from "@/store/auth-store";
 import useConfirmationStore from "@/store/confirmation-store/confirmationStore";
-import type { OrderResponse, OrderStatus } from "@/types/order";
-import type { ColumnSort, PaginatedData } from "@/types/table";
+import { OrderResponse, OrderStatus, OrderType } from "@/types/order";
+import { ColumnSort, PaginatedData } from "@/types/table";
 import { apiErrorHandler } from "@/utils/api";
 import { currencyFormatter } from "@/utils/currency";
 import { formatLocalDate } from "@/utils/dateTime";
+import { numberFormat } from "@/utils/number";
+import { buildReceipt } from "@/utils/print";
 import { Chip } from "@mui/material";
 import { type MRT_ColumnDef } from "material-react-table";
 import { useEffect, useMemo, useState } from "react";
@@ -25,6 +35,13 @@ export default function useSalesPage() {
   const search = searchParams.get("search") ?? undefined;
   const startDate = searchParams.get("startDate") ?? undefined;
   const endDate = searchParams.get("endDate") ?? undefined;
+  const statusParam = searchParams.get("status");
+  const status: OrderStatus | undefined =
+    statusParam === "PAID" || statusParam === "UNPAID"
+      ? statusParam
+      : undefined;
+  const typeParam = searchParams.get("type");
+  const type = orderTypeOptions.find((option) => option === typeParam);
 
   useEffect(() => {
     const params = new URLSearchParams(searchParams);
@@ -51,6 +68,7 @@ export default function useSalesPage() {
     isLoading,
     isError,
     error,
+    refetch,
   } = useOrderQuery({
     page,
     size,
@@ -58,6 +76,8 @@ export default function useSalesPage() {
     search,
     endDate: endDate?.length ? endDate : undefined,
     startDate: startDate?.length ? startDate : undefined,
+    status,
+    type,
   });
   const data = response as PaginatedData<OrderResponse> | undefined;
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -80,8 +100,24 @@ export default function useSalesPage() {
   const handleResetFilter = () =>
     setSearchParams((prev) => {
       prev.delete("search");
-      prev.set("startDate", defaultParameterDate);
-      prev.set("endDate", defaultParameterDate);
+      prev.delete("status");
+      prev.delete("type");
+      prev.set("page", String(defaultParameter.page));
+      return prev;
+    });
+
+  const handleChangeStatus = (value?: OrderStatus) =>
+    setSearchParams((prev) => {
+      if (value) prev.set("status", value);
+      else prev.delete("status");
+      prev.set("page", String(defaultParameter.page));
+      return prev;
+    });
+
+  const handleChangeType = (value?: OrderType) =>
+    setSearchParams((prev) => {
+      if (value) prev.set("type", value);
+      else prev.delete("type");
       prev.set("page", String(defaultParameter.page));
       return prev;
     });
@@ -122,14 +158,13 @@ export default function useSalesPage() {
 
   const columns: MRT_ColumnDef<OrderResponse>[] = useMemo(
     () => [
-      { accessorKey: "id", header: "ID", size: 160, enableSorting: false },
       {
         accessorKey: "status",
         header: "Status",
         size: 140,
         Cell: ({ cell }) => (
           <Chip
-            label={orderStatusMapping[cell.getValue<OrderStatus>()]}
+            label={orderStatusLabels[cell.getValue<OrderStatus>()]}
             size="small"
             color={orderStatusColorMapping[cell.getValue<OrderStatus>()]}
           />
@@ -137,13 +172,24 @@ export default function useSalesPage() {
       },
       { accessorKey: "orderNumber", header: "Nomor Penjualan", size: 200 },
       {
+        accessorKey: "type",
+        header: "Jenis Pesanan",
+        size: 160,
+        Cell: ({ cell }) => orderTypeLabels[cell.getValue<OrderType>()],
+      },
+      {
         accessorKey: "totalAmount",
         header: "Total Penjualan",
         size: 180,
         Cell: ({ cell }) =>
           currencyFormatter.format(Number(cell.getValue<number>())),
       },
-      { accessorKey: "totalQuantity", header: "Jumlah Barang", size: 140 },
+      {
+        accessorKey: "totalQuantity",
+        header: "Jumlah Produk",
+        size: 140,
+        Cell: ({ cell }) => numberFormat.format(cell.getValue<number>()),
+      },
       {
         accessorKey: "createdAt",
         header: "Tanggal Penjualan",
@@ -211,27 +257,64 @@ export default function useSalesPage() {
     }
   };
 
+  const organizationStore = useAuthStore((state) => state.organization);
+
+  const organization = useOrganizationByIdQuery(organizationStore?.id);
+
+  const { connectionStatus, isChecking, isPrinting, refreshPrinter, print } =
+    useThermalPrinter();
+
+  const handlePrint = async (order: OrderResponse) => {
+    if (!organization.data)
+      return toast.error("UMKM tidak ditemukan, silakan hubungi CS");
+
+    const toastId = toast.loading("Mengubah status pembelian...");
+    try {
+      const result = await print(buildReceipt(order, organization.data), {
+        paperWidth: 58,
+        cut: true,
+        reference: order.orderNumber,
+      });
+
+      toast.success(`Struk berhasil dicetak! Job ID: ${result.jobId}`);
+    } catch (err) {
+      apiErrorHandler(err);
+    } finally {
+      toast.dismiss(toastId);
+    }
+  };
+
   return {
     columns,
+    connectionStatus,
     data,
     deleteOrder,
     editingOrderId,
     endDate,
+    isChecking,
+    isError,
+    refetch,
     isFormOpen,
     isLoading,
-    isError,
+    isPrinting,
     markPaidOrder,
     search: search ?? "",
+    status,
     sortBy,
     startDate,
+    type,
     handleChangePage,
     handleChangeSearch,
     handleChangeSort,
+    handleChangeStatus,
+    handleChangeType,
     handleClickAddForm,
     handleClickDelete,
     handleClickEditForm,
     handleClickMarkPaid,
+    handlePrint,
     handleResetFilter,
+    refreshPrinter,
     setEndDate,
     setIsFormOpen,
     setStartDate,

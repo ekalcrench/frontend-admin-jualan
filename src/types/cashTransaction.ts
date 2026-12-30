@@ -5,6 +5,7 @@ export interface CashTransactionFilterPayload extends DefaultFilter {
   search?: string;
   startDate?: string;
   endDate?: string;
+  type?: CashTransactionType;
 }
 
 export type CashTransactionType =
@@ -14,6 +15,17 @@ export type CashTransactionType =
   | "PROFIT_SHARING";
 
 export type EditableCashTransactionType = "INVESTMENT" | "PROFIT_SHARING";
+
+export interface CreateCashTransaction {
+  type: CashTransactionType;
+  amount: number;
+  transactionAt: string;
+  description?: string;
+}
+
+export interface EditCashTransaction extends Partial<CreateCashTransaction> {
+  id: string;
+}
 
 export interface CashTransactionResponse extends BaseApiResponse {
   id: string;

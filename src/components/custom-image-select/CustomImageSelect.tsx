@@ -57,8 +57,12 @@ function ImagePicker({
         />
       ) : (
         <Typography
-          color="text.secondary"
-          sx={{ marginBottom: "24px", marginTop: "20px", textAlign: "center" }}
+          sx={{
+            marginBottom: "24px",
+            marginTop: "20px",
+            textAlign: "center",
+            color: "text.secondary",
+          }}
         >
           Belum ada gambar dipilih
         </Typography>

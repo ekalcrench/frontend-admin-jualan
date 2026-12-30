@@ -33,7 +33,12 @@ export interface CustomTableProps<TData extends MRT_RowData>
   isError?: boolean;
   errorMessage?: string;
   emptyMessage?: string;
+  renderEmptyState?: React.ReactNode;
+  renderSearchEmptyContent?: React.ReactNode;
+  renderErrorState?: React.ReactNode;
   filterComponents?: React.ReactNode;
+  hasActiveFilters?: boolean;
   enableRowActions?: boolean;
   columnRowActionsSize?: number;
+  renderMobileCard?: (row: TData) => React.ReactNode;
 }

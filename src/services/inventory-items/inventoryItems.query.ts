@@ -2,14 +2,18 @@ import { useQuery } from "@tanstack/react-query";
 import { fiveMinutes } from "@/constants/time";
 import { PaginatedData } from "@/types/table";
 import {
+  fetchInventoryItemAssets,
   fetchInventoryItemById,
   fetchInventoryItemOptions,
+  fetchInventoryItemOptionsWithStock,
   fetchInventoryItems,
 } from "./inventoryItems.api";
 import { inventoryItemKeys } from "./inventoryItems.constants";
 import {
+  InventoryItemAssets,
   InventoryItemFilterPayload,
   InventoryItemOptions,
+  InventoryItemOptionsWithStock,
   InventoryItemResponse,
 } from "@/types/inventoryItem";
 
@@ -33,6 +37,15 @@ export function useInventoryItemOptionsQuery(enabled: boolean) {
   });
 }
 
+export function useInventoryItemOptionsWithStockQuery(enabled: boolean) {
+  return useQuery<InventoryItemOptionsWithStock[]>({
+    queryKey: inventoryItemKeys.optionsWithStock,
+    queryFn: () => fetchInventoryItemOptionsWithStock(),
+    staleTime: fiveMinutes,
+    enabled,
+  });
+}
+
 export function useInventoryItemByIdQuery(id?: string) {
   return useQuery<InventoryItemResponse>({
     queryKey: inventoryItemKeys.detail(id),
@@ -44,6 +57,14 @@ export function useInventoryItemByIdQuery(id?: string) {
       return fetchInventoryItemById(id);
     },
     enabled: Boolean(id),
+    staleTime: fiveMinutes,
+  });
+}
+
+export function useInventoryItemAssetsQuery() {
+  return useQuery<InventoryItemAssets>({
+    queryKey: inventoryItemKeys.assets,
+    queryFn: () => fetchInventoryItemAssets(),
     staleTime: fiveMinutes,
   });
 }

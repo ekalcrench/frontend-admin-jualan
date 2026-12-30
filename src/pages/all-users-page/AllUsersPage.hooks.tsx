@@ -20,8 +20,9 @@ import { toast } from "sonner";
 import {
   userRole,
   userRoleMapping,
+  userStatus,
   userStatusColorMapping,
-  userStatusMapping,
+  userStatusLabels,
 } from "@/constants/user";
 
 export default function useAllUsersPage() {
@@ -30,6 +31,12 @@ export default function useAllUsersPage() {
   const size = Number(searchParams.get("size") ?? defaultParameter.size);
   const sortBy = searchParams.get("sortBy") ?? defaultParameter.sortBy;
   const search = searchParams.get("search") ?? undefined;
+  const roleParam = searchParams.get("role");
+  const role = Object.values(userRole).find((value) => value === roleParam);
+  const statusParam = searchParams.get("status");
+  const status = Object.values(userStatus).find(
+    (value) => value === statusParam,
+  );
 
   useEffect(() => {
     const params = new URLSearchParams(searchParams);
@@ -49,11 +56,13 @@ export default function useAllUsersPage() {
     if (changed) setSearchParams(params, { replace: true });
   }, [searchParams, setSearchParams]);
 
-  const { data, isLoading, isError, error } = useUsersQuery({
+  const { data, isLoading, isError, error, refetch } = useUsersQuery({
     page,
     size,
     sortBy,
     search,
+    role,
+    status,
   });
 
   const [editingRoleId, setEditingRoleId] = useState<string | null>(null);
@@ -81,6 +90,24 @@ export default function useAllUsersPage() {
   const handleResetFilter = () =>
     setSearchParams((prev) => {
       prev.delete("search");
+      prev.delete("role");
+      prev.delete("status");
+      prev.set("page", String(defaultParameter.page));
+      return prev;
+    });
+
+  const handleChangeRoleFilter = (value?: UserRole) =>
+    setSearchParams((prev) => {
+      if (value) prev.set("role", value);
+      else prev.delete("role");
+      prev.set("page", String(defaultParameter.page));
+      return prev;
+    });
+
+  const handleChangeStatusFilter = (value?: UserStatus) =>
+    setSearchParams((prev) => {
+      if (value) prev.set("status", value);
+      else prev.delete("status");
       prev.set("page", String(defaultParameter.page));
       return prev;
     });
@@ -118,7 +145,6 @@ export default function useAllUsersPage() {
 
   const columns: MRT_ColumnDef<User>[] = useMemo(
     () => [
-      { accessorKey: "id", header: "ID", size: 160, enableSorting: false },
       { accessorKey: "name", header: "Nama", size: 200 },
       {
         accessorKey: "email",
@@ -156,7 +182,7 @@ export default function useAllUsersPage() {
         size: 150,
         Cell: ({ cell }) => (
           <Chip
-            label={userStatusMapping[cell.getValue<UserStatus>()]}
+            label={userStatusLabels[cell.getValue<UserStatus>()]}
             size="small"
             color={userStatusColorMapping[cell.getValue<UserStatus>()]}
           />
@@ -223,18 +249,24 @@ export default function useAllUsersPage() {
   return {
     activateUser,
     columns,
+    control,
     data,
     editingRoleId,
     editUser,
     isLoading,
     isError,
+    refetch,
     search: search ?? "",
+    role,
     sortBy,
+    status,
     suspendUser,
     getValues,
     handleChangePage,
+    handleChangeRoleFilter,
     handleChangeSearch,
     handleChangeSort,
+    handleChangeStatusFilter,
     handleClickActivate,
     handleClickChangeRole,
     handleClickSuspend,

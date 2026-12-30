@@ -1,10 +1,9 @@
 import { LabelValue } from "@/types/generalTypes";
 import {
-  UserOrganizationRole,
-  UserOrganizationStatus,
-  UserRole,
-  UserStatus,
-} from "@/types/user";
+  OrganizationUserRole,
+  OrganizationUserStatus,
+} from "@/types/organizationUser";
+import { UserRole, UserStatus } from "@/types/user";
 import { ChipProps } from "@mui/material";
 
 export const userStatus: Record<UserStatus, UserStatus> = {
@@ -14,8 +13,8 @@ export const userStatus: Record<UserStatus, UserStatus> = {
 };
 
 export const userOrganizationStatus: Record<
-  UserOrganizationStatus,
-  UserOrganizationStatus
+  OrganizationUserStatus,
+  OrganizationUserStatus
 > = {
   APPROVED: "APPROVED",
   PENDING_APPROVAL: "PENDING_APPROVAL",
@@ -30,8 +29,8 @@ export const userRole: Record<UserRole, UserRole> = {
 };
 
 export const userOrganizationRole: Record<
-  UserOrganizationRole,
-  UserOrganizationRole
+  OrganizationUserRole,
+  OrganizationUserRole
 > = {
   ADMIN: "ADMIN",
   MEMBER: "MEMBER",
@@ -44,18 +43,24 @@ export const userRoleMapping: Record<UserRole, string> = {
   USER: "User",
 };
 
-export const userOrganizationRoleMapping: Record<UserOrganizationRole, string> =
+export const userOrganizationRoleLabels: Record<OrganizationUserRole, string> =
   {
     ADMIN: "Admin",
     MEMBER: "User",
     OWNER: "Pemilik Usaha",
   };
 
-export const userStatusMapping: Record<UserStatus, string> = {
+export const userStatusLabels: Record<UserStatus, string> = {
   PENDING_EMAIL: "Pending Email",
   ACTIVE: "Active",
   SUSPENDED: "Suspended",
 };
+
+export const userStatusOptions: UserStatus[] = [
+  userStatus.ACTIVE,
+  userStatus.PENDING_EMAIL,
+  userStatus.SUSPENDED,
+];
 
 export const userStatusColorMapping: Record<UserStatus, ChipProps["color"]> = {
   PENDING_EMAIL: "warning",
@@ -64,7 +69,7 @@ export const userStatusColorMapping: Record<UserStatus, ChipProps["color"]> = {
 };
 
 export const userOrganizationStatusMapping: Record<
-  UserOrganizationStatus,
+  OrganizationUserStatus,
   string
 > = {
   APPROVED: "Approved",
@@ -74,16 +79,16 @@ export const userOrganizationStatusMapping: Record<
 };
 
 export const userOrganizationStatusColorMapping: Record<
-  UserOrganizationStatus,
+  OrganizationUserStatus,
   ChipProps["color"]
 > = {
-  APPROVED: "primary",
+  APPROVED: "success",
   PENDING_APPROVAL: "warning",
   REJECTED: "default",
   SUSPENDED: "error",
 };
 
-export const userOrganizationRoleOptions: LabelValue<UserOrganizationRole>[] = [
+export const userOrganizationRoleOptions: LabelValue<OrganizationUserRole>[] = [
   {
     value: "OWNER",
     label: "Pemilik Usaha (Punya akses penuh)",
@@ -92,7 +97,7 @@ export const userOrganizationRoleOptions: LabelValue<UserOrganizationRole>[] = [
   { value: "MEMBER", label: "User (Hanya bisa melihat data)" },
 ];
 
-export const userOrganizationStatusOptions: LabelValue<UserOrganizationStatus>[] =
+export const userOrganizationStatusOptions: LabelValue<OrganizationUserStatus>[] =
   [
     { value: "APPROVED", label: "Approved" },
     { value: "PENDING_APPROVAL", label: "Pending Approval" },

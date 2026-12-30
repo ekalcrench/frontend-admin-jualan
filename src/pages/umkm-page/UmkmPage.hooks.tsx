@@ -1,17 +1,18 @@
-import { storageBaseUrl } from "@/constants/api";
 import { defaultParameter } from "@/constants/table";
 import { useDeleteOrganizationMutation } from "@/services/organizations/organizations.mutation";
 import { useOrganizationsQuery } from "@/services/organizations/organizations.query";
 import useConfirmationStore from "@/store/confirmation-store";
-import { Organization } from "@/types/organization";
+import { OrganizationResponse } from "@/types/organization";
 import { ColumnSort } from "@/types/table";
 import { apiErrorHandler } from "@/utils/api";
 import { formatLocalDate } from "@/utils/dateTime";
-import { Box, Avatar } from "@mui/material";
+import { Box, Avatar, Chip } from "@mui/material";
+import { socialMediaPlatformLabels } from "@/constants/organization";
 import { type MRT_ColumnDef } from "material-react-table";
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
+import { getImageDataUrl } from "@/utils/image";
 
 export default function useUmkmPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -46,7 +47,7 @@ export default function useUmkmPage() {
     }
   }, [searchParams, setSearchParams]);
 
-  const { data, isLoading, isError, error } = useOrganizationsQuery({
+  const { data, isLoading, isError, error, refetch } = useOrganizationsQuery({
     page,
     size,
     sortBy,
@@ -93,11 +94,10 @@ export default function useUmkmPage() {
     });
   };
 
-  const columns: MRT_ColumnDef<Organization>[] = useMemo(
+  const columns: MRT_ColumnDef<OrganizationResponse>[] = useMemo(
     () => [
-      { accessorKey: "id", header: "ID", size: 160, enableSorting: false },
       {
-        accessorKey: "logoUrl",
+        accessorKey: "logoBase64",
         header: "Logo",
         size: 80,
         minSize: 80,
@@ -105,7 +105,7 @@ export default function useUmkmPage() {
         Cell: ({ cell, row }) => (
           <Box sx={{ display: "flex", alignItems: "center", height: "100%" }}>
             <Avatar
-              src={`${storageBaseUrl}${cell.getValue<string>()}`}
+              src={getImageDataUrl(cell.getValue<string>())}
               alt={row.original.name}
               sx={{ width: 32, height: 32 }}
             />
@@ -113,8 +113,45 @@ export default function useUmkmPage() {
         ),
       },
       { accessorKey: "name", header: "Nama", size: 170 },
+      {
+        accessorKey: "username",
+        header: "Username",
+        size: 150,
+        enableSorting: false,
+        Cell: ({ cell }) => cell.getValue<string | null>() ?? "-",
+      },
       { accessorKey: "email", header: "Email", size: 220 },
       { accessorKey: "phone", header: "Nomor HP", size: 150 },
+      {
+        id: "socialMedias",
+        header: "Media Sosial",
+        size: 220,
+        enableSorting: false,
+        Cell: ({ row }) => {
+          const socialMedias = row.original.socialMedias ?? [];
+
+          if (socialMedias.length === 0) return "-";
+
+          return (
+            <Box
+              sx={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "4px",
+                padding: "4px 0",
+              }}
+            >
+              {socialMedias.map((socialMedia) => (
+                <Chip
+                  key={socialMedia.id}
+                  size="small"
+                  label={`${socialMediaPlatformLabels[socialMedia.platform]}: ${socialMedia.username}`}
+                />
+              ))}
+            </Box>
+          );
+        },
+      },
       {
         accessorKey: "address",
         header: "Alamat",
@@ -189,6 +226,7 @@ export default function useUmkmPage() {
     isFormOpen,
     isLoading,
     isError,
+    refetch,
     search: search ?? "",
     sortBy,
     handleChangePage,

@@ -28,6 +28,7 @@ export default function PurchaseForm(props: PurchaseFormProps) {
     fields,
     inventoryItemOptions,
     purchaseItemsValues,
+    purchaseItemInventoryUnits,
     isLoading,
     isLoadingGetOptions,
     append,
@@ -43,51 +44,60 @@ export default function PurchaseForm(props: PurchaseFormProps) {
       onOpen={props.onOpen}
       disableCloseOnOutsideInteraction
       title={props.id ? "Edit Pembelian" : "Tambah Pembelian"}
+      formProps={{ onSubmit: handleSubmit(onSubmit) }}
+      footer={
+        <Button type="submit" variant="contained" fullWidth loading={isLoading}>
+          Simpan Pembelian
+        </Button>
+      }
+      size="large"
     >
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <CustomInput
-          name="supplierName"
-          control={control}
-          label="Nama Supplier"
-          placeholder="Contoh: Yogya Toserba"
-          renderErrorMessage
-          disabled={isLoading}
-        />
+      <CustomInput
+        name="supplierName"
+        control={control}
+        label="Nama Supplier"
+        placeholder="Contoh: Yogya Toserba"
+        renderErrorMessage
+        disabled={isLoading}
+      />
 
-        <CustomInput
-          name="invoiceNumber"
-          control={control}
-          label="Nomor Invoice"
-          placeholder="Contoh: INV-001"
-          renderErrorMessage
-          disabled={isLoading}
-        />
+      <CustomInput
+        name="invoiceNumber"
+        control={control}
+        label="Nomor Invoice"
+        placeholder="Contoh: INV-001"
+        renderErrorMessage
+        disabled={isLoading}
+      />
 
-        <CustomDateTimePicker
-          control={control}
-          name="purchasedAt"
-          label="Tanggal Pembelian"
-          renderErrorMessage
-          disabled={isLoading}
-        />
+      <CustomDateTimePicker
+        control={control}
+        name="purchasedAt"
+        label="Tanggal Pembelian"
+        renderErrorMessage
+        disabled={isLoading}
+      />
 
-        <Stack
-          direction="row"
-          sx={{
-            alignItems: "center",
-            justifyContent: "space-between",
-            marginBottom: "16px",
-            marginTop: "8px",
-          }}
-        >
-          <Typography sx={{ fontWeight: 600 }}>Barang Pembelian</Typography>
-        </Stack>
+      <Stack
+        direction="row"
+        sx={{
+          alignItems: "center",
+          justifyContent: "space-between",
+          marginBottom: "16px",
+          marginTop: "8px",
+        }}
+      >
+        <Typography sx={{ fontWeight: 600 }}>Barang Pembelian</Typography>
+      </Stack>
 
-        <Stack spacing={2} divider={<Divider flexItem />}>
-          {fields.map((field, index) => (
+      <Stack spacing={2} divider={<Divider flexItem />}>
+        {fields.map((field, index) => {
+          const selectedInventoryItemUnit = purchaseItemInventoryUnits[index];
+
+          return (
             <Box key={field.id}>
-              <BoxFlexSpaceBetween>
-                <TypographyInputLabel>{`Barang ${index + 1}`}</TypographyInputLabel>
+              <BoxFlexSpaceBetween sx={{ marginBottom: "8px" }}>
+                <Typography>{`Barang ke-${index + 1}`}</Typography>
                 <IconButton
                   aria-label={`Hapus barang ${index + 1}`}
                   color="error"
@@ -114,8 +124,8 @@ export default function PurchaseForm(props: PurchaseFormProps) {
                 }}
               />
 
-              <Grid container columnSpacing={1.5}>
-                <Grid size={{ xs: 12, sm: 3 }}>
+              <Grid container columnSpacing={{ xs: 1, sm: 1.5 }}>
+                <Grid size={3}>
                   <CustomInputNumber
                     name={`purchaseItems.${index}.quantity`}
                     control={control}
@@ -125,17 +135,22 @@ export default function PurchaseForm(props: PurchaseFormProps) {
                     disabled={isLoading}
                   />
                 </Grid>
-                <Grid size={{ xs: 12, sm: 4 }}>
+                <Grid size={4}>
                   <CustomInputNumber
                     name={`purchaseItems.${index}.packageSize`}
                     control={control}
                     label="Ukuran"
-                    placeholder="500 (Gram (g))"
+                    placeholder="Contoh: 30"
+                    endAdornment={
+                      selectedInventoryItemUnit
+                        ? inventoryUnitLabels[selectedInventoryItemUnit]
+                        : undefined
+                    }
                     renderErrorMessage
                     disabled={isLoading}
                   />
                 </Grid>
-                <Grid size={{ xs: 12, sm: 5 }}>
+                <Grid size={5}>
                   <CustomInputNumber
                     name={`purchaseItems.${index}.totalCost`}
                     control={control}
@@ -202,30 +217,20 @@ export default function PurchaseForm(props: PurchaseFormProps) {
                 </Grid>
               </Grid>
             </Box>
-          ))}
-        </Stack>
+          );
+        })}
+      </Stack>
 
-        <BoxFlexEnd>
-          <Button
-            size="small"
-            startIcon={<AddIcon />}
-            disabled={isLoading}
-            onClick={() => append(emptyPurchaseItem)}
-          >
-            Tambah Barang
-          </Button>
-        </BoxFlexEnd>
-
+      <BoxFlexEnd>
         <Button
-          sx={{ mt: "32px" }}
-          type="submit"
-          variant="contained"
-          fullWidth
-          loading={isLoading}
+          size="small"
+          startIcon={<AddIcon />}
+          disabled={isLoading}
+          onClick={() => append(emptyPurchaseItem)}
         >
-          Simpan Pembelian
+          Tambah Barang
         </Button>
-      </form>
+      </BoxFlexEnd>
     </FormDrawer>
   );
 }

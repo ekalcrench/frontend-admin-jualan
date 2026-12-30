@@ -1,4 +1,7 @@
-import { inventoryUnitLabels } from "@/constants/inventoryItem";
+import {
+  inventoryUnitLabels,
+  inventoryUnitOptions,
+} from "@/constants/inventoryItem";
 import { defaultParameter } from "@/constants/table";
 import { useDeleteInventoryItemMutation } from "@/services/inventory-items/inventoryItems.mutation";
 import { useInventoryItemsQuery } from "@/services/inventory-items/inventoryItems.query";
@@ -19,6 +22,9 @@ export default function useInventoryItemsPage() {
   const size = Number(searchParams.get("size") ?? defaultParameter.size);
   const sortBy = searchParams.get("sortBy") ?? defaultParameter.sortBy;
   const search = searchParams.get("search") ?? undefined;
+  const unit = inventoryUnitOptions.find(
+    (option) => option === searchParams.get("unit"),
+  );
 
   useEffect(() => {
     const params = new URLSearchParams(searchParams);
@@ -40,11 +46,12 @@ export default function useInventoryItemsPage() {
     if (changed) setSearchParams(params, { replace: true });
   }, [searchParams, setSearchParams]);
 
-  const { data, isLoading, isError, error } = useInventoryItemsQuery({
+  const { data, isLoading, isError, error, refetch } = useInventoryItemsQuery({
     page,
     size,
     sortBy,
     search,
+    unit,
   });
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<
@@ -68,6 +75,15 @@ export default function useInventoryItemsPage() {
   const handleResetFilter = () =>
     setSearchParams((prev) => {
       prev.delete("search");
+      prev.delete("unit");
+      prev.set("page", String(defaultParameter.page));
+      return prev;
+    });
+
+  const handleChangeUnit = (value?: InventoryUnit) =>
+    setSearchParams((prev) => {
+      if (value) prev.set("unit", value);
+      else prev.delete("unit");
       prev.set("page", String(defaultParameter.page));
       return prev;
     });
@@ -90,7 +106,6 @@ export default function useInventoryItemsPage() {
 
   const columns: MRT_ColumnDef<InventoryItemResponse>[] = useMemo(
     () => [
-      { accessorKey: "id", header: "ID", size: 160, enableSorting: false },
       { accessorKey: "name", header: "Nama Barang", size: 220 },
       {
         accessorKey: "unit",
@@ -107,7 +122,7 @@ export default function useInventoryItemsPage() {
       },
       {
         accessorKey: "totalCost",
-        header: "Total Biaya",
+        header: "Total Nilai Asset",
         size: 180,
         Cell: ({ row }) =>
           currencyFormatter.format(
@@ -149,6 +164,8 @@ export default function useInventoryItemsPage() {
       !(await confirm({
         title: "Hapus Barang",
         message: "Apakah Anda yakin ingin menghapus Barang ini?",
+        confirmText: "Hapus",
+        confirmColor: "error",
       }))
     )
       return;
@@ -171,10 +188,13 @@ export default function useInventoryItemsPage() {
     isFormOpen,
     isLoading,
     isError,
+    refetch,
     search: search ?? "",
+    unit,
     sortBy,
     handleChangePage,
     handleChangeSearch,
+    handleChangeUnit,
     handleChangeSort,
     handleClickAddForm,
     handleClickDelete,

@@ -1,10 +1,13 @@
 import { apiClient } from "@/config/api";
 import { api } from "@/constants/api";
 import { PaginatedData } from "@/types/table";
-import { CreateInventoryItem, EditInventoryItem } from "./inventoryItems.types";
 import {
+  CreateInventoryItem,
+  EditInventoryItem,
+  InventoryItemAssets,
   InventoryItemFilterPayload,
   InventoryItemOptions,
+  InventoryItemOptionsWithStock,
   InventoryItemResponse,
 } from "@/types/inventoryItem";
 
@@ -29,11 +32,27 @@ export async function fetchInventoryItemOptions(): Promise<
   return response.data;
 }
 
+export async function fetchInventoryItemOptionsWithStock(): Promise<
+  InventoryItemOptionsWithStock[]
+> {
+  const response = await apiClient.get<InventoryItemOptionsWithStock[]>(
+    api.inventoryItems.optionsWithStock,
+  );
+  return response.data;
+}
+
 export async function fetchInventoryItemById(
   id: string,
 ): Promise<InventoryItemResponse> {
   const response = await apiClient.get<InventoryItemResponse>(
     api.inventoryItems.byId(id),
+  );
+  return response.data;
+}
+
+export async function fetchInventoryItemAssets(): Promise<InventoryItemAssets> {
+  const response = await apiClient.get<InventoryItemAssets>(
+    api.inventoryItems.assets,
   );
   return response.data;
 }

@@ -1,16 +1,16 @@
 import { apiClient } from "@/config/api";
+import { api } from "@/constants/api";
 import {
-  AuthLogin,
-  AuthLoginOrganization,
-  AuthLoginOrganizationResponse,
-  AuthLoginResponse,
   AuthRegister,
   AuthRegisterResponse,
   AuthRegisterVerify,
-  AuthResendOtp,
   AuthResendOtpResponse,
-} from "./auth.types";
-import { api } from "@/constants/api";
+  AuthResendOtp,
+  AuthLogin,
+  AuthLoginResponse,
+  AuthLoginOrganization,
+  AuthLoginOrganizationResponse,
+} from "@/types/auth";
 
 export async function register(
   data: AuthRegister,
@@ -61,6 +61,12 @@ export async function login(data: AuthLogin): Promise<AuthLoginResponse> {
     api.auth.login,
     data,
   );
+
+  return response.data;
+}
+
+export async function logout(): Promise<boolean> {
+  const response = await apiClient.post<boolean>(api.auth.logout);
 
   return response.data;
 }

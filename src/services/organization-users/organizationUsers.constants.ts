@@ -1,9 +1,9 @@
-import { UserOrganizationFilterPayload } from "@/types/user";
+import { OrganizationUserFilterPayload } from "@/types/organizationUser";
 
 export const organizationUserKeys = {
-  all: ["organization_users"] as const,
+  all: ["organization-users"] as const,
 
-  lists: ["organization_users", "list"] as const,
-  list: (params: UserOrganizationFilterPayload) =>
-    ["organization_users", "list", params] as const,
+  lists: ["organization-users", "list"] as const,
+  list: (params: OrganizationUserFilterPayload) =>
+    ["organization-users", "list", params] as const,
 };

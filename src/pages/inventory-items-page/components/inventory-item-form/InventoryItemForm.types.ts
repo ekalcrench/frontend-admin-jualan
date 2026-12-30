@@ -1,8 +1,9 @@
 import { InventoryItemResponse } from "@/types/inventoryItem";
-import { SwipeableDrawerProps } from "@mui/material";
+import { DrawerProps } from "@mui/material";
 import { Dispatch } from "react";
 
-export interface InventoryItemFormProps extends SwipeableDrawerProps {
+export interface InventoryItemFormProps extends DrawerProps {
+  onOpen?: () => void;
   setIsFormOpen: Dispatch<boolean>;
   item?: InventoryItemResponse;
 }

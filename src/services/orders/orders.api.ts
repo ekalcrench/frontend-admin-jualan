@@ -7,8 +7,14 @@ import {
   OrderOverviewParams,
   OrderOverviewResponse,
   OrderOverviewItemsResponse,
+  CreateOrder,
+  EditOrder,
+  OrderRecentResponse,
+  OrderSalesTrendResponse,
+  OrderSalesTrendParams,
+  OrderTopProductsParams,
+  OrderTopProductsResponse,
 } from "@/types/order";
-import { CreateOrder, EditOrder } from "./orders.types";
 
 export async function fetchOrders(
   payload: OrderFilterPayload,
@@ -46,8 +52,39 @@ export async function fetchOrderOverviewItems(
   return response.data;
 }
 
+export async function fetchOrderRecent(): Promise<OrderRecentResponse[]> {
+  const response = await apiClient.get<OrderRecentResponse[]>(
+    api.orders.recent,
+  );
+  return response.data;
+}
+
 export async function fetchOrderById(id: string): Promise<OrderResponse> {
   const response = await apiClient.get<OrderResponse>(api.orders.byId(id));
+  return response.data;
+}
+
+export async function fetchOrderSalesTrend(
+  params: OrderSalesTrendParams,
+): Promise<OrderSalesTrendResponse> {
+  const response = await apiClient.get<OrderSalesTrendResponse>(
+    api.orders.salesTrend,
+    {
+      params,
+    },
+  );
+  return response.data;
+}
+
+export async function fetchOrderTopProducts(
+  params: OrderTopProductsParams,
+): Promise<OrderTopProductsResponse[]> {
+  const response = await apiClient.get<OrderTopProductsResponse[]>(
+    api.orders.topProducts,
+    {
+      params,
+    },
+  );
   return response.data;
 }
 

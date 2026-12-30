@@ -1,10 +1,10 @@
 import { useInventoryLotsQuery } from "@/services/inventory-lots/inventoryLots.query";
 import { ColumnSort } from "@/types/table";
-import { InventoryLotsResponse } from "@/types/inventoryLot";
+import { InventoryLotResponse } from "@/types/inventoryLot";
 import { apiErrorHandler } from "@/utils/api";
 import { formatLocalDate, formatLocalDateOnly } from "@/utils/dateTime";
 import { type MRT_ColumnDef } from "material-react-table";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useInventoryItemByIdQuery } from "@/services/inventory-items/inventoryItems.query";
 import { inventoryLotsDefaultParameter } from "./InventoryItemsDetailPage.constants";
@@ -22,6 +22,8 @@ export default function useInventoryItemsDetailPage(inventoryItemId: string) {
   const sortBy =
     searchParams.get("sortBy") ?? inventoryLotsDefaultParameter.sortBy;
   const search = searchParams.get("search") ?? undefined;
+  const startDate = searchParams.get("startDate") ?? undefined;
+  const endDate = searchParams.get("endDate") ?? undefined;
 
   useEffect(() => {
     const params = new URLSearchParams(searchParams);
@@ -43,12 +45,14 @@ export default function useInventoryItemsDetailPage(inventoryItemId: string) {
     if (changed) setSearchParams(params, { replace: true });
   }, [searchParams, setSearchParams]);
 
-  const { data, isLoading, isError, error } = useInventoryLotsQuery({
+  const { data, isLoading, isError, error, refetch } = useInventoryLotsQuery({
     inventoryItemId,
     page,
     size,
     sortBy,
     search,
+    startDate: startDate?.length ? startDate : undefined,
+    endDate: endDate?.length ? endDate : undefined,
   });
   const inventoryItemQuery = useInventoryItemByIdQuery(inventoryItemId);
 
@@ -66,6 +70,22 @@ export default function useInventoryItemsDetailPage(inventoryItemId: string) {
       return prev;
     });
 
+  const setStartDate = (value: string | undefined) =>
+    setSearchParams((prev) => {
+      if (value) prev.set("startDate", value);
+      else prev.delete("startDate");
+      prev.set("page", String(inventoryLotsDefaultParameter.page));
+      return prev;
+    });
+
+  const setEndDate = (value: string | undefined) =>
+    setSearchParams((prev) => {
+      if (value) prev.set("endDate", value);
+      else prev.delete("endDate");
+      prev.set("page", String(inventoryLotsDefaultParameter.page));
+      return prev;
+    });
+
   const handleResetFilter = () =>
     setSearchParams((prev) => {
       prev.delete("search");
@@ -79,27 +99,8 @@ export default function useInventoryItemsDetailPage(inventoryItemId: string) {
       return prev;
     });
 
-  const columns: MRT_ColumnDef<InventoryLotsResponse>[] = useMemo(
+  const columns: MRT_ColumnDef<InventoryLotResponse>[] = useMemo(
     () => [
-      { accessorKey: "id", header: "ID Lot", size: 160, enableSorting: false },
-      {
-        accessorKey: "inventoryItemId",
-        header: "ID Inventory",
-        size: 160,
-        enableSorting: false,
-      },
-      {
-        accessorKey: "purchaseItemId",
-        header: "ID Pembelian",
-        size: 180,
-        enableSorting: false,
-      },
-      {
-        accessorKey: "preparationOutputId",
-        header: "ID Production",
-        size: 180,
-        enableSorting: false,
-      },
       {
         accessorKey: "invoiceNumber",
         header: "Nomor Invoice",
@@ -182,17 +183,34 @@ export default function useInventoryItemsDetailPage(inventoryItemId: string) {
     }
   }, [inventoryItemQuery.isError, inventoryItemQuery.error]);
 
+  const [editingLot, setEditingLot] = useState<InventoryLotResponse>();
+  const [isFormOpen, setIsFormOpen] = useState(false);
+
+  const handleClickEditForm = (lot: InventoryLotResponse) => {
+    setEditingLot(lot);
+    setIsFormOpen(true);
+  };
+
   return {
     columns,
     data,
+    editingLot,
     inventoryItemQuery,
-    isLoading,
     isError,
+    refetch,
+    isFormOpen,
+    isLoading,
+    endDate,
     search: search ?? "",
     sortBy,
+    startDate,
     handleChangePage,
     handleChangeSearch,
     handleChangeSort,
+    handleClickEditForm,
     handleResetFilter,
+    setEndDate,
+    setIsFormOpen,
+    setStartDate,
   };
 }

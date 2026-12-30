@@ -18,10 +18,16 @@ export interface InventoryTransactionResponse extends BaseApiResponse {
   inventoryItemId: string;
   type: InventoryTransactionType;
   quantity: number;
+  unitCost: number;
+  totalCost: number;
   inventoryItem: { name: string; unit: InventoryUnit };
   referenceId?: string;
 }
 
 export interface InventoryTransactionFilterPayload extends DefaultFilter {
   search?: string;
+  startDate?: string;
+  endDate?: string;
+  type?: InventoryTransactionType;
+  inventoryItemId?: string;
 }

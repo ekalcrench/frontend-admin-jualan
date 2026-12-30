@@ -1,11 +1,6 @@
 import { defaultParameter } from "@/constants/table";
 import CustomAutocomplete from "@/components/custom-autocomplete";
 import useConfirmationStore from "@/store/confirmation-store";
-import {
-  UserOrganization,
-  UserOrganizationRole,
-  UserOrganizationStatus,
-} from "@/types/user";
 import { ColumnSort } from "@/types/table";
 import { apiErrorHandler } from "@/utils/api";
 import { formatLocalDate } from "@/utils/dateTime";
@@ -16,10 +11,11 @@ import { useForm } from "react-hook-form";
 import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import {
-  userOrganizationRoleMapping,
+  userOrganizationRoleLabels,
   userOrganizationRoleOptions,
   userOrganizationStatusColorMapping,
   userOrganizationStatusMapping,
+  userOrganizationStatusOptions,
 } from "@/constants/user";
 import { useOrganizationUsersQuery } from "@/services/organization-users/organizationUsers.query";
 import {
@@ -28,6 +24,11 @@ import {
   useEditOrganizationUserMutation,
   useSuspendOrganizationUserMutation,
 } from "@/services/organization-users/organizationUsers.mutation";
+import {
+  OrganizationUserResponse,
+  OrganizationUserRole,
+  OrganizationUserStatus,
+} from "@/types/organizationUser";
 
 export default function useUsersPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -35,6 +36,14 @@ export default function useUsersPage() {
   const size = Number(searchParams.get("size") ?? defaultParameter.size);
   const sortBy = searchParams.get("sortBy") ?? defaultParameter.sortBy;
   const search = searchParams.get("search") ?? undefined;
+  const roleParam = searchParams.get("role");
+  const role = userOrganizationRoleOptions.find(
+    (option) => option.value === roleParam,
+  )?.value;
+  const statusParam = searchParams.get("status");
+  const status = userOrganizationStatusOptions.find(
+    (option) => option.value === statusParam,
+  )?.value;
 
   useEffect(() => {
     const params = new URLSearchParams(searchParams);
@@ -54,16 +63,19 @@ export default function useUsersPage() {
     if (changed) setSearchParams(params, { replace: true });
   }, [searchParams, setSearchParams]);
 
-  const { data, isLoading, isError, error } = useOrganizationUsersQuery({
-    page,
-    size,
-    sortBy,
-    search,
-  });
+  const { data, isLoading, isError, error, refetch } =
+    useOrganizationUsersQuery({
+      page,
+      size,
+      sortBy,
+      search,
+      role,
+      status,
+    });
 
   const [editingRoleId, setEditingRoleId] = useState<string | null>(null);
   const { control, getValues, reset } = useForm<{
-    role: UserOrganizationRole;
+    role: OrganizationUserRole;
   }>();
 
   const suspendOrganizationUser = useSuspendOrganizationUserMutation();
@@ -89,6 +101,24 @@ export default function useUsersPage() {
   const handleResetFilter = () =>
     setSearchParams((prev) => {
       prev.delete("search");
+      prev.delete("role");
+      prev.delete("status");
+      prev.set("page", String(defaultParameter.page));
+      return prev;
+    });
+
+  const handleChangeRoleFilter = (value?: OrganizationUserRole) =>
+    setSearchParams((prev) => {
+      if (value) prev.set("role", value);
+      else prev.delete("role");
+      prev.set("page", String(defaultParameter.page));
+      return prev;
+    });
+
+  const handleChangeStatusFilter = (value?: OrganizationUserStatus) =>
+    setSearchParams((prev) => {
+      if (value) prev.set("status", value);
+      else prev.delete("status");
       prev.set("page", String(defaultParameter.page));
       return prev;
     });
@@ -99,12 +129,12 @@ export default function useUsersPage() {
       return prev;
     });
 
-  const handleClickChangeRole = (id: string, role: UserOrganizationRole) => {
+  const handleClickChangeRole = (id: string, role: OrganizationUserRole) => {
     setEditingRoleId(id);
     reset({ role });
   };
 
-  const onSaveChangeRole = async (id: string, role: UserOrganizationRole) => {
+  const onSaveChangeRole = async (id: string, role: OrganizationUserRole) => {
     if (
       !(await confirm({
         title: "Mengganti Role User",
@@ -124,15 +154,8 @@ export default function useUsersPage() {
     }
   };
 
-  const columns: MRT_ColumnDef<UserOrganization>[] = useMemo(
+  const columns: MRT_ColumnDef<OrganizationUserResponse>[] = useMemo(
     () => [
-      { accessorKey: "id", header: "ID", size: 160, enableSorting: false },
-      {
-        accessorKey: "userId",
-        header: "User ID",
-        size: 160,
-        enableSorting: false,
-      },
       { accessorKey: "name", header: "Nama", size: 200 },
       {
         accessorKey: "email",
@@ -166,8 +189,8 @@ export default function useUsersPage() {
           ) : (
             <Chip
               label={
-                userOrganizationRoleMapping[
-                  cell.getValue<UserOrganizationRole>()
+                userOrganizationRoleLabels[
+                  cell.getValue<OrganizationUserRole>()
                 ]
               }
               size="small"
@@ -182,13 +205,13 @@ export default function useUsersPage() {
           <Chip
             label={
               userOrganizationStatusMapping[
-                cell.getValue<UserOrganizationStatus>()
+                cell.getValue<OrganizationUserStatus>()
               ]
             }
             size="small"
             color={
               userOrganizationStatusColorMapping[
-                cell.getValue<UserOrganizationStatus>()
+                cell.getValue<OrganizationUserStatus>()
               ]
             }
           />
@@ -201,9 +224,9 @@ export default function useUsersPage() {
         Cell: ({ cell }) => formatLocalDate(cell.getValue<string>()),
       },
       {
-        accessorKey: "approvedById",
-        header: "Approved by ID",
-        size: 160,
+        accessorKey: "approvedBy",
+        header: "Approved by",
+        size: 180,
         enableSorting: false,
       },
       {
@@ -219,9 +242,9 @@ export default function useUsersPage() {
         Cell: ({ cell }) => formatLocalDate(cell.getValue<string>()),
       },
       {
-        accessorKey: "updatedById",
-        header: "Updated by ID",
-        size: 160,
+        accessorKey: "updatedBy",
+        header: "Updated by",
+        size: 180,
         enableSorting: false,
       },
     ],
@@ -301,19 +324,25 @@ export default function useUsersPage() {
     activateOrganizationUser,
     approveOrganizationUser,
     columns,
+    control,
     data,
     editingRoleId,
     editOrganizationUser,
     isLoading,
     isError,
+    refetch,
     isFormOpen,
     search: search ?? "",
+    role,
     sortBy,
+    status,
     suspendOrganizationUser,
     getValues,
     handleChangePage,
+    handleChangeRoleFilter,
     handleChangeSearch,
     handleChangeSort,
+    handleChangeStatusFilter,
     handleClickActivate,
     handleClickApprove,
     handleClickChangeRole,

@@ -1,49 +1,51 @@
 import { createTheme, type PaletteColor } from "@mui/material/styles";
 import { boxShadowDialog, borderRadiusCard } from "@/constants/styled";
-// import type {} from "@mui/x-date-pickers/themeAugmentation";
+
+const bodyFont = '"Plus Jakarta Sans Variable", system-ui, sans-serif';
+const headingFont = '"Geist Variable", system-ui, sans-serif';
 
 let theme = createTheme({
   palette: {
     mode: "light",
     primary: {
-      main: "#5B9F91",
-      light: "#7DB8AC",
-      dark: "#467D72",
+      main: "#2563A6",
+      light: "#80AED8",
+      dark: "#1D4F82",
       contrastText: "#FFFFFF",
     },
     secondary: {
-      main: "#6B8FC4",
-      light: "#8DA8D2",
-      dark: "#526F9C",
+      main: "#A66825",
+      light: "#D6A66F",
+      dark: "#754719",
       contrastText: "#FFFFFF",
     },
     success: {
-      main: "#22A06B",
-      light: "#4DBF8A",
-      dark: "#167A50",
+      main: "#19BD7B",
+      light: "#75DDB1",
+      dark: "#108957",
       contrastText: "#FFFFFF",
     },
     warning: {
-      main: "#D9901A",
-      light: "#E5AA4D",
-      dark: "#A96D0D",
+      main: "#D99A21",
+      light: "#FEF3C7",
+      dark: "#A66B0B",
       contrastText: "#FFFFFF",
     },
     error: {
-      main: "#D64545",
-      light: "#E06A6A",
-      dark: "#B33232",
+      main: "#DC4545",
+      light: "#ff7272",
+      dark: "#B42323",
+      contrastText: "#FFFFFF",
+    },
+    info: {
+      main: "#5A7799",
+      light: "#8BA3BE",
+      dark: "#3B536F",
       contrastText: "#FFFFFF",
     },
     text: {
       primary: "#18181B",
       secondary: "#71717A",
-    },
-    info: {
-      main: "#4F7FC4",
-      light: "#759BD0",
-      dark: "#3B639B",
-      contrastText: "#FFFFFF",
     },
     common: {
       white: "#FFFFFF",
@@ -55,40 +57,70 @@ let theme = createTheme({
     },
   },
   typography: {
-    fontFamily: "Inter, sans-serif",
+    fontFamily: bodyFont,
 
     h1: {
-      fontFamily: "Poppins, sans-serif",
+      fontFamily: headingFont,
       fontWeight: 600,
     },
 
     h2: {
-      fontFamily: "Poppins, sans-serif",
+      fontFamily: headingFont,
       fontWeight: 600,
     },
 
     h3: {
-      fontFamily: "Poppins, sans-serif",
+      fontFamily: headingFont,
       fontWeight: 600,
     },
 
     h4: {
-      fontFamily: "Poppins, sans-serif",
+      fontFamily: headingFont,
       fontWeight: 600,
     },
 
     h5: {
-      fontFamily: "Poppins, sans-serif",
+      fontFamily: headingFont,
       fontWeight: 600,
     },
 
     h6: {
-      fontFamily: "Poppins, sans-serif",
+      fontFamily: headingFont,
       fontWeight: 600,
     },
   },
   components: {
     mergeClassNameAndStyle: true,
+    MuiCssBaseline: {
+      styleOverrides: {
+        "*::-webkit-scrollbar": {
+          width: "8px",
+          height: "4px",
+        },
+        "*::-webkit-scrollbar-track": {
+          background: "rgba(238, 238, 238, 0.2)",
+        },
+        "*::-webkit-scrollbar-thumb": {
+          border: "1px solid rgba(0, 0, 0, 0)",
+          backgroundClip: "padding-box",
+          borderRadius: "12px",
+          backgroundColor: "#80AED8",
+          boxShadow: "inset 0 0 0 1px rgba(0, 0, 0, 0.025)",
+          transition: "background-color 0.3s",
+        },
+        "*::-webkit-scrollbar-thumb:hover": {
+          backgroundColor: "#2563A6",
+        },
+        "*::-webkit-scrollbar-button": {
+          width: 0,
+          height: 0,
+          display: "none",
+        },
+        "*::-webkit-scrollbar-corner": {
+          backgroundColor: "transparent",
+        },
+      },
+    },
     MuiButton: {
       defaultProps: {
         variant: "contained",
@@ -101,11 +133,10 @@ let theme = createTheme({
           minWidth: "0px",
           lineHeight: 1.4,
           fontWeight: 500,
-          fontFamily: "Poppins, sans-serif",
           borderRadius: "12px",
           ...(ownerState.variant === "contained" && {
             boxShadow: "none",
-            color: palette.common.white,
+            // color: palette.common.white,
             ":hover": {
               boxShadow: "none",
             },
@@ -142,7 +173,7 @@ let theme = createTheme({
           boxSizing: "border-box",
           backgroundColor: palette.background.card,
           ...(ownerState.variant === "outlined" && {
-            borderWidth: "2px",
+            borderWidth: "1px",
           }),
         }),
       },
@@ -181,7 +212,7 @@ let theme = createTheme({
           paddingTop: "0px",
           paddingBottom: "0px",
           height: "54px",
-          color: error ? palette.error.main : palette.primary.main,
+          color: error ? palette.error.main : palette.text.primary,
           fontWeight: 500,
           "&::placeholder": {
             color: palette.text.placeholder,
@@ -217,6 +248,9 @@ let theme = createTheme({
           // padding: "0px !important",
           paddingLeft: "14px !important",
           boxSizing: "border-box",
+          [breakpoints.down(600)]: {
+            height: "48px",
+          },
         }),
         inputRoot: ({ theme: { breakpoints } }) => ({
           // paddingTop: "0px",
@@ -384,7 +418,6 @@ let theme = createTheme({
     //       padding: "24px 20px",
     //       borderRadius: "10px !important",
     //       boxSizing: "border-box",
-    //       // fontFamily: poppins.style.fontFamily,
     //       boxShadow: "none",
     //       [breakpoints.down(600)]: {
     //         padding: "20px 16px",
@@ -403,7 +436,6 @@ let theme = createTheme({
     //       height: "auto !important",
     //       minHeight: "auto !important",
     //       boxSizing: "border-box",
-    //       // fontFamily: poppins.style.fontFamily,
     //     }),
     //     content: ({ ownerState, theme: { palette, breakpoints } }) => ({
     //       margin: "0px !important",
@@ -418,7 +450,6 @@ let theme = createTheme({
     //       paddingRight: "48px",
     //       paddingBottom: 0,
     //       boxSizing: "border-box",
-    //       // fontFamily: poppins.style.fontFamily,
     //     }),
     //   },
     // },
@@ -473,21 +504,21 @@ theme = createTheme(theme, {
   palette: {
     border: {
       main: "#E2E8F0",
-      sidebar: "rgba(255, 255, 255, 0.08)",
+      sidebar: "rgba(255, 255, 255, 0.1)",
     },
     background: {
       card: "#FFFFFF",
-      sidebar: "#3F3F46",
-      sidebarActive: "#52525B",
-      disabled: "#F1F1F3",
+      sidebar: "#1f2e40",
+      sidebarActive: "#2563A6",
+      disabled: "#F1F5F9",
     },
     text: {
-      placeholder: "#A1A1AA",
-      sidebar: "#A1A1AA",
-      sidebarActive: "#F4F4F5",
+      placeholder: "#94A3B8",
+      sidebar: "#B8C7D8",
+      sidebarActive: "#FFFFFF",
     },
     icon: {
-      sidebar: "#D4D4D8",
+      sidebar: "#B8C7D8",
     },
   },
 });

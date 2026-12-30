@@ -49,7 +49,7 @@ function AppLayoutErrorFallback() {
     >
       <WarningIcon color="error" sx={{ fontSize: 64 }} />
       <Typography variant="h5">Terjadi kesalahan</Typography>
-      <Typography color="text.secondary">
+      <Typography sx={{ color: "text.secondary" }}>
         Halaman gagal dimuat. Silakan muat ulang dan coba lagi.
       </Typography>
       <Button
@@ -72,6 +72,7 @@ function AppLayoutContent({ children }: { children?: React.ReactNode }) {
         isOpen={confirmation.isOpen}
         message={confirmation.message}
         title={confirmation.title}
+        confirmColor={confirmation.confirmColor}
         confirmText={confirmation.confirmText}
         cancelText={confirmation.cancelText}
         dialogProps={confirmation.dialogProps}

@@ -16,6 +16,24 @@ export function formatLocalDate(date: string | Date): string {
   return `${time}, ${datePart}`;
 }
 
+export function formatLocalDatePrint(date: string | Date): string {
+  const value = new Date(date);
+
+  const time = new Intl.DateTimeFormat("id-ID", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).format(value);
+
+  const datePart = new Intl.DateTimeFormat("id-ID", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "2-digit",
+  }).format(value);
+
+  return `${time} ${datePart}`;
+}
+
 export function formatLocalTime(date: string | Date): string {
   return new Intl.DateTimeFormat("id-ID", {
     hour: "2-digit",
@@ -57,13 +75,4 @@ export const getPreviousPeriodLabel = (startDate: string, endDate: string) => {
   if (dayDifference === 365 || dayDifference === 366) return "tahun lalu";
 
   return `${dayDifference + 1} hari lalu`;
-};
-
-export const getCurrentDate = () => {
-  const today = new Date();
-  const year = today.getFullYear();
-  const month = String(today.getMonth() + 1).padStart(2, "0");
-  const day = String(today.getDate()).padStart(2, "0");
-
-  return `${year}-${month}-${day}`;
 };

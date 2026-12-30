@@ -2,6 +2,7 @@ export const api = {
   auth: {
     login: "/auth/login",
     loginOrganization: "/auth/login/organization",
+    logout: "/auth/logout",
     register: "/auth/register",
     registerVerify: "/auth/register/verify",
     resendOtp: "/auth/resend-otp",
@@ -29,9 +30,12 @@ export const api = {
     base: "/inventory-items",
     byId: (id: string) => `/inventory-items/${id}`,
     options: "/inventory-items/options",
+    optionsWithStock: "/inventory-items/options/with-stock",
+    assets: "/inventory-items/assets",
   },
   inventoryLots: {
     base: "/inventory-lots",
+    byId: (id: string) => `/inventory-lots/${id}`,
   },
   purchases: {
     base: "/purchases",
@@ -48,6 +52,27 @@ export const api = {
     byId: (id: string) => `/products/${id}`,
     options: "/products/options",
     lowestStocks: "/products/lowest-stocks",
+    activate: (id: string) => `/products/${id}/activate`,
+  },
+  productModifierGroups: {
+    base: "/product-modifier-groups",
+    byId: (id: string) => `/product-modifier-groups/${id}`,
+    status: (id: string) => `/product-modifier-groups/${id}/status`,
+    options: (id: string) => `/product-modifier-groups/${id}/options`,
+    reorderOptions: (id: string) =>
+      `/product-modifier-groups/${id}/options/reorder`,
+  },
+  productModifierOptions: {
+    base: "/product-modifier-options",
+    byId: (id: string) => `/product-modifier-options/${id}`,
+    status: (id: string) => `/product-modifier-options/${id}/status`,
+  },
+  productModifierAssignments: {
+    base: (productId: string) => `/products/${productId}/modifier-groups`,
+    byId: (productId: string, modifierGroupId: string) =>
+      `/products/${productId}/modifier-groups/${modifierGroupId}`,
+    reorder: (productId: string) =>
+      `/products/${productId}/modifier-groups/reorder`,
   },
   orders: {
     base: "/orders",
@@ -55,6 +80,9 @@ export const api = {
     markPaid: (id: string) => `/orders/${id}/mark-paid`,
     overview: "/orders/overview",
     overviewItems: "/orders/overview-items",
+    recent: "/orders/recent",
+    salesTrend: "/orders/sales-trend",
+    topProducts: "/orders/top-products",
   },
   inventoryTransactions: {
     base: "/inventory-transactions",
@@ -68,4 +96,3 @@ export const api = {
 };
 
 export const baseApiUrl = import.meta.env.VITE_API_BASE_URL;
-export const storageBaseUrl = import.meta.env.VITE_API_STORAGE_BASE_URL;
